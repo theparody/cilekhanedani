@@ -479,6 +479,24 @@ fun TutorialWelcome(h: Holder, enabled: Boolean) {
     )
 }
 
+@Composable
+fun BlockerBox(x: Float, y: Float, w: Float, h: Float) {
+    if (w <= 1f || h <= 1f) return
+    val d = LocalDensity.current
+    Box(
+        Modifier.offset { IntOffset(x.toInt(), y.toInt()) }
+            .size(with(d) { w.toDp() }, with(d) { h.toDp() })
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val e = awaitPointerEvent()
+                        for (c in e.changes) c.consume()
+                    }
+                }
+            }
+    )
+}
+
 /** Ogretici: hedef disini karartir ve dokunusu engeller, hedefin altinda parmak + mesaj gosterir. */
 @Composable
 fun TutorialLayer(h: Holder, forceFarm: () -> Unit) {
@@ -504,6 +522,7 @@ fun TutorialLayer(h: Holder, forceFarm: () -> Unit) {
     }
     val target: Rect? = if (key != null) h.targets[key] else null
     var origin by remember { mutableStateOf(Offset.Zero) }
+    var overlaySize by remember { mutableStateOf(IntSize.Zero) }
     val bounce = rememberInfiniteTransition(label = "tb").animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -514,18 +533,7 @@ fun TutorialLayer(h: Holder, forceFarm: () -> Unit) {
     val screenW = LocalConfiguration.current.screenWidthDp * dens.density
     Box(
         Modifier.fillMaxSize()
-            .onGloballyPositioned { origin = it.positionInWindow() }
-            .pointerInput(step, target) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val e = awaitPointerEvent(PointerEventPass.Initial)
-                        for (c in e.changes) {
-                            val p = c.position + origin
-                            if (target == null || !target.inflate(8f).contains(p)) c.consume()
-                        }
-                    }
-                }
-            }
+            .onGloballyPositioned { origin = it.positionInWindow(); overlaySize = it.size }
     ) {
         Canvas(Modifier.fillMaxSize()) {
             val path = Path()
@@ -537,6 +545,25 @@ fun TutorialLayer(h: Holder, forceFarm: () -> Unit) {
             }
             drawPath(path, Color(0xB3000000))
         }
+        // Dokunmayi engelle: hedefin cevresindeki 4 bolge. Hedefin kendisi bos kalir, dokunus altindaki bilesene ulasir.
+        if (target == null) {
+            BlockerBox(0f, 0f, overlaySize.width.toFloat(), overlaySize.height.toFloat())
+        } else {
+            val hole = Rect(target.topLeft - origin, target.size).inflate(8f)
+            val w = overlaySize.width.toFloat()
+            val ht = overlaySize.height.toFloat()
+            BlockerBox(0f, 0f, w, hole.top)
+            BlockerBox(0f, hole.bottom, w, ht - hole.bottom)
+            BlockerBox(0f, hole.top, hole.left, hole.height)
+            BlockerBox(hole.right, hole.top, w - hole.right, hole.height)
+        }
+        // Takilma olursa cikis yolu
+        Box(
+            Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp)
+                .clip(RoundedCornerShape(50)).background(Color(0xCC000000))
+                .clickable { h.act { gm -> gm.skipTutorial() } }
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) { Txt("Öğreticiyi Atla", 13.sp, Color.White, FontWeight.SemiBold) }
         if (target != null) {
             val wDp = 210.dp
             val wPx = with(dens) { wDp.toPx() }
