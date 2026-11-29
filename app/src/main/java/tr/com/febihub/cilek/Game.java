@@ -14,7 +14,7 @@ public class Game {
         public int level = 1, storage, maxStorage = 5; public boolean auto, autoCollect, upgrading;
         public long produceEnd, upgradeEnd, upgradeTotal; public String upgradeType = "";
     }
-    public static class Order { public String type, deal = "normal"; public int amount; public long reward, xp; }
+    public static class Order { public String type, deal = "normal"; public int amount; public long reward, xp; public double flood = 1.0; }
     public static class MItem { public String id; public int price; }
     public static class Quest {
         public String type, text, title, desc, chkT, chkId, resource;
@@ -58,31 +58,32 @@ public class Game {
     public int prodLevel(String id) { Prod p = prods.get(id); return p == null ? 0 : p.level; }
 
     public long marketBase() { return 20 + 2L * Math.max(1, totalCells()); }
-    public static double valueMult(String k) {
-        switch (k) {
-            case "strawberry": return 1.2; case "jam": return 13; case "strawberry_milk": return 43; case "juice": return 32;
-            case "pie": return 84; case "icecream": return 185; case "candy": return 70; case "flour": return 0.8;
-            case "milk": return 1.5; case "sugar": return 0.5; case "ice": return 0.3; case "seed": return 0.4; case "tool": return 0.35;
-            default: return 1;
+    private static final java.util.Map<String, Double> VM = new java.util.HashMap<>();
+    static {
+        VM.put("strawberry", 1.2); VM.put("flour", 0.8); VM.put("milk", 1.5); VM.put("sugar", 0.5); VM.put("ice", 0.3); VM.put("seed", 0.4); VM.put("tool", 0.35);
+        for (Defs.Building b : Defs.BUILDINGS) {   // urun degeri = girdi maliyeti x1.35
+            double v = 0; for (int i = 0; i < b.recipeKeys.length; i++) v += b.recipeAmts[i] * VM.get(b.recipeKeys[i]);
+            VM.put(b.product, 1.35 * v / b.output);
         }
     }
+    public static double valueMult(String k) { Double v = VM.get(k); return v == null ? 1 : v; }
     public long itemValue(String k) { return Math.max(1, Math.round(marketBase() * valueMult(k))); }
     public int seedCost(int amount) {
         int base = Math.min(120, 10 + totalCells() / 2);
-        return Math.max(3, (int) Math.floor(base * (1 - 0.06 * sk("cheap_seed")))) * amount;
+        return Math.max(3, (int) Math.floor(base * (1 - 0.03 * sk("cheap_seed")))) * amount;
     }
     public long landCost() { return (long) Math.floor(100 * Math.pow(1.08, Math.max(0, totalCells() - 1))); }
 
     public void addMoney(long v) { money += v; if (v > 0) track("money_gained", v); }
     public void addXp(long v) {
         int xl = sk("xp_boost");
-        if (xl > 0 && v > 0) v = (long) Math.ceil(v * (1 + 0.05 * xl));
+        if (xl > 0 && v > 0) v = (long) Math.ceil(v * (1 + 0.03 * xl));
         xp += v; track("xp_gained", v); updateLandRights();
     }
     public void updateLandRights() {
         int limit = 5;
         for (int lands = 10; lands <= 100; lands += 5) {
-            long req = (long) Math.floor(150000 * Math.pow((lands - 5) / 95.0, 2));
+            long req = (long) Math.floor(500000 * Math.pow((lands - 5) / 95.0, 2));
             if (xp >= req) limit = lands; else break;
         }
         if (limit > landRights) landRights = limit;
@@ -102,7 +103,7 @@ public class Game {
     }
 
     // ================= tarla =================
-    public long growTime() { return (long) (8000 * Math.pow(0.9, sk("grow"))); }
+    public long growTime() { return (long) (8000 * Math.pow(0.95, sk("grow"))); }
     public int cleanSeconds() { int l = sk("clean"); return l > 0 ? Math.max(2, 12 - l * 2) : 12; }
     public long weedLimit() { return 20000 + 25000L * sk("auto_clean"); }
 
@@ -151,20 +152,20 @@ public class Game {
         if (t.state == 2) {
             if (inv("seed") > 0) {
                 snd("normal");
-                if (rnd.nextDouble() < 0.08 * sk("seed_saver")) fx.add(i + "|Tohum kurtarıldı"); else addInv("seed", -1);
+                if (rnd.nextDouble() < 0.04 * sk("seed_saver")) fx.add(i + "|Tohum kurtarıldı"); else addInv("seed", -1);
                 plantTile(i); return "plant";
             }
             snd("error"); msg("Tohumun yok. Alttaki + Tohum ile satın al."); return "noseed";
         }
         if (t.state == 4) {
             int bonus = 0, h = sk("harvest_boost");
-            if (h == 1) bonus = 2; else if (h == 2) bonus = 5; else if (h >= 3) bonus = 7;
+            if (h == 1) bonus = 1; else if (h == 2) bonus = 2; else if (h >= 3) bonus = 4;
             snd("coin");
             long got = 1 + bonus;
-            if (rnd.nextDouble() < 0.06 * sk("lucky_harvest")) { got *= 2; fx.add(i + "|Şanslı! x2"); }
+            if (rnd.nextDouble() < 0.03 * sk("lucky_harvest")) { got *= 2; fx.add(i + "|Şanslı! x2"); }
             addInv("strawberry", got);
             int hg = sk("harvest_gold");
-            if (hg > 0) addMoney(Math.max(1, Math.round(marketBase() * 0.05 * hg)));
+            if (hg > 0) addMoney(Math.max(1, Math.round(marketBase() * 0.03 * hg)));
             addXp(5); harvestCount++; track("harvest_strawberry", 1);
             setState(i, 2);
             if (bonus > 0) fx.add(i + "|+" + got);
@@ -198,9 +199,8 @@ public class Game {
         snd("click"); return n;
     }
     public int buyAmount(int unit) {
-        if (buyMode == 0 && sk("quick_buy") > 0) return (int) Math.max(0, money / unit);
         if (sk("quick_buy") < 1) return 1;
-        return buyMode;
+        return buyMode <= 0 ? 100 : buyMode;
     }
     public boolean buySeed() {
         int unit = seedCost(1), amt = buyAmount(unit);
@@ -222,14 +222,14 @@ public class Game {
     /** Bir sonraki arazi limiti icin gereken XP (0 = sinir yok). */
     public long nextLandXp() {
         if (landRights >= 100) return 0;
-        return (long) Math.floor(150000 * Math.pow((landRights + 5 - 5) / 95.0, 2));
+        return (long) Math.floor(500000 * Math.pow((landRights + 5 - 5) / 95.0, 2));
     }
 
     // ================= uretim =================
     public Defs.Building[] unlockedBuildings() { return Defs.BUILDINGS; }
     public int recipeCost(Defs.Building b, int idx) {
         int base = b.recipeAmts[idx]; Prod p = prods.get(b.id); if (p == null) return base;
-        int red = (int) Math.floor(base * (p.level * 0.045 + 0.03 * sk("recipe_saver")));
+        int red = (int) Math.floor(base * (0.03 * (p.level - 1) + 0.02 * sk("recipe_saver")));
         return Math.max(1, base - red);
     }
     public long upgradeTime(String id, int level) {
@@ -237,10 +237,10 @@ public class Game {
         switch (id) { case "jam_factory": base = 20000; break; case "milk_factory": base = 30000; break; case "juice_bar": base = 45000; break;
             case "bakery": base = 75000; break; case "icecream_shop": base = 120000; break; case "candy_factory": base = 180000; break; default: base = 30000; }
         double t = base * Math.pow(level, 1.1);
-        int bl = sk("builder"); if (bl > 0) t *= Math.pow(0.8, bl);
+        int bl = sk("builder"); if (bl > 0) t *= Math.pow(0.9, bl);
         return (long) Math.floor(t);
     }
-    private long upDisc(double n) { return Math.max(1, (long) Math.ceil(n * (1 - 0.05 * sk("upgrade_saver")))); }
+    private long upDisc(double n) { return Math.max(1, (long) Math.ceil(n * (1 - 0.03 * sk("upgrade_saver")))); }
     public long upMoney(Defs.Building b, Prod p) { return upDisc((double) b.upMoney * p.level); }
     public long upItemAmt(Defs.Building b, Prod p) { return upDisc((double) b.upItemAmt * p.level * (b.id.equals("jam_factory") && p.level >= 15 ? 2 : 1)); }
     public long upRawAmt(Defs.Building b, Prod p) { return upDisc((double) b.upRawAmt * p.level * (b.id.equals("jam_factory") && p.level >= 15 ? 2 : 1)); }
@@ -248,15 +248,14 @@ public class Game {
 
     public String buildLock(Defs.Building b) {
         if (prods.containsKey(b.id)) return null;
-        int i = Arrays.asList(Defs.BUILDINGS).indexOf(b);
-        if (i > 0 && prodLevel(Defs.BUILDINGS[i - 1].id) < 5) return Defs.BUILDINGS[i - 1].name + " Sv.5 olmalı";
+        if (rank < b.rank) return Defs.RANKS[b.rank].name + " rütbesi gerekli";
         if (xp < b.xp) return b.xp + " XP gerekli";
         return null;
     }
     public boolean build(String id) {
         Defs.Building b = Defs.building(id);
         if (b == null || buildLock(b) != null || money < b.cost) { snd("error"); return false; }
-        snd("high"); addMoney(-b.cost); prods.put(id, new Prod()); track("build_" + id, 1); return true;
+        snd("high"); addMoney(-b.cost); prods.put(id, new Prod()); track("build_" + id, 1); injectOrder(b.product); return true;
     }
     public boolean startProduction(String id, boolean isAuto) {
         Defs.Building b = Defs.building(id); Prod p = prods.get(id);
@@ -265,7 +264,7 @@ public class Game {
         for (int i = 0; i < b.recipeKeys.length; i++)
             if (inv(b.recipeKeys[i]) < recipeCost(b, i)) { if (!isAuto) { msg("Malzeme yetersiz."); snd("error"); } return false; }
         for (int i = 0; i < b.recipeKeys.length; i++) addInv(b.recipeKeys[i], -recipeCost(b, i));
-        double time = b.baseTime * Math.pow(0.9, sk("master"));
+        double time = b.baseTime * Math.pow(0.95, sk("master"));
         for (int i = 1; i < p.level; i++) time *= 0.9;
         p.produceEnd = now + (long) time; if (!isAuto) snd("click");
         return true;
@@ -274,15 +273,15 @@ public class Game {
         Defs.Building b = Defs.building(id); Prod p = prods.get(id); if (p == null || p.storage <= 0) return;
         snd("coin"); addInv(b.product, p.storage); p.storage = 0;
     }
-    public void toggleAuto(String id) { Prod p = prods.get(id); if (p != null && p.level >= 5 - sk("auto_eng")) { p.auto = !p.auto; snd("click"); } }
-    public void toggleAutoCollect(String id) { Prod p = prods.get(id); if (p != null && p.level >= 10 - sk("auto_eng")) { p.autoCollect = !p.autoCollect; snd("click"); } }
+    public void toggleAuto(String id) { Prod p = prods.get(id); if (p != null && p.level >= 10) { p.auto = !p.auto; snd("click"); } }
+    public void toggleAutoCollect(String id) { Prod p = prods.get(id); if (p != null && p.level >= 5) { p.autoCollect = !p.autoCollect; snd("click"); } }
     public boolean startUpgrade(String id, String type) {
         Defs.Building b = Defs.building(id); Prod p = prods.get(id);
         if (b == null || p == null || p.upgrading) return false;
         if (p.produceEnd > 0) { msg("Önce üretim tamamlanmalı."); return false; }
         long time = upgradeTime(id, p.level);
         if (type.equals("level")) {
-            if (p.level >= 20) return false;
+            if (p.level >= 10) return false;
             long cost = upMoney(b, p), ia = upItemAmt(b, p), ra = upRawAmt(b, p);
             if (money < cost || inv(b.upItem) < ia || inv(b.upRaw) < ra) { snd("error"); msg("Kaynak yetmiyor."); return false; }
             addMoney(-cost); addInv(b.upItem, -ia); addInv(b.upRaw, -ra);
@@ -298,7 +297,7 @@ public class Game {
         List<String> goods = Arrays.asList("flour", "milk", "sugar", "ice"); Set<String> need = new HashSet<>();
         for (int i = 0; i < Defs.BUILDINGS.length; i++) {
             Defs.Building b = Defs.BUILDINGS[i]; boolean owned = prods.containsKey(b.id);
-            boolean next = !owned && (i == 0 || prodLevel(Defs.BUILDINGS[i - 1].id) >= 5) && xp >= b.xp;
+            boolean next = !owned && rank >= b.rank && xp >= b.xp;
             if (!owned && !next) continue;
             need.addAll(Arrays.asList(b.recipeKeys));
             if (owned) { need.add(b.upItem); need.add(b.upRaw); }
@@ -308,12 +307,25 @@ public class Game {
 
     // ================= siparisler =================
     public long orderRefreshSeconds() { return Math.min(480, 180 + xp / 200); }
+    private String forcedOrderType;
+    /** Elde fazla stok varsa piyasa doyar: birim fiyat duser (1 = tam fiyat, en az 0.15). */
+    public double stockFactor(String type) {
+        double ref;
+        switch (type) { case "strawberry": ref = 250; break; case "jam": ref = 40; break; case "strawberry_milk": case "juice": ref = 30; break; case "icecream": ref = 15; break; default: ref = 20; }
+        long st = inv(type); if (st <= ref) return 1;
+        return Math.max(0.15, 1.0 / (1 + (st - ref) / (ref * 2)));
+    }
+    private void injectOrder(String type) {
+        int idx = -1; for (int i = 0; i < orders.size(); i++) if (orders.get(i).type.equals("strawberry")) { idx = i; break; }
+        if (!orders.isEmpty()) orders.remove(idx >= 0 ? idx : orders.size() - 1);
+        forcedOrderType = type; fillOrders();
+    }
     public int maxOrders() { int m = 3 + sk("order_slot"); if (xp > 5000) m = Math.max(m, 4); if (xp > 50000) m = Math.max(m, 5); return m; }
     public void fillOrders() {
         int max = maxOrders(); long amountCap = Math.min(500, 30 + (long) Math.sqrt(xp));
         while (orders.size() < max) {
             List<String> types = new ArrayList<>(); List<Double> w = new ArrayList<>();
-            types.add("strawberry"); w.add(20.0);
+            types.add("strawberry"); w.add(6.0);
             double[][] cfg = {{0, 0}, {80, 50}, {80, 55}, {70, 45}, {90, 60}, {100, 70}};
             String[] ptype = {"jam", "strawberry_milk", "pie", "juice", "icecream", "candy"};
             String[] pbld = {"jam_factory", "milk_factory", "bakery", "juice_bar", "icecream_shop", "candy_factory"};
@@ -325,18 +337,26 @@ public class Game {
             double total = 0; for (double d : w) total += d;
             double r = rnd.nextDouble() * total; String sel = "strawberry";
             for (int i = 0; i < types.size(); i++) { if (r < w.get(i)) { sel = types.get(i); break; } r -= w.get(i); }
+            if (forcedOrderType != null && types.contains(forcedOrderType)) { sel = forcedOrderType; forcedOrderType = null; }
+            else {
+                List<String> missing = new ArrayList<>();
+                for (String t : types) { boolean present = false; for (Order oo : orders) if (oo.type.equals(t)) present = true; if (!t.equals("strawberry") && !present) missing.add(t); }
+                if (!missing.isEmpty() && rnd.nextDouble() < 0.75) sel = missing.get(rnd.nextInt(missing.size()));
+            }
             long owned = inv(sel); int minReq = 3;
             long safeMax = Math.min(amountCap, Math.max(5, (long) Math.floor(owned * 0.4)));
             if (safeMax < minReq + 5) safeMax = minReq + 10;
+            if (sel.equals("strawberry")) safeMax = Math.min(safeMax, 100);
             int amount = (int) (rnd.nextInt((int) (safeMax - minReq + 1)) + minReq);
             double mult = 0.95 + rnd.nextDouble() * 0.30;
             long unitBase = Math.max(2, (long) Math.floor(marketBase() * mult));
             long unit = (long) Math.floor(unitBase * valueMult(sel));
+            double flood = stockFactor(sel); unit = Math.max(1, (long) Math.floor(unit * flood));
             long reward = amount * unit;
-            reward = (long) Math.floor(reward * (1 + Defs.RANKS[rank].bonus + 0.04 * sk("sell_boost")));
-            Order o = new Order(); o.type = sel; o.amount = amount; o.reward = reward;
-            o.xp = Math.max(1, (long) Math.ceil(reward * 0.04 + Math.sqrt(reward) * 2));
-            o.deal = mult < 1.0 ? "bad" : (mult >= 1.20 ? "good" : "normal");
+            reward = (long) Math.floor(reward * (1 + Defs.RANKS[rank].bonus + 0.02 * sk("sell_boost")));
+            Order o = new Order(); o.type = sel; o.amount = amount; o.reward = reward; o.flood = flood;
+            o.xp = Math.max(1, (long) Math.ceil(reward * 0.015 + Math.sqrt(reward) * 2));
+            o.deal = mult * flood < 1.0 ? "bad" : (mult * flood >= 1.20 ? "good" : "normal");
             orders.add(o);
         }
     }
@@ -354,14 +374,14 @@ public class Game {
     }
 
     // ================= tuccar =================
-    public boolean merchantUnlocked() { return xp >= MERCHANT_XP_REQ && prods.containsKey("jam_factory"); }
-    public long merchantWait() { return (long) (240000 * Math.pow(0.8, sk("han"))); }
+    public boolean merchantUnlocked() { return rank >= 1 && prods.containsKey("milk_factory"); }
+    public long merchantWait() { return (long) (240000 * Math.pow(0.9, sk("han"))); }
     public void generateMerchantItems() {
         merchantItems = new ArrayList<>(); double[] ratio; 
         for (String type : neededMerchantGoods()) {
             double r = type.equals("flour") ? 0.8 : type.equals("sugar") ? 0.5 : type.equals("milk") ? 1.5 : 0.3;
             long p = (long) Math.ceil(marketBase() * r * (0.9 + rnd.nextDouble() * 0.2));
-            p = Math.max(5, (long) Math.ceil(p * (1 - 0.08 * sk("merchant"))));
+            p = Math.max(5, (long) Math.ceil(p * (1 - 0.04 * sk("merchant"))));
             MItem m = new MItem(); m.id = type; m.price = (int) p; merchantItems.add(m);
         }
     }
@@ -385,7 +405,7 @@ public class Game {
     }
 
     // ================= beceri / rutbe =================
-    public long skillCost(Defs.Skill s, int lvl) { return (long) Math.floor(s.baseCost * Math.pow(1.5, lvl)); }
+    public long skillCost(Defs.Skill s, int lvl) { return (long) Math.floor(s.baseCost * 3 * Math.pow(1.8, lvl)); }
     public long skillXp(Defs.Skill s, int lvl) { return (long) s.baseXP * (lvl + 1); }
     public boolean buySkill(String id) {
         Defs.Skill s = Defs.skill(id); int l = sk(id); if (s == null || l >= s.maxLevel) return false;
@@ -395,14 +415,16 @@ public class Game {
         if (id.equals("han") && merchantState.equals("away")) nextMerchantTime = Math.min(nextMerchantTime, now + merchantWait());
         track("unlock_skill", 1); return true;
     }
+    /** Rutbe icin yalnizca para + XP gerekir. Tek istisna Efsane: tum tesisler en ust seviyede (Sv.10). */
     public String rankLock() {
-        if (rank >= 5) return null; int n = rank + 1;
-        if (n == 1 && !prods.containsKey("jam_factory")) return "Reçel Fabrikası";
-        if (n == 2) { if (!prods.containsKey("milk_factory")) return "Çilekli Süt Fabrikası"; if (prodLevel("jam_factory") < 5) return "Reçel Fabrikası (en az Sv.5)"; }
-        if (n == 3) { if (!prods.containsKey("juice_bar")) return "Meyve Sıkacağı"; if (!prods.containsKey("bakery")) return "Fırın"; }
-        if (n == 4) { if (!prods.containsKey("icecream_shop")) return "Dondurmacı"; if (prodLevel("milk_factory") < 10) return "Süt Fabrikası (en az Sv.10)"; }
-        if (n == 5) for (Defs.Building b : Defs.BUILDINGS) { if (!prods.containsKey(b.id)) return b.name; if (prodLevel(b.id) < 20) return b.name + " (Sv.20)"; }
+        if (rank >= 5) return null;
+        if (rank + 1 == 5) for (Defs.Building b : Defs.BUILDINGS) { if (!prods.containsKey(b.id)) return b.name; if (prodLevel(b.id) < 10) return b.name + " (Sv.10)"; }
         return null;
+    }
+    public boolean rankUpReady() {
+        if (rank >= 5 || rankLock() != null) return false;
+        Defs.Rank r = Defs.RANKS[rank + 1];
+        return money >= r.cost && xp >= r.xp;
     }
     public boolean buyRank() {
         if (rank >= 5 || rankLock() != null) { snd("error"); return false; }
@@ -437,7 +459,7 @@ public class Game {
     private Map<String, Long> mkReward(double v, String bias) {
         long val = Math.max(20, Math.round(v)); Map<String, Long> r = new LinkedHashMap<>();
         String roll = bias != null ? bias : new String[]{"gold", "gold", "xp", "goods"}[rnd.nextInt(4)];
-        if (roll.equals("xp")) { r.put("money", Math.max(5, Math.round(val * 0.4 / 5) * 5)); r.put("xp", Math.max(5, Math.round(val * 0.6))); }
+        if (roll.equals("xp")) { r.put("money", Math.max(5, Math.round(val * 0.4 / 5) * 5)); r.put("xp", Math.max(5, Math.round(val * 0.35))); }
         else if (roll.equals("goods")) {
             List<String> o = usableGoods(); String k = o.get(rnd.nextInt(o.size()));
             r.put(k, Math.max(1, (long) Math.floor(val * 0.7 / itemValue(k)))); r.put("money", Math.max(5, Math.round(val * 0.3 / 5) * 5));
@@ -467,7 +489,7 @@ public class Game {
         // kilometre tasi: siradaki bina
         for (int i = 0; i < Defs.BUILDINGS.length; i++) {
             Defs.Building b = Defs.BUILDINGS[i]; if (prods.containsKey(b.id)) continue;
-            if ((i == 0 || prodLevel(Defs.BUILDINGS[i - 1].id) >= 5) && xp >= b.xp) {
+            if (rank >= b.rank && xp >= b.xp) {
                 Quest q = mk("build_" + b.id, "Tesis Kur: " + b.name, 1, b.cost * 0.8, new String[]{"Sanayi Devrimi", "Yeni bir tesis kur: " + b.name}, "xp");
                 q.chkT = "build"; q.chkId = b.id; return q;
             }
@@ -494,7 +516,7 @@ public class Game {
                 q.chkT = "hold"; q.chkId = pk; q.supply = rw(pk, n); return q; }));
         }
         List<Defs.Building> lv = new ArrayList<>(), low = new ArrayList<>();
-        for (Defs.Building b : owned) if (prodLevel(b.id) < 20) { lv.add(b); if (prodLevel(b.id) < 5) low.add(b); }
+        for (Defs.Building b : owned) if (prodLevel(b.id) < 10) { lv.add(b); if (prodLevel(b.id) < 5) low.add(b); }
         if (!lv.isEmpty()) {
             List<Defs.Building> src = low.isEmpty() ? lv : low; final Defs.Building b = src.get(rnd.nextInt(src.size()));
             pool.add(new PoolItem("level", low.isEmpty() ? 5 : 14, () -> { int L = prodLevel(b.id) + 1;
@@ -551,7 +573,7 @@ public class Game {
     public long rerollLeftMs() { return Math.max(0, questRerollAt - now); }
     public boolean rerollQuest() {
         if (!canReroll() || now < questRerollAt) { snd("error"); return false; }
-        questRerollAt = now + 240000 - 45000L * sk("quest_master"); quest = nextQuest(questIndex); syncQuest(); snd("click"); return true;
+        questRerollAt = now + 240000 - 30000L * sk("quest_master"); quest = nextQuest(questIndex); syncQuest(); snd("click"); return true;
     }
 
     // ================= ana dongu =================
@@ -586,8 +608,9 @@ public class Game {
             if (p.produceEnd > 0) {
                 if (now >= p.produceEnd) {
                     p.produceEnd = 0;
-                    int out = b.output * (rnd.nextDouble() < 0.04 * sk("double_prod") ? 2 : 1);
-                    if (p.autoCollect) addInv(b.product, out); else { p.storage += out; if (!p.auto) snd("high"); }
+                    boolean dbl = rnd.nextDouble() < 0.02 * sk("double_prod") && (p.autoCollect || p.storage + 2 * b.output <= p.maxStorage);
+                    int out = b.output * (dbl ? 2 : 1);
+                    if (p.autoCollect) addInv(b.product, out); else { p.storage = Math.min(p.maxStorage, p.storage + out); if (!p.auto) snd("high"); }
                     addXp(5 + 3L * sk("xp_prod")); track("produce_" + b.product, out); track("produce", out);
                     if (p.auto) startProduction(b.id, true);
                 }
@@ -618,7 +641,7 @@ public class Game {
             long cycles = Math.min(byTime, Math.min(byRes, byStore)); if (cycles <= 0) continue;
             for (int i = 0; i < b.recipeKeys.length; i++) addInv(b.recipeKeys[i], -(long) recipeCost(b, i) * cycles);
             long out = b.output * cycles;
-            if (p.autoCollect) addInv(b.product, out); else p.storage += (int) out;
+            if (p.autoCollect) addInv(b.product, out); else p.storage = Math.min(p.maxStorage, p.storage + (int) out);
             addXp(cycles * (5 + 3L * sk("xp_prod")));
             msg("Sen yokken " + b.name + ": +" + out + " " + Defs.itemName(b.product));
         }
@@ -640,7 +663,7 @@ public class Game {
             kv.put("tile." + i, t.state + SEP + (t.hazard == null ? "" : t.hazard) + SEP + t.ts + SEP + t.readyAt + SEP + t.cleanEnd); }
         for (Map.Entry<String, Prod> e : prods.entrySet()) { Prod p = e.getValue();
             kv.put("prod." + e.getKey(), p.level + SEP + p.storage + SEP + p.maxStorage + SEP + p.auto + SEP + p.autoCollect + SEP + p.upgrading + SEP + p.produceEnd + SEP + p.upgradeEnd + SEP + p.upgradeTotal + SEP + p.upgradeType); }
-        for (int i = 0; i < orders.size(); i++) { Order o = orders.get(i); kv.put("order." + i, o.type + SEP + o.amount + SEP + o.reward + SEP + o.xp + SEP + o.deal); }
+        for (int i = 0; i < orders.size(); i++) { Order o = orders.get(i); kv.put("order." + i, o.type + SEP + o.amount + SEP + o.reward + SEP + o.xp + SEP + o.deal + SEP + o.flood); }
         for (int i = 0; i < merchantItems.size(); i++) kv.put("mitem." + i, merchantItems.get(i).id + SEP + merchantItems.get(i).price);
         if (quest != null) { Quest q = quest;
             kv.put("quest", q.type + SEP + q.text + SEP + q.title + SEP + q.desc + SEP + q.target + SEP + q.current + SEP + nz(q.chkT) + SEP + nz(q.chkId) + SEP + nz(q.resource));
@@ -664,7 +687,7 @@ public class Game {
         g.questRerollAt = Long.parseLong(m.getOrDefault("questRerollAt", "0"));
         g.shownNoTool = Boolean.parseBoolean(m.getOrDefault("shownNoTool", "false")); g.endShown = Boolean.parseBoolean(m.getOrDefault("endShown", "false"));
         g.startedAt = Long.parseLong(m.getOrDefault("startedAt", String.valueOf(now))); g.lastSave = Long.parseLong(m.getOrDefault("lastSave", String.valueOf(now)));
-        g.buyMode = Integer.parseInt(m.getOrDefault("buyMode", "1")); g.haptic = Boolean.parseBoolean(m.getOrDefault("haptic", "true"));
+        g.buyMode = Integer.parseInt(m.getOrDefault("buyMode", "1")); if (g.buyMode <= 0) g.buyMode = 100; g.haptic = Boolean.parseBoolean(m.getOrDefault("haptic", "true"));
         g.sfxVol = Integer.parseInt(m.getOrDefault("sfxVol", "50"));
         g.tutorialStep = Integer.parseInt(m.getOrDefault("tutorial", "10"));
         String rq = m.getOrDefault("recentQ", ""); if (!rq.isEmpty()) g.recentQ.addAll(Arrays.asList(rq.split(",")));
@@ -680,10 +703,11 @@ public class Game {
                 p.maxStorage = Integer.parseInt(f[2]); p.auto = Boolean.parseBoolean(f[3]); p.autoCollect = Boolean.parseBoolean(f[4]); p.upgrading = Boolean.parseBoolean(f[5]);
                 p.produceEnd = Long.parseLong(f[6]); p.upgradeEnd = Long.parseLong(f[7]); p.upgradeTotal = Long.parseLong(f[8]); p.upgradeType = f[9]; g.prods.put(k.substring(5), p); }
             else if (k.startsWith("order.")) { String[] f = v.split(SEP, -1); Order o = new Order(); o.type = f[0]; o.amount = Integer.parseInt(f[1]);
-                o.reward = Long.parseLong(f[2]); o.xp = Long.parseLong(f[3]); o.deal = f[4]; ords.put(Integer.parseInt(k.substring(6)), o); }
+                o.reward = Long.parseLong(f[2]); o.xp = Long.parseLong(f[3]); o.deal = f[4]; o.flood = f.length > 5 ? Double.parseDouble(f[5]) : 1.0; ords.put(Integer.parseInt(k.substring(6)), o); }
             else if (k.startsWith("mitem.")) { String[] f = v.split(SEP, -1); MItem mi = new MItem(); mi.id = f[0]; mi.price = Integer.parseInt(f[1]); mits.put(Integer.parseInt(k.substring(6)), mi); }
         }
         g.farm.addAll(tiles.values()); g.orders.addAll(ords.values()); g.merchantItems.addAll(mits.values());
+        for (Prod pp : g.prods.values()) { pp.level = Math.min(10, pp.level); pp.storage = Math.min(pp.storage, pp.maxStorage); if (pp.level < 10) pp.auto = false; if (pp.level < 5) pp.autoCollect = false; }
         if (g.farm.isEmpty()) { Tile t = new Tile(); t.state = 2; t.ts = now; g.farm.add(t); }
         String q = m.get("quest");
         if (q != null) { String[] f = q.split(SEP, -1); Quest qu = new Quest(); qu.type = f[0]; qu.text = f[1]; qu.title = f[2]; qu.desc = f[3];

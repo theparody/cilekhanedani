@@ -23,7 +23,7 @@ Android Studio'da klasörü aç (Open), Gradle senkronizasyonu bitince **Build >
 
 ## Neler var
 Çiftlik (ekim / hasat / temizlik, **basılı tutup kaydırarak toplu boyama**, tohum-alet butonlarında **basılı tutarak tekrarlı alım**),
-üretim tesisleri (tarif, yükseltme, depo, oto üretim / oto tedarik), 26 beceri (4 kategori), siparişler,
+üretim tesisleri (tarif, yükseltme, depo, oto üretim / oto tedarik), 25 beceri (4 kategori), siparişler,
 gezgin tüccar (çağırma becerisi dahil), çeşitli görevler (kooperatif siparişi, tadilat, stok vb.) ve **görev değiştirme**,
 açılış öğreticisi (karşılama, temizle, görevi aç, ödülü al, rütbe, ekim, hasat; atlanabilir), rütbeler, arazi limiti, zafer ekranı, çevrimdışı üretim, gerçek titreşim ve ses ayarı, otomatik kayıt.
 
@@ -35,11 +35,18 @@ açılış öğreticisi (karşılama, temizle, görevi aç, ödülü al, rütbe,
 ## Öğretici
 Yeni oyunda otomatik başlar. Eski kayıtlarda çıkmaz; görmek için Ayarlar > Oyunu Sıfırla.
 
+## Kurallar (özet)
+- **Tesis kurmak için rütbe gerekir** (Reçel Fabrikası hariç): Süt fabrikası Kalfa, Meyve sıkacağı ve Fırın Usta, Dondurmacı Toprak Ağası, Şekerci Çilek Kralı. Her tesis ayrıca belirli bir XP ister. Rütbe için tesis gerekmez, yalnızca altın ve XP; tek istisna Efsane (tüm tesisler Sv.10).
+- **Tüccar** Kalfa rütbesinden sonra ve Tarihi Çilekli Süt tesisi kurulunca gelir.
+- **Bina seviyesi en fazla 10.** Oto tedarik Sv.5'te, oto üretim Sv.10'da açılır.
+- Tariflerde çilek ihtiyacı artırıldı; seviye indirimi en fazla ~%40.
+- Becerilerin yüzdeleri düşürüldü; altın ve XP maliyetleri artırıldı.
+
 ## Klasörler
 - `app/src/main/java/.../Game.java` : tüm oyun kuralları. `Defs.java` : web sürümünden otomatik üretilen veri tabloları.
 - `app/src/main/java/.../*.kt` : arayüz (Compose), ses, titreşim, kayıt.
 - `app/src/main/res` : yazı tipleri (Fredoka), uygulama ikonu, açılış logosu.
-- `tools/Sim.java` : motoru botla test eden simülasyon, `tools/TutTest.java` : öğretici adım testi (JDK ile çalışır).
+- `tools/Sim.java` : motoru botla test eden simülasyon, `tools/TutTest.java` : öğretici adım testi, `tools/OrderTest.java` : sipariş/enflasyon testi, `tools/RulesTest.java` : rütbe/tesis/depo/beceri kuralları testi (JDK ile çalışır).
 
 Uygulama kimliği: `tr.com.febihub.cilekhanedani` (`app/build.gradle.kts` içinde, yayınlamadan önce değiştirebilirsin).
 Play Store için imzalı AAB gerekir (Android Studio > Build > Generate Signed Bundle).

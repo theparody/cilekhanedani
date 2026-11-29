@@ -117,9 +117,9 @@ fun FarmHeader(h: Holder) {
             }
             if (g.sk("quick_buy") > 0) {
                 Btn(onClick = {
-                    h.act { gm -> gm.buyMode = when (gm.buyMode) { 1 -> 5; 5 -> 10; 10 -> 0; else -> 1 } }
+                    h.act { gm -> gm.buyMode = when (gm.buyMode) { 1 -> 5; 5 -> 10; 10 -> 100; else -> 1 } }
                 }, modifier = Modifier.width(50.dp), color = Color(0xFF333333)) {
-                    BtnText(when (g.buyMode) { 0 -> "MAX"; else -> g.buyMode.toString() + "x" }, 14.sp)
+                    BtnText(g.buyMode.toString() + "x", 13.sp)
                 }
             }
         }
@@ -322,15 +322,14 @@ fun BuildingCard(h: Holder, b: Defs.Building) {
                 ) { BtnText("ÜRET", 16.sp) }
             }
             // otomasyon
-            val ae = g.sk("auto_eng")
-            if (p.level >= 5 - ae) {
+            if (p.level >= 10) {
                 Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = p.auto, onCheckedChange = { h.act { gm -> gm.toggleAuto(b.id) } })
                     Spacer(Modifier.width(8.dp))
                     Txt("Oto Üretim", 13.sp)
                 }
             }
-            if (p.level >= 10 - ae) {
+            if (p.level >= 5) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(checked = p.autoCollect, onCheckedChange = { h.act { gm -> gm.toggleAutoCollect(b.id) } })
                     Spacer(Modifier.width(8.dp))
@@ -340,7 +339,7 @@ fun BuildingCard(h: Holder, b: Defs.Building) {
             // yukseltme
             if (!p.upgrading) {
                 Spacer(Modifier.height(10.dp))
-                if (p.level < 20) {
+                if (p.level < 10) {
                     val um = g.upMoney(b, p)
                     val ia = g.upItemAmt(b, p)
                     val ra = g.upRawAmt(b, p)
@@ -360,7 +359,7 @@ fun BuildingCard(h: Holder, b: Defs.Building) {
                 } else {
                     Txt("Maksimum seviye", 13.sp, Green, FontWeight.SemiBold)
                 }
-                if (p.maxStorage < 50) {
+                if (p.maxStorage < 50 && !p.autoCollect) {
                     val sc = g.storageCost(p)
                     Btn(
                         onClick = { h.act { gm -> gm.startUpgrade(b.id, "storage") } },
@@ -495,7 +494,6 @@ fun OrderCard(h: Holder, i: Int) {
     val o = g.orders[i]
     val have = g.inv(o.type)
     val ready = have >= o.amount
-    val tag = when (o.deal) { "good" -> Green; "bad" -> Red; else -> Color.Transparent }
     CardBox {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Ic(itemIcon(o.type), 34.dp)
@@ -504,9 +502,8 @@ fun OrderCard(h: Holder, i: Int) {
                 Txt(Defs.itemName(o.type) + " x" + o.amount, 16.sp, Brown, FontWeight.SemiBold)
                 Txt("Stokta: " + have, 12.sp, if (ready) Green else Red)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Price(fmtShort(o.reward), "coin", Orange, 14.sp)
+                    Price(fmtShort(o.reward), "coin", when (o.deal) { "bad" -> Red; "good" -> Color(0xFF2E7D32); else -> Orange }, 14.sp)
                     Price(fmtShort(o.xp), "star", Purple, 14.sp)
-                    if (o.deal != "normal") Badge(if (o.deal == "good") "Cazip" else "Düşük", tag)
                 }
             }
             Btn(onClick = { h.act { gm -> gm.deliverOrder(i) } }, enabled = ready) { BtnText("Teslim Et", 13.sp) }
@@ -569,9 +566,9 @@ fun MerchantScreen(h: Holder) {
             CardBox {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Ic("lock", 56.dp)
-                    Txt("Tüccar henüz güvenmiyor", 16.sp, Brown, FontWeight.SemiBold, Modifier.padding(top = 8.dp))
-                    Txt("Gereken: " + fmt(Game.MERCHANT_XP_REQ) + " XP ve Reçel Fabrikası", 13.sp, Grey, align = TextAlign.Center)
-                    Txt("Şu an: " + fmt(g.xp) + " XP", 13.sp, Grey)
+                    Txt("Tüccar seninle görüşmek istemiyor", 16.sp, Brown, FontWeight.SemiBold, Modifier.padding(top = 8.dp), TextAlign.Center)
+                    Txt("Gereken: Kalfa rütbesi ve Tarihi Çilekli Süt tesisi", 13.sp, Grey, align = TextAlign.Center)
+                    Txt("Şu an rütben: " + Defs.RANKS[g.rank].name, 13.sp, Grey)
                 }
             }
             return@Column
@@ -606,16 +603,16 @@ fun MerchantScreen(h: Holder) {
         }
         if (here && g.merchantItems.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (q in listOf(1, 5, 10, 0)) {
+                for (q in listOf(1, 5, 10, 100)) {
                     Btn(
                         onClick = { qty = q },
                         modifier = Modifier.weight(1f),
                         color = if (qty == q) Green else Color(0xFFBDBDBD)
-                    ) { BtnText(if (q == 0) "MAX" else q.toString() + "x", 14.sp) }
+                    ) { BtnText(q.toString() + "x", 14.sp) }
                 }
             }
             for (m in g.merchantItems) {
-                val q = if (qty == 0) maxOf(1, (g.money / m.price).toInt()) else qty
+                val q = qty
                 val total = m.price.toLong() * q
                 CardBox {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -629,7 +626,11 @@ fun MerchantScreen(h: Holder) {
                                 Txt(" / adet", 12.sp, Grey)
                             }
                         }
-                        Btn(onClick = { h.act { gm -> gm.buyMerch(m.id, q) } }, enabled = g.money >= total) {
+                        Btn(
+                            onClick = { h.act { gm -> gm.buyMerch(m.id, q) } },
+                            enabled = g.money >= total,
+                            hold = { h.actB { gm -> gm.buyMerch(m.id, q) } }
+                        ) {
                             BtnText("Al x" + q, 13.sp)
                             Price(fmtShort(total), "coin", Color.Unspecified, 12.sp)
                         }

@@ -287,6 +287,7 @@ fun GameHeader(h: Holder, onEnd: () -> Unit) {
                     Spacer(Modifier.width(5.dp))
                     Txt(fmt(g.money), 18.sp, Color(0xFFFF8F00), FontWeight.SemiBold)
                 }
+                if (g.rankUpReady()) Box(Modifier.size(12.dp).align(Alignment.TopEnd).clip(CircleShape).background(Color.White).padding(2.dp).clip(CircleShape).background(Red))
                 if (openMoney) {
                     Popup(
                         popupPositionProvider = BelowProvider(false),
