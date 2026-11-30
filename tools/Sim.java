@@ -29,13 +29,15 @@ public class Sim {
         if (g.inv("tool") < 3 && g.money > 60) g.buyTool();
         if (g.totalCells() < g.landRights && g.money > g.landCost() * 2) g.buyLand();
         for (int i = g.orders.size() - 1; i >= 0; i--) { Game.Order o = g.orders.get(i);
-            long keep = 0; for (Defs.Building b : Defs.BUILDINGS) if (g.prods.containsKey(b.id) && g.prods.get(b.id).level < 10) { Game.Prod pp = g.prods.get(b.id); if (b.product.equals(o.type)) keep = Math.max(keep, g.upItemAmt(b, pp)); if (b.upRaw.equals(o.type)) keep = Math.max(keep, g.upRawAmt(b, pp)); }
+            long keep = 0; for (Defs.Building b : Defs.BUILDINGS) if (!g.prods.containsKey(b.id) && b.buildItem != null && b.buildItem.equals(o.type)) keep = Math.max(keep, b.buildAmt);
+            for (Defs.Building b : Defs.BUILDINGS) if (g.prods.containsKey(b.id) && g.prods.get(b.id).level < 10) { Game.Prod pp = g.prods.get(b.id); if (b.product.equals(o.type)) keep = Math.max(keep, g.upItemAmt(b, pp)); if (b.upRaw.equals(o.type)) keep = Math.max(keep, g.upRawAmt(b, pp)); }
             if (g.inv(o.type) - o.amount >= keep) g.deliverOrder(i); }
         for (Defs.Building b : Defs.BUILDINGS) {
-            if (!g.prods.containsKey(b.id)) { if (g.money > b.cost * 1.5) g.build(b.id); continue; }
+            if (!g.prods.containsKey(b.id)) { if (g.money > b.cost * 1.2) g.build(b.id); continue; }
             Game.Prod p = g.prods.get(b.id);
             if (p.storage > 0) g.collect(b.id);
-            if (p.level >= 5 && !p.autoCollect) g.toggleAutoCollect(b.id);
+            if (p.maxStorage < 50 && !p.upgrading && p.produceEnd == 0 && g.money >= g.storageCost(p) * 3) g.startUpgrade(b.id, "storage");
+            if (p.level >= 5 && p.maxStorage >= 50 && !p.autoCollect) g.toggleAutoCollect(b.id);
             if (!p.upgrading && p.level < 10 && g.money >= g.upMoney(b, p) && g.inv(b.upItem) >= g.upItemAmt(b, p) && g.inv(b.upRaw) >= g.upRawAmt(b, p)) {
                 if (p.auto) g.toggleAuto(b.id);
                 if (p.produceEnd == 0) g.startUpgrade(b.id, "level");

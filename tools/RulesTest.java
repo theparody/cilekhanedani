@@ -12,16 +12,19 @@ public class RulesTest {
         check(g.buildLock(milk) != null && g.buildLock(milk).contains("Kalfa") && !g.build("milk_factory"), "Sut fabrikasi rutbe 0'da kilitli (Kalfa gerekli)");
         check(!g.merchantUnlocked(), "rutbe 0: tuccar kilitli");
         check(g.rankLock() == null && g.buyRank() && g.rank == 1, "Kalfa icin tesis sarti yok, para+XP yeter");
-        check(g.build("milk_factory"), "Kalfa: sut fabrikasi kurulur");
+        g.inv.put("jam", 199L); check(!g.build("milk_factory"), "Sut fabrikasi 199 recel ile kurulmaz (200 gerekir)");
+        g.inv.put("jam", 200L); long before = g.money; check(g.build("milk_factory"), "Kalfa + 200 recel: sut fabrikasi kurulur");
+        check(before - g.money == 400000 && g.inv("jam") == 0, "insa bedeli 400.000 altin ve 200 recel dusuldu");
         check(g.merchantUnlocked(), "Kalfa + sut fabrikasi: tuccar acik");
         check(g.buildLock(bak) != null && g.buildLock(bak).contains("Usta"), "Firin Usta ister");
         g.xp = 100; check(g.buildLock(Defs.building("juice_bar")) != null, "XP yetmeyince kilitli");
-        g.xp = 10_000_000; g.buyRank(); check(g.rank == 2 && g.build("bakery"), "Usta: firin kurulur");
+        g.xp = 10_000_000; g.buyRank(); g.inv.put("juice", 150L); check(g.rank == 2 && g.build("bakery"), "Usta + 150 meyve suyu: firin kurulur");
         check(g.buildLock(cand) != null && g.buildLock(cand).contains("Çilek Kralı"), "Sekerci Cilek Krali ister");
         // otomasyon
         Game.Prod p = g.prods.get("jam_factory");
         p.level = 4; g.toggleAutoCollect("jam_factory"); check(!p.autoCollect, "Sv.4: oto tedarik kapali");
-        p.level = 5; g.toggleAutoCollect("jam_factory"); check(p.autoCollect, "Sv.5: oto tedarik acilir");
+        p.level = 5; p.maxStorage = 20; g.toggleAutoCollect("jam_factory"); check(!p.autoCollect, "Sv.5 ama depo 20/50: oto tedarik acilmaz");
+        p.maxStorage = 50; g.toggleAutoCollect("jam_factory"); check(p.autoCollect, "Sv.5 + depo 50/50: oto tedarik acilir");
         p.level = 9; g.toggleAuto("jam_factory"); check(!p.auto, "Sv.9: oto uretim kapali");
         p.level = 10; g.toggleAuto("jam_factory"); check(p.auto, "Sv.10: oto uretim acilir");
         check(Defs.skill("auto_eng") == null, "Otomasyon Muhendisi yok");
@@ -32,15 +35,18 @@ public class RulesTest {
         check(g.recipeCost(jam, 0) == 22, "Recel Sv10 cilek ihtiyaci 22 (taban 30)");
         p.level = 1; check(g.recipeCost(jam, 0) == 30, "Recel Sv1 cilek ihtiyaci 30");
         // depo: Sekerci 4/5
-        g.rank = 4; g.build("candy_factory"); Game.Prod c = g.prods.get("candy_factory");
+        g.rank = 4; g.inv.put("icecream", 100L); g.build("candy_factory"); Game.Prod c = g.prods.get("candy_factory");
         c.storage = 4; g.inv.put("juice", 100L); g.inv.put("sugar", 1000L);
         check(g.startProduction("candy_factory", false), "Sekerci depo 4/5: uretim baslar");
         g.tick(g.now + 3_600_000); check(c.storage <= c.maxStorage, "depo tasmaz (" + c.storage + "/" + c.maxStorage + ")");
         // beceriler
         Defs.Skill pa = Defs.skill("plant_all");
-        check(g.skillCost(pa, 0) == 24000 && pa.baseXP == 40000, "Toplu Ekim: 24.000 altin, 40.000 XP");
-        check(Defs.skill("xp_boost").baseXP == 6000 && Defs.skill("xp_boost").vals[4].equals("%15"), "XP becerisi %15'e iner, XP x10");
-        check(Defs.skill("double_prod").vals[4].equals("%10") && Defs.skill("grow").vals[4].equals("%23"), "yuzdeler dusuruldu");
+        check(g.skillCost(pa, 0) == 150000 && pa.baseXP == 40000, "Toplu Ekim: 150.000 altin, 40.000 XP");
+        check(g.skillCost(Defs.skill("harvest_all"), 0) == 250000 && g.skillCost(Defs.skill("clean_all"), 0) == 200000, "Toplu Hasat 250.000, Toplu Temizlik 200.000");
+        for (Defs.Skill sk : Defs.SKILLS) if (sk.maxLevel > 1) check(g.skillCost(sk, sk.maxLevel - 1) >= 100000, "son seviye 6 haneli: " + sk.id + " " + g.skillCost(sk, sk.maxLevel - 1));
+        check(Defs.skill("xp_boost").baseXP == 6000 && Defs.skill("xp_boost").vals[4].equals("%7,5"), "XP becerisi %7,5'e iner");
+        check(Defs.skill("double_prod").vals[4].equals("%5") && Defs.skill("grow").vals[4].equals("%23"), "yuzdeler yarilandi (Hizli Buyume haric)");
+        for (Defs.Building bb : Defs.BUILDINGS) check(!bb.desc.contains("()"), "bina aciklamasi bos parantezsiz: " + bb.id);
         Game q = fresh(); q.skills.put("harvest_boost", 3); q.farm.get(0).state = 4; q.inv.put("strawberry", 0L); q.tapTile(0);
         check(q.inv("strawberry") == 5 || q.inv("strawberry") == 10, "Hasat Artisi Sv3: +4 (toplam 5, sansli 10): " + q.inv("strawberry"));
         // yeni degerler

@@ -26,7 +26,7 @@ public class OrderTest {
         // firin kurulunca hemen turta siparisi
         g.inv.put("strawberry", 100L); g.orders.clear(); g.fillOrders();
         boolean before = false; for (Game.Order o : g.orders) if (o.type.equals("pie")) before = true;
-        g.rank = 2; g.xp = 100_000_000; g.prods.get("juice_bar").level = 5; g.prods.get("milk_factory").level = 5; g.prods.get("jam_factory").level = 5;
+        g.rank = 2; g.xp = 100_000_000; g.inv.put("juice", 1000L); g.prods.get("juice_bar").level = 5; g.prods.get("milk_factory").level = 5; g.prods.get("jam_factory").level = 5;
         check(g.build("bakery"), "firin kuruldu");
         boolean after = false; for (Game.Order o : g.orders) if (o.type.equals("pie")) after = true;
         check(!before && after && g.orders.size() == g.maxOrders(), "firin kurulur kurulmaz turta siparisi geldi (once yoktu)");
@@ -35,7 +35,7 @@ public class OrderTest {
         check(h.orders.size() == g.orders.size() && Math.abs(h.orders.get(0).flood - g.orders.get(0).flood) < 1e-9, "kayit/yukleme siparis doygunlugunu korur");
         // beceri zammi + otomasyon geri
         Defs.Skill grow = Defs.skill("grow");
-        check(g.skillCost(grow, 0) == grow.baseCost * 3L && g.skillCost(grow, 1) == (long) Math.floor(grow.baseCost * 3 * 1.8), "beceri maliyeti x3, seviye basina x1.8");
+        check(g.skillCost(grow, 0) == grow.baseCost * 3L && g.skillCost(grow, grow.maxLevel - 1) == grow.finalCost, "beceri maliyeti: ilk seviye taban x3, son seviye sabit 6 haneli");
         check(Defs.skill("auto_eng") == null, "Otomasyon Muhendisi yok");
         for (Defs.Skill s : Defs.SKILLS) check(s != null, "beceri dizisinde bosluk yok: " + s.id);
     }

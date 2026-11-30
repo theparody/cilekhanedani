@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -276,6 +277,16 @@ fun BuildingCard(h: Holder, b: Defs.Building) {
                 Txt("→ " + b.output, 13.sp, Grey)
                 Ic(itemIcon(b.product), 18.dp)
             }
+            val bi = b.buildItem
+            val haveBi = if (bi != null) g.inv(bi) else 0L
+            val hasBi = bi == null || haveBi >= b.buildAmt
+            if (bi != null) {
+                Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Txt("İlk inşa için gereken:", 13.sp, Grey)
+                    IngredientChip(bi, b.buildAmt.toLong(), haveBi)
+                    Txt("(stok: " + fmtShort(haveBi) + ")", 12.sp, Grey)
+                }
+            }
             if (lock != null) {
                 Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Ic("lock", 18.dp)
@@ -286,7 +297,7 @@ fun BuildingCard(h: Holder, b: Defs.Building) {
             Btn(
                 onClick = { h.act { gm -> gm.build(b.id) } },
                 modifier = Modifier.padding(top = 8.dp).fillMaxWidth(),
-                enabled = lock == null && g.money >= b.cost
+                enabled = lock == null && g.money >= b.cost && hasBi
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     BtnText("İnşa Et  ")
@@ -689,12 +700,11 @@ fun SettingsScreen(h: Holder, onEnd: () -> Unit) {
         CardBox {
             Txt("Çilek Hanedanı", 16.sp, Brown, FontWeight.SemiBold)
             Txt("Sürüm 2.0.0 (yerel Android)", 12.sp, Grey)
-            Txt("Oyun her birkaç saniyede ve uygulamadan çıkarken otomatik kaydedilir.", 12.sp, Grey, FontWeight.Normal, Modifier.padding(top = 6.dp))
             Txt("© 2025 febihub.com.tr", 12.sp, Grey, FontWeight.Normal, Modifier.padding(top = 6.dp))
         }
         Btn(onClick = { confirm = true }, modifier = Modifier.fillMaxWidth(), color = Red) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Ic("trash", 20.dp)
+                Box(Modifier.size(26.dp).clip(RoundedCornerShape(7.dp)).background(Color.White), contentAlignment = Alignment.Center) { Ic("trash", 18.dp) }
                 Spacer(Modifier.width(6.dp))
                 BtnText("Oyunu Sıfırla")
             }

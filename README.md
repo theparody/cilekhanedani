@@ -39,6 +39,8 @@ Yeni oyunda otomatik başlar. Eski kayıtlarda çıkmaz; görmek için Ayarlar >
 - **Tesis kurmak için rütbe gerekir** (Reçel Fabrikası hariç): Süt fabrikası Kalfa, Meyve sıkacağı ve Fırın Usta, Dondurmacı Toprak Ağası, Şekerci Çilek Kralı. Her tesis ayrıca belirli bir XP ister. Rütbe için tesis gerekmez, yalnızca altın ve XP; tek istisna Efsane (tüm tesisler Sv.10).
 - **Tüccar** Kalfa rütbesinden sonra ve Tarihi Çilekli Süt tesisi kurulunca gelir.
 - **Bina seviyesi en fazla 10.** Oto tedarik Sv.5'te, oto üretim Sv.10'da açılır.
+- **İnşa bedelleri** 400.000 ile 2.000.000 altın arası; ilk inşa için bir önceki ürün de gerekir (Süt: 200 reçel, Meyve suyu: 150 çilekli süt, Fırın: 150 meyve suyu, Dondurmacı: 100 turta, Şekerci: 100 dondurma).
+- **Oto tedarik** Sv.5'te görünür ama depo 50/50 olmadan açılmaz.
 - Tariflerde çilek ihtiyacı artırıldı; seviye indirimi en fazla ~%40.
 - Becerilerin yüzdeleri düşürüldü; altın ve XP maliyetleri artırıldı.
 

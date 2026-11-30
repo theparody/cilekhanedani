@@ -323,18 +323,45 @@ fun GameHeader(h: Holder, onEnd: () -> Unit) {
     }
 }
 
+class BelowCenter : PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: IntRect,
+        windowSize: IntSize,
+        layoutDirection: LayoutDirection,
+        popupContentSize: IntSize
+    ): IntOffset {
+        val x = anchorBounds.center.x - popupContentSize.width / 2
+        return IntOffset(x.coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width)), anchorBounds.bottom + 12)
+    }
+}
+
 @Composable
 fun ItemChip(h: Holder, id: String) {
     h.track()
     val shape = RoundedCornerShape(50)
-    Row(
-        Modifier.shadow(2.dp, shape).clip(shape).background(Color.White).border(1.dp, Color(0xFFE0E0E0), shape)
-            .padding(horizontal = 14.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Ic(itemIcon(id), 20.dp)
-        Spacer(Modifier.width(6.dp))
-        Txt(fmtShort(h.game.inv(id)), 15.sp, Color(0xFF444444), FontWeight.SemiBold)
+    var show by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            Modifier.shadow(2.dp, shape).clip(shape).background(Color.White).border(1.dp, Color(0xFFE0E0E0), shape)
+                .clickable { show = true }
+                .padding(horizontal = 14.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Ic(itemIcon(id), 20.dp)
+            Spacer(Modifier.width(6.dp))
+            Txt(fmtShort(h.game.inv(id)), 15.sp, Color(0xFF444444), FontWeight.SemiBold)
+        }
+        if (show) {
+            LaunchedEffect(Unit) {
+                delay(1600)
+                show = false
+            }
+            Popup(popupPositionProvider = BelowCenter(), onDismissRequest = { show = false }) {
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xE6333333)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Txt(Defs.itemName(id), 13.sp, Color.White, FontWeight.SemiBold)
+                }
+            }
+        }
     }
 }
 
