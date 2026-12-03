@@ -12,13 +12,27 @@ android {
         applicationId = "tr.com.febihub.cilekhanedani"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "2.0.0"
+        versionCode = 2
+        versionName = "2.1.0"
+    }
+
+    // Sabit imza: her derlemede ayni anahtar kullanilir, boylece yeni APK eskisinin ustune kurulur ve kayit korunur.
+    signingConfigs {
+        create("cilek") {
+            storeFile = file("cilek.keystore")
+            storePassword = "cilek123"
+            keyAlias = "cilek"
+            keyPassword = "cilek123"
+        }
     }
 
     buildTypes {
-        release {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("cilek")
+        }
+        getByName("release") {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("cilek")
         }
     }
     compileOptions {

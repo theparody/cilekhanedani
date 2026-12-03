@@ -153,6 +153,24 @@ class Holder(val ctx: Context, var game: Game) {
         return r
     }
 
+    /** Kayit metni: bir not uygulamasina yapistirilip saklanabilir, baska kuruluma yuklenebilir. */
+    fun exportSave(): String = "CILEK1\n" + game.serialize()
+
+    fun importSave(text: String): Boolean {
+        val t = text.trim()
+        if (!t.startsWith("CILEK1")) return false
+        return try {
+            val g = Game.load(t.substring(6).trim(), System.currentTimeMillis(), Random())
+            game = g
+            Store.save(ctx, g)
+            g.msgs.add("Kayıt yüklendi.")
+            sync()
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     fun reset() {
         Store.wipe(ctx)
         game = Game.newGame(System.currentTimeMillis(), Random())

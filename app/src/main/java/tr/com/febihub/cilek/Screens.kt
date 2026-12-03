@@ -1,5 +1,8 @@
 package tr.com.febihub.cilek
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -53,6 +56,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
@@ -273,7 +277,7 @@ fun BuildingCard(h: Holder, b: Defs.Building) {
             val lock = g.buildLock(b)
             Txt(b.desc, 13.sp, Grey, FontWeight.Normal, Modifier.padding(top = 6.dp))
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                for (i in b.recipeKeys.indices) IngredientChip(b.recipeKeys[i], b.recipeAmts[i].toLong(), g.inv(b.recipeKeys[i]))
+                for (i in b.recipeKeys.indices) IngredientChip(b.recipeKeys[i], g.baseAmt(b, i).toLong(), g.inv(b.recipeKeys[i]))
                 Txt("→ " + b.output, 13.sp, Grey)
                 Ic(itemIcon(b.product), 18.dp)
             }
@@ -687,6 +691,34 @@ fun SettingsScreen(h: Holder, onEnd: () -> Unit) {
                 )
             }
             if (!Haptic.supported()) Txt("Bu cihaz titreşimi desteklemiyor.", 12.sp, Grey)
+        }
+        val ctx = LocalContext.current
+        CardBox {
+            Txt("Kayıt", 15.sp, Brown, FontWeight.SemiBold)
+            Txt("Uygulamayı silmeden ya da telefon değiştirmeden önce kaydını kopyalayıp bir not uygulamasına yapıştır. Yeni kurulumda Yapıştır ile geri yükleyebilirsin.", 12.sp, Grey, FontWeight.Normal, Modifier.padding(top = 4.dp, bottom = 8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Btn(
+                    onClick = {
+                        val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        cm.setPrimaryClip(ClipData.newPlainText("cilek-kayit", h.exportSave()))
+                        g.msgs.add("Kayıt panoya kopyalandı.")
+                        h.sync()
+                    },
+                    modifier = Modifier.weight(1f)
+                ) { BtnText("Kaydı Kopyala", 13.sp) }
+                Btn(
+                    onClick = {
+                        val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        val txt = cm.primaryClip?.getItemAt(0)?.text?.toString() ?: ""
+                        if (!h.importSave(txt)) {
+                            g.msgs.add("Panoda geçerli bir kayıt yok.")
+                            h.sync()
+                        }
+                    },
+                    modifier = Modifier.weight(1f),
+                    color = Orange
+                ) { BtnText("Kaydı Yapıştır", 13.sp) }
+            }
         }
         if (g.rank >= 5) {
             Btn(onClick = onEnd, modifier = Modifier.fillMaxWidth(), color = Orange) {

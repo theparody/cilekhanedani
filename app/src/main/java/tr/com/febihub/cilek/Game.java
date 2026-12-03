@@ -58,15 +58,19 @@ public class Game {
     public int prodLevel(String id) { Prod p = prods.get(id); return p == null ? 0 : p.level; }
 
     public long marketBase() { return 20 + 2L * Math.max(1, totalCells()); }
-    private static final java.util.Map<String, Double> VM = new java.util.HashMap<>();
-    static {
-        VM.put("strawberry", 1.2); VM.put("flour", 0.8); VM.put("milk", 1.5); VM.put("sugar", 0.5); VM.put("ice", 0.3); VM.put("seed", 0.4); VM.put("tool", 0.35);
-        for (Defs.Building b : Defs.BUILDINGS) {   // urun degeri = girdi maliyeti x1.35
-            double v = 0; for (int i = 0; i < b.recipeKeys.length; i++) v += b.recipeAmts[i] * VM.get(b.recipeKeys[i]);
-            VM.put(b.product, 1.35 * v / b.output);
-        }
+    private static double rawValue(String k) {
+        switch (k) { case "strawberry": return 1.2; case "flour": return 0.8; case "milk": return 1.5; case "sugar": return 0.5; case "ice": return 0.3;
+            case "seed": return 0.4; case "tool": return 0.35; default: return -1; }
     }
-    public static double valueMult(String k) { Double v = VM.get(k); return v == null ? 1 : v; }
+    /** Urun degeri = girdi maliyeti x1.35 (tarif arazi sayisiyla olceklendigi icin deger de olceklenir). */
+    public double valueMult(String k) {
+        double r = rawValue(k); if (r >= 0) return r;
+        for (Defs.Building b : Defs.BUILDINGS) if (b.product.equals(k)) {
+            double v = 0; for (int i = 0; i < b.recipeKeys.length; i++) v += baseAmt(b, i) * valueMult(b.recipeKeys[i]);
+            return 1.35 * v / b.output;
+        }
+        return 1;
+    }
     public long itemValue(String k) { return Math.max(1, Math.round(marketBase() * valueMult(k))); }
     public int seedCost(int amount) {
         int base = Math.min(120, 10 + totalCells() / 2);
@@ -96,7 +100,7 @@ public class Game {
         for (Defs.Item it : Defs.ITEMS) g.inv.put(it.id, 0L);
         g.inv.put("tool", 1L); g.inv.put("seed", 3L);
         Tile t = new Tile(); t.state = 1; t.hazard = "weed"; t.ts = now; g.farm.add(t);
-        g.orderRefreshAt = now + 180000;
+        g.orderRefreshAt = now + 300000;
         g.fillOrders();
         g.quest = g.nextQuest(0);
         return g;
@@ -227,8 +231,14 @@ public class Game {
 
     // ================= uretim =================
     public Defs.Building[] unlockedBuildings() { return Defs.BUILDINGS; }
+    /** Cilek ihtiyaci ciftlikle birlikte buyur: 5 arazide x1, 100 arazide x3,75 (erken oyun hafif, gec oyun agir). */
+    public double strawScale() { return 1 + 2.75 * (Math.min(100, Math.max(5, totalCells())) - 5) / 95.0; }
+    public int baseAmt(Defs.Building b, int idx) {
+        int a = b.recipeAmts[idx];
+        return b.recipeKeys[idx].equals("strawberry") ? (int) Math.round(a * strawScale()) : a;
+    }
     public int recipeCost(Defs.Building b, int idx) {
-        int base = b.recipeAmts[idx]; Prod p = prods.get(b.id); if (p == null) return base;
+        int base = baseAmt(b, idx); Prod p = prods.get(b.id); if (p == null) return base;
         int red = (int) Math.floor(base * (0.03 * (p.level - 1) + 0.01 * sk("recipe_saver")));
         return Math.max(1, base - red);
     }
@@ -308,7 +318,7 @@ public class Game {
     }
 
     // ================= siparisler =================
-    public long orderRefreshSeconds() { return Math.min(480, 180 + xp / 200); }
+    public long orderRefreshSeconds() { return Math.min(600, 300 + xp / 200); }
     private String forcedOrderType;
     /** Elde fazla stok varsa piyasa doyar: birim fiyat duser (1 = tam fiyat, en az 0.15). */
     public double stockFactor(String type) {
@@ -327,7 +337,7 @@ public class Game {
         int max = maxOrders(); long amountCap = Math.min(500, 30 + (long) Math.sqrt(xp));
         while (orders.size() < max) {
             List<String> types = new ArrayList<>(); List<Double> w = new ArrayList<>();
-            types.add("strawberry"); w.add(6.0);
+            types.add("strawberry"); w.add(prods.size() <= 2 ? 14.0 : 6.0);
             double[][] cfg = {{0, 0}, {80, 50}, {80, 55}, {70, 45}, {90, 60}, {100, 70}};
             String[] ptype = {"jam", "strawberry_milk", "pie", "juice", "icecream", "candy"};
             String[] pbld = {"jam_factory", "milk_factory", "bakery", "juice_bar", "icecream_shop", "candy_factory"};
@@ -345,10 +355,16 @@ public class Game {
                 for (String t : types) { boolean present = false; for (Order oo : orders) if (oo.type.equals(t)) present = true; if (!t.equals("strawberry") && !present) missing.add(t); }
                 if (!missing.isEmpty() && rnd.nextDouble() < 0.75) sel = missing.get(rnd.nextInt(missing.size()));
             }
-            long owned = inv(sel); int minReq = 3;
-            long safeMax = Math.min(amountCap, Math.max(5, (long) Math.floor(owned * 0.4)));
-            if (safeMax < minReq + 5) safeMax = minReq + 10;
-            if (sel.equals("strawberry")) safeMax = Math.min(safeMax, 100);
+            long owned = inv(sel); int minReq = 3; long safeMax;
+            if (sel.equals("strawberry")) {
+                safeMax = Math.min(amountCap, Math.max(13, (long) Math.floor(owned * 0.4)));
+                safeMax = Math.min(safeMax, 100);
+            } else {
+                int blv = 1; for (Defs.Building bb : Defs.BUILDINGS) if (bb.product.equals(sel)) blv = Math.max(1, prodLevel(bb.id));
+                long levelCap = 2 + 2L * blv;    // Sv.1: en fazla 4, Sv.5: 12, Sv.10: 22
+                safeMax = Math.min(amountCap, Math.max(levelCap, (long) Math.floor(owned * 0.4)));
+                minReq = (int) Math.min(2, safeMax);
+            }
             int amount = (int) (rnd.nextInt((int) (safeMax - minReq + 1)) + minReq);
             double mult = 0.95 + rnd.nextDouble() * 0.30;
             long unitBase = Math.max(2, (long) Math.floor(marketBase() * mult));

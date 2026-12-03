@@ -32,8 +32,12 @@ public class RulesTest {
         p.auto = false; p.produceEnd = 0; g.inv.put("jam", 10000L); g.inv.put("strawberry", 100000L);
         check(!g.startUpgrade("jam_factory", "level"), "Sv.10: yukseltme yok (maks)");
         // tarif: seviye 10'da ~%27 indirim, taban asilmaz
-        check(g.recipeCost(jam, 0) == 22, "Recel Sv10 cilek ihtiyaci 22 (taban 30)");
-        p.level = 1; check(g.recipeCost(jam, 0) == 30, "Recel Sv1 cilek ihtiyaci 30");
+        p.level = 1; check(g.recipeCost(jam, 0) == 8, "5 arazide Recel Sv1 cilek ihtiyaci 8 (erken oyun)");
+        while (g.farm.size() < 100) g.farm.add(new Game.Tile());
+        check(g.recipeCost(jam, 0) == 30, "100 arazide Recel Sv1 cilek ihtiyaci 30");
+        p.level = 10; check(g.recipeCost(jam, 0) == 22, "100 arazide Recel Sv10 cilek ihtiyaci 22");
+        while (g.farm.size() > 5) g.farm.remove(g.farm.size() - 1);
+        p.level = 1;
         // depo: Sekerci 4/5
         g.rank = 4; g.inv.put("icecream", 100L); g.build("candy_factory"); Game.Prod c = g.prods.get("candy_factory");
         c.storage = 4; g.inv.put("juice", 100L); g.inv.put("sugar", 1000L);
@@ -50,7 +54,7 @@ public class RulesTest {
         Game q = fresh(); q.skills.put("harvest_boost", 3); q.farm.get(0).state = 4; q.inv.put("strawberry", 0L); q.tapTile(0);
         check(q.inv("strawberry") == 5 || q.inv("strawberry") == 10, "Hasat Artisi Sv3: +4 (toplam 5, sansli 10): " + q.inv("strawberry"));
         // yeni degerler
-        System.out.printf("urun degerleri: recel %.1f sut %.1f meyve suyu %.1f turta %.1f dondurma %.1f seker %.1f%n", Game.valueMult("jam"), Game.valueMult("strawberry_milk"), Game.valueMult("juice"), Game.valueMult("pie"), Game.valueMult("icecream"), Game.valueMult("candy"));
+        System.out.printf("urun degerleri: recel %.1f sut %.1f meyve suyu %.1f turta %.1f dondurma %.1f seker %.1f%n", g.valueMult("jam"), g.valueMult("strawberry_milk"), g.valueMult("juice"), g.valueMult("pie"), g.valueMult("icecream"), g.valueMult("candy"));
         // rutbe efsane: tum tesisler Sv.10
         Game e = fresh(); e.xp = 100_000_000; e.rank = 4; for (Defs.Building b : Defs.BUILDINGS) { Game.Prod pp = new Game.Prod(); pp.level = 9; e.prods.put(b.id, pp); }
         check(e.rankLock() != null && !e.buyRank(), "Efsane: tesisler Sv.10 olmadan alinamaz");

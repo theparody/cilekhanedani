@@ -41,6 +41,7 @@ Yeni oyunda otomatik başlar. Eski kayıtlarda çıkmaz; görmek için Ayarlar >
 - **Bina seviyesi en fazla 10.** Oto tedarik Sv.5'te, oto üretim Sv.10'da açılır.
 - **İnşa bedelleri** 400.000 ile 2.000.000 altın arası; ilk inşa için bir önceki ürün de gerekir (Süt: 200 reçel, Meyve suyu: 150 çilekli süt, Fırın: 150 meyve suyu, Dondurmacı: 100 turta, Şekerci: 100 dondurma).
 - **Oto tedarik** Sv.5'te görünür ama depo 50/50 olmadan açılmaz.
+- **Çilek ihtiyacı çiftlikle büyür:** 5 arazide Reçel 8 çilek, 100 arazide 30 çilek (erken oyun hafif, geç oyun ağır). Sipariş miktarı tesis seviyesine bağlı (Sv.1: en fazla 4 reçel).
 - Tariflerde çilek ihtiyacı artırıldı; seviye indirimi en fazla ~%40.
 - Becerilerin yüzdeleri düşürüldü; altın ve XP maliyetleri artırıldı.
 
@@ -48,7 +49,7 @@ Yeni oyunda otomatik başlar. Eski kayıtlarda çıkmaz; görmek için Ayarlar >
 - `app/src/main/java/.../Game.java` : tüm oyun kuralları. `Defs.java` : web sürümünden otomatik üretilen veri tabloları.
 - `app/src/main/java/.../*.kt` : arayüz (Compose), ses, titreşim, kayıt.
 - `app/src/main/res` : yazı tipleri (Fredoka), uygulama ikonu, açılış logosu.
-- `tools/Sim.java` : motoru botla test eden simülasyon, `tools/TutTest.java` : öğretici adım testi, `tools/OrderTest.java` : sipariş/enflasyon testi, `tools/RulesTest.java` : rütbe/tesis/depo/beceri kuralları testi (JDK ile çalışır).
+- `tools/Sim.java` : motoru botla test eden simülasyon, `tools/TutTest.java` : öğretici adım testi, `tools/OrderTest.java` : sipariş/enflasyon testi, `tools/RulesTest.java` : rütbe/tesis/depo/beceri kuralları testi, `tools/EarlySim.java` : erken oyun dengesi ölçümü (JDK ile çalışır).
 
 Uygulama kimliği: `tr.com.febihub.cilekhanedani` (`app/build.gradle.kts` içinde, yayınlamadan önce değiştirebilirsin).
 Play Store için imzalı AAB gerekir (Android Studio > Build > Generate Signed Bundle).

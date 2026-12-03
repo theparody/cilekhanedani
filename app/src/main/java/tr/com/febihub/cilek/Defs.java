@@ -35,16 +35,16 @@ public final class Defs {
     public static final Building[] BUILDINGS = new Building[6];
     static {
         { Building b = new Building(); b.id="jam_factory"; b.name="Reçel Fabrikası"; b.cost=250; b.xp=300L; b.rank=0; b.product="jam"; b.output=1; b.baseTime=8000L; b.desc="Reçel üretimi sağlar.";
-          b.recipeKeys=new String[]{"strawberry"}; b.recipeAmts=new int[]{30};
+          b.recipeKeys=new String[]{"strawberry"}; b.recipeAmts=new int[]{8};
           b.upMoney=300; b.upItem="jam"; b.upRaw="strawberry"; b.upItemAmt=4; b.upRawAmt=50; BUILDINGS[0]=b; }
         { Building b = new Building(); b.id="milk_factory"; b.name="Tarihi Çilekli Süt"; b.cost=400000; b.xp=30000L; b.rank=1; b.buildItem="jam"; b.buildAmt=200; b.product="strawberry_milk"; b.output=1; b.baseTime=7000L; b.desc="Efsanevi Çilekli Süt üretir.";
-          b.recipeKeys=new String[]{"strawberry","milk"}; b.recipeAmts=new int[]{25,15};
+          b.recipeKeys=new String[]{"strawberry","milk"}; b.recipeAmts=new int[]{7,15};
           b.upMoney=450; b.upItem="strawberry_milk"; b.upRaw="milk"; b.upItemAmt=4; b.upRawAmt=20; BUILDINGS[1]=b; }
         { Building b = new Building(); b.id="juice_bar"; b.name="Meyve Sıkacağı"; b.cost=500000; b.xp=120000L; b.rank=2; b.buildItem="strawberry_milk"; b.buildAmt=150; b.product="juice"; b.output=1; b.baseTime=6000L; b.desc="Meyve Suyu üretimi sağlar.";
-          b.recipeKeys=new String[]{"strawberry","sugar"}; b.recipeAmts=new int[]{40,12};
+          b.recipeKeys=new String[]{"strawberry","sugar"}; b.recipeAmts=new int[]{11,12};
           b.upMoney=600; b.upItem="juice"; b.upRaw="sugar"; b.upItemAmt=5; b.upRawAmt=15; BUILDINGS[2]=b; }
         { Building b = new Building(); b.id="bakery"; b.name="Fırın"; b.cost=800000; b.xp=200000L; b.rank=2; b.buildItem="juice"; b.buildAmt=150; b.product="pie"; b.output=1; b.baseTime=12000L; b.desc="Turta üretimi sağlar. Reçele ihtiyaç duyar!";
-          b.recipeKeys=new String[]{"strawberry","jam","flour","milk"}; b.recipeAmts=new int[]{30,2,15,8};
+          b.recipeKeys=new String[]{"strawberry","jam","flour","milk"}; b.recipeAmts=new int[]{8,2,15,8};
           b.upMoney=800; b.upItem="pie"; b.upRaw="flour"; b.upItemAmt=4; b.upRawAmt=25; BUILDINGS[3]=b; }
         { Building b = new Building(); b.id="icecream_shop"; b.name="Dondurmacı"; b.cost=1200000; b.xp=400000L; b.rank=3; b.buildItem="pie"; b.buildAmt=100; b.product="icecream"; b.output=1; b.baseTime=10000L; b.desc="Dondurma üretimi sağlar. Çilekli süte ihtiyaç duyar!";
           b.recipeKeys=new String[]{"strawberry_milk","ice","sugar"}; b.recipeAmts=new int[]{4,15,8};
