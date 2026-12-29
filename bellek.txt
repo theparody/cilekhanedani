@@ -1,0 +1,40 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 281432 Realtime: 281432
+
+** MEMINFO in pid 3739 [tr.com.febihub.cilekhanedani] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    19080    19016        0        0    21740    27144    20559     2509
+  Dalvik Heap    17154    17032        0        0    21404     5686     2859     2827
+ Dalvik Other     2122     1824        0        0     2940                           
+        Stack     1656     1656        0        0     1668                           
+       Ashmem      347      108        0        0      900                           
+    Other dev       28        0       28        0      244                           
+     .so mmap    41601     7092    11736        0   129616                           
+    .jar mmap     1379        0        0        0    27716                           
+    .apk mmap     4382        0       40        0    39532                           
+    .ttf mmap        7        0        0        0       64                           
+    .dex mmap    16961    16960        0        0    17072                           
+    .oat mmap       70        0        0        0     2356                           
+    .art mmap     7847     7492        0        0    19968                           
+   Other mmap       48       40        0        0      788                           
+      Unknown   126295    98024    28264        0   126752                           
+        TOTAL   238977   169244    40068        0   238977    32830    23418     5336
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    24524                          41372
+         Native Heap:    19016                          21740
+                Code:    35828                         217004
+               Stack:     1656                           1668
+            Graphics:        0                              0
+       Private Other:   128288
+              System:    29665
+             Unknown:                                  130976
+ 
+           TOTAL PSS:   238977            TOTAL RSS:   412760      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:        7         ViewRootImpl:        1

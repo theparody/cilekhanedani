@@ -1,0 +1,13 @@
+12-29 19:55:13.492   526  7302 I am_anr  : [0,1429,com.google.android.inputmethod.latin,550157893,Input dispatching timed out (a9b40de InputMethod (server) is not responding. Waited 5006ms for MotionEvent(deviceId=-1, source=0x00001002, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, bu
+12-29 19:55:14.030   526  7302 I am_kill : [0,1429,com.google.android.inputmethod.latin,100,bg anr]
+12-29 19:55:48.427   526  1788 I am_proc_died: [0,4371,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_29,0,10]
+12-29 19:56:01.284   526  1788 I am_kill : [0,4020,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_15,910,stop tr.com.febihub.cilekhanedani due to from pid 7521]
+12-29 19:56:01.285   526  1788 I am_kill : [0,4193,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_23,900,stop tr.com.febihub.cilekhanedani due to from pid 7521]
+12-29 19:56:01.286   526  1788 I am_kill : [0,3808,tr.com.febihub.cilekhanedani:crashhelper_disable_art_image_,700,stop tr.com.febihub.cilekhanedani due to from pid 7521]
+12-29 19:56:01.286   526  1788 I am_kill : [0,3739,tr.com.febihub.cilekhanedani,700,stop tr.com.febihub.cilekhanedani due to from pid 7521]
+12-29 19:56:01.292   526  1788 I am_kill : [0,3976,tr.com.febihub.cilekhanedani:gpu_disable_art_image_,0,stop tr.com.febihub.cilekhanedani due to from pid 7521]
+12-29 19:56:05.561  1623  1623 I MediaProvider: Invalidating LocalCallingIdentity cache for package tr.com.febihub.cilekhanedani. Reason: package android.intent.action.PACKAGE_REMOVED
+12-29 19:56:05.564  1623  1623 I MediaProvider: Invalidating LocalCallingIdentity cache for package tr.com.febihub.cilekhanedani. Reason: package android.intent.action.PACKAGE_ADDED
+12-29 19:56:30.500  7678  7678 I Cilek   : OYUN HAZIR 920x414 Mozilla/5.0 (Android 11; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0
+12-29 19:57:31.932   526  2061 I ActivityManager: Process tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_10 (pid 7945) has died: fg  SVC 
+12-29 19:57:31.932   526  2061 I am_proc_died: [0,7945,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_10,0,10]

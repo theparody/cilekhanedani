@@ -1,0 +1,7 @@
+12-29 19:51:56.632  1623  1623 I MediaProvider: Invalidating LocalCallingIdentity cache for package tr.com.febihub.cilekhanedani. Reason: package android.intent.action.PACKAGE_ADDED
+12-29 19:52:36.855  3739  3739 I Cilek   : OYUN HAZIR 920x414 Mozilla/5.0 (Android 11; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0
+12-29 19:55:13.125   526   622 I WindowManager: Input event dispatching timed out sending to InputMethod.  Reason: a9b40de InputMethod (server) is not responding. Waited 5006ms for MotionEvent(deviceId=-1, source=0x00001002, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x
+12-29 19:55:13.492   526  7302 I am_anr  : [0,1429,com.google.android.inputmethod.latin,550157893,Input dispatching timed out (a9b40de InputMethod (server) is not responding. Waited 5006ms for MotionEvent(deviceId=-1, source=0x00001002, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, bu
+12-29 19:55:14.021   526  7302 E ActivityManager: ANR in com.google.android.inputmethod.latin
+12-29 19:55:14.021   526  7302 E ActivityManager: Reason: Input dispatching timed out (a9b40de InputMethod (server) is not responding. Waited 5006ms for MotionEvent(deviceId=-1, source=0x00001002, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000000, metaState=0x00000000, buttonState=0x00000000, classification=NON
+12-29 19:55:14.030   526  7302 I am_kill : [0,1429,com.google.android.inputmethod.latin,100,bg anr]

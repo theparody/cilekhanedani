@@ -1,0 +1,6 @@
+açıldı: 920x414 Mozilla/5.0 (Android 11; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0
+kayıt: ad=Ferhat.bb altın=100 xp=0 tohum=3 eşya=0
+üstüne kuruldu: versionCode=102 minSdk=26 targetSdk=36
+güncelleme kaydı değiştirmedi
+yeni sürüm açıldı
+yeni sürümden sonra kayıt: ad=Ferhat.bb altın=100 xp=0 tohum=3 eşya=0
