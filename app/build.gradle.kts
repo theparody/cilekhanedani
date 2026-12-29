@@ -2,14 +2,13 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 fun ayar(ad: String) = project.property(ad) as String
 
 android {
     namespace = "tr.com.febihub.cilek"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "tr.com.febihub.cilekhanedani" // değişirse yeni APK eskisinin üstüne kurulmaz

@@ -13,10 +13,10 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: 8.14.3 }
+        with: { gradle-version: 9.9.4 }
       - name: Derle
         run: |
-          K=$(sed -n 's/^surumKodu=//p' gradle.properties); mkdir -p cikti
+          set -eo pipefail; K=$(sed -n 's/^surumKodu=//p' gradle.properties); mkdir -p cikti
           gradle --no-daemon :app:assembleSanalDebug && cp app/build/outputs/apk/sanal/debug/*.apk cikti/eski.apk
           gradle --no-daemon :app:assembleSanalDebug -PsurumKodu=$((K+1)) && cp app/build/outputs/apk/sanal/debug/*.apk cikti/yeni.apk
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
