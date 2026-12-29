@@ -1,6 +1,7 @@
 .gradle/
 build/
-app/build/
+cikti/
 local.properties
 .idea/
 *.iml
+__pycache__/

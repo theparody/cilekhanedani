@@ -1,22 +1,32 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.compose")
 }
+
+fun ayar(ad: String) = project.property(ad) as String
 
 android {
     namespace = "tr.com.febihub.cilek"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "tr.com.febihub.cilekhanedani"
-        minSdk = 24
-        targetSdk = 34
-        versionCode = 2
-        versionName = "2.1.0"
+        applicationId = "tr.com.febihub.cilekhanedani" // değişirse yeni APK eskisinin üstüne kurulmaz
+        minSdk = 26
+        targetSdk = 36
+        versionCode = ayar("surumKodu").toInt()
+        versionName = ayar("surumAdi")
     }
 
-    // Sabit imza: her derlemede ayni anahtar kullanilir, boylece yeni APK eskisinin ustune kurulur ve kayit korunur.
+    // telefon: yayınlanan APK. sanal: yalnızca GitHub'daki sanal telefonda denemek için.
+    flavorDimensions += "cihaz"
+    productFlavors {
+        create("telefon") { dimension = "cihaz"; ndk { abiFilters += "arm64-v8a" } }
+        create("sanal") { dimension = "cihaz"; ndk { abiFilters += "x86_64" } }
+    }
+
+    // Sabit imza: her sürüm aynı anahtarla imzalanır, bu yüzden üstüne kurulur ve kayıt korunur.
     signingConfigs {
         create("cilek") {
             storeFile = file("cilek.keystore")
@@ -25,34 +35,40 @@ android {
             keyPassword = "cilek123"
         }
     }
-
     buildTypes {
-        getByName("debug") {
-            signingConfig = signingConfigs.getByName("cilek")
-        }
-        getByName("release") {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("cilek")
-        }
+        getByName("debug") { signingConfig = signingConfigs.getByName("cilek") }
+        getByName("release") { isMinifyEnabled = false; signingConfig = signingConfigs.getByName("cilek") }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-    buildFeatures {
-        compose = true
-    }
+    packaging { jniLibs { useLegacyPackaging = true } } // motor sıkıştırılmış durur, APK küçülür
+    androidResources { ignoreAssetsPattern = "!*.py" }
+    lint { checkReleaseBuilds = false }
 }
 
+kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+
+// Oyunun kendisi: 3D klasörü değiştirilmeden APK'nın içine konur.
+abstract class OyunuKopyala : DefaultTask() {
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) abstract val kaynak: DirectoryProperty
+    @get:OutputDirectory abstract val cikti: DirectoryProperty
+    @TaskAction fun kopyala() {
+        val hedef = cikti.get().asFile.resolve("oyun"); hedef.deleteRecursively(); hedef.mkdirs()
+        kaynak.get().asFile.listFiles().orEmpty().filter { it.isFile && it.extension != "py" }.forEach { it.copyTo(hedef.resolve(it.name)) }
+        check(hedef.resolve("index.html").exists()) { "3D/index.html yok" }
+    }
+}
+val oyunuKopyala = tasks.register<OyunuKopyala>("oyunuKopyala") { kaynak.set(rootProject.layout.projectDirectory.dir("3D")) }
+androidComponents { onVariants { v -> v.sources.assets?.addGeneratedSourceDirectory(oyunuKopyala, OyunuKopyala::cikti) } }
+
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.09.00"))
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.foundation:foundation")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.activity:activity-compose:1.9.2")
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("com.caverock:androidsvg-aar:1.4")
+    "telefonImplementation"("org.mozilla.geckoview:geckoview-arm64-v8a:${ayar("geckoSurumu")}")
+    "sanalImplementation"("org.mozilla.geckoview:geckoview-x86_64:${ayar("geckoSurumu")}")
+}
+
+tasks.register("motorSurumu") {
+    val ad = configurations.named("telefonReleaseRuntimeClasspath")
+    doLast { ad.get().resolvedConfiguration.resolvedArtifacts.filter { it.moduleVersion.id.group == "org.mozilla.geckoview" }.forEach { println("GECKO=" + it.moduleVersion.id.version) } }
 }
