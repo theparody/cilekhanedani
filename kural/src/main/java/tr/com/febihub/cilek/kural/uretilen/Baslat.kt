@@ -1,0 +1,8 @@
+// araclar/cevir/cevir.js ile 3D/oyun.js'ten üretildi; elle değiştirme.
+@file:Suppress("UNUSED_VARIABLE", "UNUSED_PARAMETER", "NAME_SHADOWING", "UNREACHABLE_CODE", "UNUSED_EXPRESSION", "UNUSED_VALUE", "ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE", "UNUSED_ANONYMOUS_PARAMETER", "USELESS_IS_CHECK", "SENSELESS_COMPARISON", "REDUNDANT_LABEL_WARNING", "VARIABLE_WITH_REDUNDANT_INITIALIZER", "FunctionName", "ObjectPropertyName", "LocalVariableName", "SpellCheckingInspection")
+package tr.com.febihub.cilek.kural
+
+/** Tabloları ve durumu HTML oyunundaki sırayla kurar. */
+fun kurallariKur() {
+veri1(); veri2(); veri3(); veri4(); veri5(); veri6()
+}
