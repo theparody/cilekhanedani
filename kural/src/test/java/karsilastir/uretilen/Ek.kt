@@ -2,41 +2,43 @@
 @file:Suppress("UNUSED_VARIABLE", "UNUSED_PARAMETER", "NAME_SHADOWING", "UNREACHABLE_CODE", "UNUSED_EXPRESSION", "UNUSED_VALUE", "ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE", "UNUSED_ANONYMOUS_PARAMETER", "USELESS_IS_CHECK", "SENSELESS_COMPARISON", "REDUNDANT_LABEL_WARNING", "VARIABLE_WITH_REDUNDANT_INITIALIZER", "FunctionName", "ObjectPropertyName", "LocalVariableName", "SpellCheckingInspection")
 package tr.com.febihub.cilek.kural
 
-var EL: Any? = Yok
+import tr.com.febihub.cilek.uc.*
 
-var KC: Any? = Yok
+@JvmField var EL: Any? = Yok
 
-var SOLD: Any? = Yok
+@JvmField var KC: Any? = Yok
 
-var MADE: Any? = Yok
+@JvmField var SOLD: Any? = Yok
 
-var OPT: Any? = Yok
+@JvmField var MADE: Any? = Yok
 
-var JS: Any? = Yok
+@JvmField var OPT: Any? = Yok
 
-var BX: Any? = Yok
+@JvmField var JS: Any? = Yok
 
-var ATT: Any? = Yok
+@JvmField var BX: Any? = Yok
 
-var SEC: Any? = Yok
+@JvmField var ATT: Any? = Yok
 
-var MIL: Any? = Yok
+@JvmField var SEC: Any? = Yok
 
-var LOG: Any? = Yok
+@JvmField var MIL: Any? = Yok
 
-var budget: Any? = Yok
+@JvmField var LOG: Any? = Yok
 
-var crewT: Any? = Yok
+@JvmField var budget: Any? = Yok
 
-var INC: Any? = Yok
+@JvmField var crewT: Any? = Yok
 
-var SP: Any? = Yok
+@JvmField var INC: Any? = Yok
 
-var src: Any? = Yok
+@JvmField var SP: Any? = Yok
 
-var lastM: Any? = Yok
+@JvmField var src: Any? = Yok
 
-var XS: Any? = Yok
+@JvmField var lastM: Any? = Yok
+
+@JvmField var XS: Any? = Yok
 
 fun wrap(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
 var o: Any? = a0_

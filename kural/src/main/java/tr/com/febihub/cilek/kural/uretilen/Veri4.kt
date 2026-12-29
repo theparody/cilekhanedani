@@ -2,6 +2,8 @@
 @file:Suppress("UNUSED_VARIABLE", "UNUSED_PARAMETER", "NAME_SHADOWING", "UNREACHABLE_CODE", "UNUSED_EXPRESSION", "UNUSED_VALUE", "ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE", "UNUSED_ANONYMOUS_PARAMETER", "USELESS_IS_CHECK", "SENSELESS_COMPARISON", "REDUNDANT_LABEL_WARNING", "VARIABLE_WITH_REDUNDANT_INITIALIZER", "FunctionName", "ObjectPropertyName", "LocalVariableName", "SpellCheckingInspection")
 package tr.com.febihub.cilek.kural
 
+import tr.com.febihub.cilek.uc.*
+
 internal fun veri4() {
 CO = nes("h", null, "last", 0.0, "el", null)
 OB_HIT = nes("cali", 4.0, "tas", 8.0, "kutuk", 10.0, "kalas", 12.0, "agac", 18.0, "kaya", 34.0, "hazine", 7.0)

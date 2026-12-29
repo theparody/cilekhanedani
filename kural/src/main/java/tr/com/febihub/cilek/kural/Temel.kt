@@ -1,5 +1,7 @@
 package tr.com.febihub.cilek.kural
 
+import tr.com.febihub.cilek.uc.FDizi
+import tr.com.febihub.cilek.uc.Yerli
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.Instant
@@ -69,12 +71,14 @@ fun bit(o: String, a: Double, b: Double): Double { val x = i32(a); val y = i32(b
 private fun anahtar(k: Any?) = if (k is String) k else yaz(k)
 private fun sirasi(k: Any?): Int = if (k is Double) (if (k == floor(k) && k >= 0 && k < 1e9) k.toInt() else -1) else if (k is String && sayiMi(k)) k.toInt() else -1
 fun ob(o: Any?, k: Any?): Any? = when (o) {
+    is Yerli -> if (o is FDizi && k is Double) o.f[k.toInt()].toDouble() else o.al(anahtar(k))
     is Nes -> o.al(anahtar(k)); is Dizi -> if (k == "length") o.size.toDouble() else { val i = sirasi(k); if (i >= 0) (if (i < o.size) o[i] else Yok) else if (o.isEmpty() && k is Double) Yok else o.ek.al(anahtar(k)) }
     is String -> if (k == "length") o.length.toDouble() else { val i = sirasi(k); if (i in o.indices) o[i].toString() else Yok }
     is Fn -> o.ek.al(anahtar(k)); is Kume -> if (k == "size") o.s.size.toDouble() else Yok; is Harita -> if (k == "size") o.m.size.toDouble() else Yok
     null, Yok -> throw JsHata(nes("message", "Cannot read properties of ${yaz(o)} (reading '${yaz(k)}')")); else -> Yok
 }
 fun ata(o: Any?, k: Any?, v: Any?): Any? { when (o) {
+    is Yerli -> if (o is FDizi && k is Double) o.f[k.toInt()] = say(v).toFloat() else o.koy(anahtar(k), v)
     is Nes -> { val a = anahtar(k); if (o[a] !is Oku) o[a] = v }
     is Dizi -> if (k == "length") { val n = say(v).toInt(); while (o.size > n) o.removeAt(o.size - 1); while (o.size < n) o.add(Yok) } else { val i = sirasi(k); if (i >= 0) { while (o.size <= i) o.add(Yok); o[i] = v } else o.ek[anahtar(k)] = v }
     is Fn -> o.ek[anahtar(k)] = v; null, Yok -> throw JsHata(nes("message", "Cannot set properties of ${yaz(o)} (setting '${yaz(k)}')")); else -> {}
@@ -83,7 +87,7 @@ fun arttir(o: Any?, k: Any?, d: Double, once: Boolean): Double { val e = say(ob(
 fun sil(o: Any?, k: Any?): Boolean { if (o is Nes) o.remove(anahtar(k)); return true }
 fun varMi(k: String, o: Any?): Boolean = when (o) { is Nes -> o.containsKey(k); is Dizi -> sirasi(k).let { it >= 0 && it < o.size }; else -> false }
 fun anahtarlar(o: Any?): List<Any?> = when (o) { is Nes -> o.adlar(); is Dizi -> o.indices.map { it.toString() }; else -> emptyList() }
-fun yinele(o: Any?): List<Any?> = when (o) { is Dizi -> ArrayList(o); is Kume -> o.s.toList(); is Harita -> o.m.entries.map { diz(it.key, it.value) }; is String -> o.map { it.toString() }; is List<*> -> o; else -> throw JsHata(nes("message", "${yaz(o)} is not iterable")) }
+fun yinele(o: Any?): List<Any?> = when (o) { is FDizi -> o.f.map { it.toDouble() }; is Dizi -> ArrayList(o); is Kume -> o.s.toList(); is Harita -> o.m.entries.map { diz(it.key, it.value) }; is String -> o.map { it.toString() }; is List<*> -> o; else -> throw JsHata(nes("message", "${yaz(o)} is not iterable")) }
 fun sira(o: Any?, i: Int): Any? = if (o is Dizi) (if (i < o.size) o[i] else Yok) else yinele(o).let { if (i < it.size) it[i] else Yok }
 fun bos(): Any? = Bos
 /** Kurallarda kalan ekran öğesi erişimleri için etkisiz öğe. */
@@ -91,6 +95,7 @@ val Bos: Nes = Nes().apply { eksik = { k -> when (k) { "contains", "matches", "h
 
 fun cal(f: Any?, vararg a: Any?): Any? = if (f is Fn) f.f(duz(a)) else throw JsHata(nes("message", "${turu(f)} is not a function"))
 fun cm(o: Any?, k: Any?, vararg a0: Any?): Any? { val a = duz(a0); if (k is Double) return cal(ob(o, k), *a); val m = anahtar(k); return when (o) {
+    is Yerli -> o.cagir(m, a)
     is Nes -> { val f = o.al(m); if (f is Fn) f.f(a) else if (f === Yok && m == "hasOwnProperty") o.containsKey(yaz(a[0])) else throw JsHata(nes("message", "$m is not a function")) }
     is Dizi -> diziIs(o, m, a); is String -> metinIs(o, m, a); is Double -> sayiIs(o, m, a); is Tarih -> o.cagir(m, a)
     is Fn -> when (m) { "call" -> o.f(a.drop(1).toTypedArray()); "apply" -> o.f(yinele(a.al(1)).toTypedArray()); "bind" -> o; else -> cal(o.ek.al(m), *a) }
