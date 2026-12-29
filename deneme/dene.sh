@@ -16,16 +16,16 @@ print('ad=%s altın=%s xp=%s tohum=%s eşya=%d' % ((k.get('look') or {}).get('ad
 adb shell settings put secure immersive_mode_confirmations confirmed; adb shell settings put global hide_error_dialogs 1
 adb install -r $O/eski.apk 2>&1 | tail -1; ac
 bekle && yaz "açıldı: $(adb logcat -d -s Cilek | grep -m1 'OYUN HAZIR' | sed 's/.*HAZIR //')" || yaz "AÇILMADI"
-sleep 5; dokun 1500 110 4; adb shell input text FerhatDeneme; sleep 4; cek 1-ad
-adb shell input keyevent KEYCODE_BACK; sleep 3; cek 2-klavye-kapali; dokun 1720 985 10; cek 3-basladi
-for i in 1 2 3 4 5; do dokun 1200 900 2; done; cek 4-oyun
+sleep 45; cek 1-ciftci; dokun 1580 110 6; adb shell input text FerhatDeneme; sleep 8; cek 2-ad
+adb shell input keyevent KEYCODE_ENTER; sleep 6; cek 3-ad-bitti; dokun 1720 985 25; cek 4-basladi
+for i in 1 2 3 4; do dokun 1200 900 5; done; cek 5-oyun
 adb shell dumpsys gfxinfo $P | head -30 > $O/cizim.txt; adb shell dumpsys meminfo $P | head -40 > $O/bellek.txt
 adb shell input keyevent KEYCODE_HOME; sleep 15; adb shell am force-stop $P; sleep 2
 A=$(kayit); yaz "kayıt: $(echo "$A" | ozet)"
 adb install -r $O/yeni.apk 2>&1 | tail -1; yaz "üstüne kuruldu: $(adb shell dumpsys package $P | grep -m1 versionCode | xargs)"
 B=$(kayit); [ -n "$A" ] && [ "$A" = "$B" ] && yaz "güncelleme kaydı değiştirmedi" || yaz "KAYIT FARKLI"
-ac; bekle && yaz "yeni sürüm açıldı" || yaz "YENİ SÜRÜM AÇILMADI"; sleep 8; cek 5-guncel
-adb shell input keyevent KEYCODE_BACK; sleep 6; cek 6-geri; adb shell input keyevent KEYCODE_HOME; sleep 10
+ac; bekle && yaz "yeni sürüm açıldı" || yaz "YENİ SÜRÜM AÇILMADI"; sleep 45; cek 6-guncel
+adb shell input keyevent KEYCODE_BACK; sleep 6; cek 7-geri; adb shell input keyevent KEYCODE_HOME; sleep 10
 yaz "yeni sürümden sonra kayıt: $(kayit | ozet)"
 adb logcat -d -s Cilek GeckoConsole AndroidRuntime | tail -200 > $O/gunluk.txt
 grep -E "OYUN HATASI|FATAL|süreci kapandı" $O/gunluk.txt | head -5 | while read -r l; do yaz "$l"; done

@@ -7,6 +7,7 @@ permissions: { contents: write }
 concurrency: { group: deneme, cancel-in-progress: true }
 jobs:
   dene:
+    strategy: { fail-fast: false, matrix: { api: [30, 35] } }
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -24,7 +25,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 18
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           profile: pixel_6
@@ -36,4 +37,4 @@ jobs:
       - name: Ekranları koy
         if: always()
         run: |
-          cd cikti && rm -f *.apk && ls -la && git init -q -b deneme-ekranlari && git add -A && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Sanal telefon denemesi" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme-ekranlari
+          cd cikti && rm -f *.apk && ls -la && git init -q -b deneme-ekranlari-a${{ matrix.api }} && git add -A && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Sanal telefon denemesi" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme-ekranlari-a${{ matrix.api }}
