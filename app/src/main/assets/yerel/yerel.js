@@ -21,6 +21,8 @@
     }
     new EventSource('olay').onmessage = e => { if (e.data === 'geri') try { geri(); } catch (h) { yolla('hata', 'geri: ' + h.message); } };
     addEventListener('error', e => yolla('hata', `${e.message} ${e.filename || ''}:${e.lineno || 0}`)); addEventListener('unhandledrejection', e => yolla('hata', 'söz: ' + (e.reason && e.reason.message || e.reason)));
+    // klavye ekranın yarısını kaplar: Enter kapatsın
+    addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
     // uygulama zaten tam ekran
     addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '.sr:has(#chk-full), #rotate { display: none !important; }'; document.head.append(s); const t = setInterval(() => { try { if (GAME.world && document.getElementById('splash-screen').style.display === 'none') { clearInterval(t); yolla('hazir', `${innerWidth}x${innerHeight} ${navigator.userAgent}`); } } catch (_) {} }, 400); });
 })();

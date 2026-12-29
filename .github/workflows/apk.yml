@@ -1,7 +1,7 @@
 name: APK
 # main'e gönderilen her değişiklikte APK üretir. gradle.properties'teki sürüm daha önce yayınlanmadıysa Releases'a koyar.
 on:
-  push: { branches: [main, 3d-android] }
+  push: { branches: [main] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: "apk-${{ github.ref }}", cancel-in-progress: true }

@@ -1,7 +1,6 @@
 name: Sanal telefonda dene
 # Oyunu sanal Android telefonda açar, ilerleme kaydeder, üstüne daha yeni sürüm kurar ve kaydın durduğuna bakar.
 on:
-  push: { branches: [3d-android] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: deneme, cancel-in-progress: true }
