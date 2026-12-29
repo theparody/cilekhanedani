@@ -31,11 +31,12 @@ class UstYuz(c: Context) : View(c) { @Volatile private var p: Picture? = null
 @SuppressLint("ViewConstructor")
 class OyunYuzu(c: Context, private val ust: UstYuz, private val depo: Depo, private val cikis: () -> Unit, private val klavye: (String?, Int, FloatArray?) -> Unit) : GLSurfaceView(c), GLSurfaceView.Renderer {
     private val kasa = Kasa(c.assets); private val ressam = Ressam(c.assets); private val cizici = TuvalCizici(kasa); private val yog = resources.displayMetrics.density; private val isler = ConcurrentLinkedQueue<() -> Unit>(); private var asama = 0; private var son = 0L; private var oran = 1f; private var sayKare = 0; private var saySure = 0f; private var boyaSure = 0L; private var boyaSay = 0; private var kuralSure = 0L; private var cizSure = 0L; var bilgi: ((String) -> Unit)? = null
-    @Volatile var dokunma = false; private var komutlar = ArrayList<String>()
+    /** Yavaş sanal telefonda 3D'yi küçük çizmek için; telefonda hep 1. */
+    var kucult = 1f
     init { setEGLContextClientVersion(3); setEGLConfigChooser(Secici); preserveEGLContextOnPause = true; setRenderer(this) }
     fun yap(f: () -> Unit) { isler.add(f) }
 
-    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); if (h <= 0) return; oran = min(1f, 1080f / min(w, h)); holder.setFixedSize((w * oran).roundToInt(), (h * oran).roundToInt()); val a = w / yog.toDouble(); val b = h / yog.toDouble(); yap { if (asama == 0) { Sayfa.en = a; Sayfa.boy = b } else if (abs(Sayfa.en - a) > .5 || abs(Sayfa.boy - b) > .5) { Tarayici.boyut(a, b) } } }
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); if (h <= 0) return; oran = min(1f, 1080f / min(w, h)) * kucult; holder.setFixedSize((w * oran).roundToInt(), (h * oran).roundToInt()); val a = w / yog.toDouble(); val b = h / yog.toDouble(); yap { if (asama == 0) { Sayfa.en = a; Sayfa.boy = b } else if (abs(Sayfa.en - a) > .5 || abs(Sayfa.boy - b) > .5) { Tarayici.boyut(a, b) } } }
     override fun onSurfaceCreated(gl: GL10?, e: EGLConfig?) { if (asama >= 2) { ressam.baslat(); android.opengl.GLES30.glDisable(android.opengl.GLES30.GL_DITHER) } }
     override fun onSurfaceChanged(gl: GL10?, w: Int, h: Int) { ressam.en = w; ressam.boy = h }
 

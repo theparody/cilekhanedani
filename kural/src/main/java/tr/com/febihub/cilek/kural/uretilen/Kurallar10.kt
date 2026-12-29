@@ -9,10 +9,10 @@ playSystemBeep("click")
 var l: Any? = ob(GAME, "areaLvl")
 var n: Any? = ob(FARM_AREAS, l)
 var news: Any? = (if (dogru(n)) newsHTML(art(l, 1.0)) else "")
-showModal(("<span class=\"lv-b\"><svg viewBox=\"0 0 100 96\"><path d=\"M50 3l14 29 32 4-23 22 6 32-29-16-29 16 6-32L4 36l32-4z\"/></svg><b>" + yaz(l) + "</b></span>Çiftlik Seviyesi"), ("<div class=\"lv\">" + yaz((if (dogru(n)) xpBar(ob(ob(FARM_AREAS, (say(l) - 1.0)), "xp"), ob(n, "xp")) else "<p class=\"lv-max\">En yüksek seviyedesin, haritanın tamamı senin.</p>")) + "<div class=\"lv-a\">" + yaz(miniMap(l)) + "<div><div class=\"now\"><small>Açık alan</small><b>" + yaz(cm(areaText(l), "replace", "x", " x ")) + "</b></div>" + (if (dogru(n)) ("<div class=\"nx\"><small>Seviye " + yaz(art(l, 1.0)) + "</small><b>" + yaz(cm(areaText(art(l, 1.0)), "replace", "x", " x ")) + "</b><em>Orman geri çekilir</em></div>") else "") + "</div></div>" + (if (dogru(news)) ("<h4>Seviye " + yaz(art(l, 1.0)) + " ile gelecekler</h4><div class=\"lv-n\">" + yaz(news) + "</div>") else "") + "<div class=\"lv-r\">" + yaz(cm(cm(FARM_AREAS, "map", Fn f782@{ a_ -> 
+showModal(("<span class=\"lv-b\"><svg viewBox=\"0 0 100 96\"><path d=\"M50 3l14 29 32 4-23 22 6 32-29-16-29 16 6-32L4 36l32-4z\"/></svg><b>" + yaz(l) + "</b></span>Çiftlik Seviyesi"), ("<div class=\"lv\">" + yaz((if (dogru(n)) xpBar(ob(ob(FARM_AREAS, (say(l) - 1.0)), "xp"), ob(n, "xp")) else "<p class=\"lv-max\">En yüksek seviyedesin, haritanın tamamı senin.</p>")) + "<div class=\"lv-a\">" + yaz(miniMap(l)) + "<div><div class=\"now\"><small>Açık alan</small><b>" + yaz(cm(areaText(l), "replace", "x", " x ")) + "</b></div>" + (if (dogru(n)) ("<div class=\"nx\"><small>Seviye " + yaz(art(l, 1.0)) + "</small><b>" + yaz(cm(areaText(art(l, 1.0)), "replace", "x", " x ")) + "</b><em>Orman geri çekilir</em></div>") else "") + "</div></div>" + (if (dogru(news)) ("<h4>Seviye " + yaz(art(l, 1.0)) + " ile gelecekler</h4><div class=\"lv-n\">" + yaz(news) + "</div>") else "") + "<div class=\"lv-r\">" + yaz(cm(cm(FARM_AREAS, "map", Fn f783@{ a_ -> 
 var a: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f782 ("<i class=\"" + (if (kiyas("<", art(i, 1.0), l)) "ok" else (if (es(art(i, 1.0), l)) "on" else "")) + "\">" + yaz(art(i, 1.0)) + "</i>")
+return@f783 ("<i class=\"" + (if (kiyas("<", art(i, 1.0), l)) "ok" else (if (es(art(i, 1.0), l)) "on" else "")) + "\">" + yaz(art(i, 1.0)) + "</i>")
 Yok }), "join", "")) + "</div></div>"), diz(nes("text", "Tamam", "bg", "#35a04c")))
 return Yok
 }
@@ -25,14 +25,14 @@ var c: Any? = ob(GAME, "totalCells")
 var free: Any? = enb(0.0, (say(m) - say(c)))
 var nx: Any? = art(m, 5.0)
 var can: Any? = ((say(free) > 0.0) && kiyas(">=", ob(GAME, "money"), landCost))
-showModal("Arazilerin", ("<div class=\"lv\"><div class=\"ld-g\">" + yaz(cm(genel("Array.from", nes("length", 100.0), Fn f783@{ a_ -> 
+showModal("Arazilerin", ("<div class=\"lv\"><div class=\"ld-g\">" + yaz(cm(genel("Array.from", nes("length", 100.0), Fn f784@{ a_ -> 
 var alt1: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f783 ("<i class=\"" + (if (kiyas("<", i, c)) "own" else (if (kiyas("<", i, m)) "free" else (if (kiyas("<", i, nx)) "next" else ""))) + "\"></i>")
-Yok }), "join", "")) + "</div><div class=\"ld-c\"><div class=\"own\"><b>" + yaz(c) + "</b><small>Senin</small></div><div class=\"free\"><b>" + yaz(free) + "</b><small>Alabilirsin</small></div><div class=\"lock\"><b>" + yaz((100.0 - say(m))) + "</b><small>Kilitli</small></div></div>" + (if ((say(m) < 100.0)) ("<h4>Sıradaki 5 arazi hakkı</h4>" + yaz(xpBar((if ((say(m) <= 5.0)) 0.0 else landNeed(m)), landNeed(nx)))) else "<p class=\"lv-max\">Bütün arazi haklarını kazandın.</p>") + "</div>"), diz(nes("text", (if (dogru(free)) "Kapat" else "Tamam"), "bg", (if (dogru(free)) "#7c8a83" else "#35a04c")), Yay((if (dogru(free)) diz(nes("text", ("Arazi al " + yaz(fmtN(landCost))), "bg", (if (dogru(can)) "#35a04c" else "#a9b5ae"), "fn", Fn f784@{ a_ -> 
+return@f784 ("<i class=\"" + (if (kiyas("<", i, c)) "own" else (if (kiyas("<", i, m)) "free" else (if (kiyas("<", i, nx)) "next" else ""))) + "\"></i>")
+Yok }), "join", "")) + "</div><div class=\"ld-c\"><div class=\"own\"><b>" + yaz(c) + "</b><small>Senin</small></div><div class=\"free\"><b>" + yaz(free) + "</b><small>Alabilirsin</small></div><div class=\"lock\"><b>" + yaz((100.0 - say(m))) + "</b><small>Kilitli</small></div></div>" + (if ((say(m) < 100.0)) ("<h4>Sıradaki 5 arazi hakkı</h4>" + yaz(xpBar((if ((say(m) <= 5.0)) 0.0 else landNeed(m)), landNeed(nx)))) else "<p class=\"lv-max\">Bütün arazi haklarını kazandın.</p>") + "</div>"), diz(nes("text", (if (dogru(free)) "Kapat" else "Tamam"), "bg", (if (dogru(free)) "#7c8a83" else "#35a04c")), Yay((if (dogru(free)) diz(nes("text", ("Arazi al " + yaz(fmtN(landCost))), "bg", (if (dogru(can)) "#35a04c" else "#a9b5ae"), "fn", Fn f785@{ a_ -> 
 if (kiyas("<", ob(GAME, "money"), landCost)) {
 playSystemBeep("error")
-return@f784 toast("<b>Altın yetmiyor</b>Tezgâhta satış yapıp biriktir")
+return@f785 toast("<b>Altın yetmiyor</b>Tezgâhta satış yapıp biriktir")
 }
 cm(G_World, "closeSheet")
 cm(G_World, "startLand")
@@ -71,7 +71,7 @@ return Yok
 }
 introT = 0.0
 ata(GAME, "introLvl", n)
-dialog(ob(ob(INTROS, n), "s"), null, Fn f785@{ a_ -> 
+dialog(ob(ob(INTROS, n), "s"), null, Fn f786@{ a_ -> 
 var g: Any? = cm(ob(INTROS, n), "g")
 toast(("<b>Yeni: " + yaz(ob(UNLOCKS, n)) + "</b>Hediye: " + yaz(g)))
 updateUI()
@@ -87,16 +87,16 @@ if (dogru(cm(ob(ob(GAME, "book"), "letters"), "includes", n))) {
 return Yok
 }
 cm(ob(ob(GAME, "book"), "letters"), "push", n)
-cm(ob(ob(GAME, "book"), "letters"), "sort", Fn f786@{ a_ -> 
+cm(ob(ob(GAME, "book"), "letters"), "sort", Fn f787@{ a_ -> 
 var a: Any? = a_.al(0)
 var b: Any? = a_.al(1)
-return@f786 (say(a) - say(b))
+return@f787 (say(a) - say(b))
 Yok })
 saveGame()
-later(Fn f787@{ a_ -> 
+later(Fn f788@{ a_ -> 
 playSystemBeep("high")
-dialog(diz(ob(LETTERS, n)), null, Fn f788@{ a_ -> 
-return@f788 toast(("<b>Kayıp mektup " + yaz(say(ob(ob(ob(GAME, "book"), "letters"), "length"))) + "/8</b>Koleksiyon defterine eklendi"))
+dialog(diz(ob(LETTERS, n)), null, Fn f789@{ a_ -> 
+return@f789 toast(("<b>Kayıp mektup " + yaz(say(ob(ob(ob(GAME, "book"), "letters"), "length"))) + "/8</b>Koleksiyon defterine eklendi"))
 Yok })
 Yok }, 500.0)
 return Yok
@@ -114,9 +114,9 @@ var more: Any? = (say(i) < say(ob(FIND_SEQ, "length")))
 if ((rastgele() > (if (dogru(more)) (0.25 + (0.25 * say(ob(ob(GAME, "book"), "luck")))) else 0.3))) {
 return Yok
 }
-if ((!dogru(more) && dogru(cm(ob(GAME, "obstacles"), "some", Fn f789@{ a_ -> 
+if ((!dogru(more) && dogru(cm(ob(GAME, "obstacles"), "some", Fn f790@{ a_ -> 
 var o: Any? = a_.al(0)
-return@f789 es(ob(o, "t"), "hazine")
+return@f790 es(ob(o, "t"), "hazine")
 Yok })))) {
 return Yok
 }
@@ -143,9 +143,9 @@ return Yok
 val digFind_f = Fn { a_ -> digFind(a_.al(0)) }
 
 fun treasureTick(): Any? {
-if ((((say(ob(ob(GAME, "book"), "map")) >= 4.0) && !dogru(cm(ob(GAME, "obstacles"), "some", Fn f790@{ a_ -> 
+if ((((say(ob(ob(GAME, "book"), "map")) >= 4.0) && !dogru(cm(ob(GAME, "obstacles"), "some", Fn f791@{ a_ -> 
 var o: Any? = a_.al(0)
-return@f790 es(ob(o, "t"), "hazine")
+return@f791 es(ob(o, "t"), "hazine")
 Yok }))) && dogru(cm(G_World, "addOb", "hazine")))) {
 saveGame()
 }
@@ -169,13 +169,13 @@ cm(G_World, "chest", cx, cz)
 playSystemBeep("high")
 saveGame()
 var fin: Any? = Yok
-fin = Fn f791@{ a_ -> 
-return@f791 toast(("<b>Hazine bulundu</b>+" + yaz(cm(gold, "toLocaleString", "tr-TR")) + " altın, 5 dağ ve 5 beyaz çilek tohumu"))
+fin = Fn f792@{ a_ -> 
+return@f792 toast(("<b>Hazine bulundu</b>+" + yaz(cm(gold, "toLocaleString", "tr-TR")) + " altın, 5 dağ ve 5 beyaz çilek tohumu"))
 Yok }
 if (dogru(first)) {
 cm(ob(ob(GAME, "book"), "letters"), "push", 8.0)
-later(Fn f792@{ a_ -> 
-return@f792 dialog(diz(diz("ben", "Sandığın içinde altınların üstünde bir kâğıt var."), ob(LETTERS, 8.0)), null, fin)
+later(Fn f793@{ a_ -> 
+return@f793 dialog(diz(diz("ben", "Sandığın içinde altınların üstünde bir kâğıt var."), ob(LETTERS, 8.0)), null, fin)
 Yok }, 900.0)
 } else {
 cal(fin)
@@ -187,52 +187,52 @@ val openChest_f = Fn { a_ -> openChest(a_.al(0), a_.al(1), a_.al(2)) }
 fun renderBook(): Any? {
 var B: Any? = ob(GAME, "book")
 var cell: Any? = Yok
-cell = Fn f805@{ a_ -> 
+cell = Fn f806@{ a_ -> 
 var ok: Any? = a_.al(0)
 var pic: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 var sub: Any? = a_.al(3)
-return@f805 ("<div class=\"bk " + (if (dogru(ok)) "" else "no") + "\">" + yaz(pic) + "<b>" + yaz((if (dogru(ok)) t else "???")) + "</b><small>" + yaz(sub) + "</small></div>")
+return@f806 ("<div class=\"bk " + (if (dogru(ok)) "" else "no") + "\">" + yaz(pic) + "<b>" + yaz((if (dogru(ok)) t else "???")) + "</b><small>" + yaz(sub) + "</small></div>")
 Yok }
 var head: Any? = Yok
-head = Fn f806@{ a_ -> 
+head = Fn f807@{ a_ -> 
 var id: Any? = a_.al(0)
 var S: Any? = ob(BOOK_SETS, id)
 var a: Any? = cm(S, "all")
 var h: Any? = cm(S, "have")
 var got: Any? = ob(ob(B, "got"), id)
-return@f806 ("<div class=\"bkh\"><h3>" + yaz(ob(S, "name")) + " " + yaz(h) + "/" + yaz(a) + "</h3>" + (if (dogru(got)) "<span>Ödül alındı</span>" else (if (kiyas(">=", h, a)) ("<button class=\"buy\" onclick=\"claimBook('" + yaz(id) + "')\">Ödülü al</button>") else ("<span>Ödül: " + yaz(ob(S, "rw")) + "</span>"))) + "</div>")
+return@f807 ("<div class=\"bkh\"><h3>" + yaz(ob(S, "name")) + " " + yaz(h) + "/" + yaz(a) + "</h3>" + (if (dogru(got)) "<span>Ödül alındı</span>" else (if (kiyas(">=", h, a)) ("<button class=\"buy\" onclick=\"claimBook('" + yaz(id) + "')\">Ödülü al</button>") else ("<span>Ödül: " + yaz(ob(S, "rw")) + "</span>"))) + "</div>")
 Yok }
 var kg: Any? = Yok
-kg = Fn f807@{ a_ -> 
+kg = Fn f808@{ a_ -> 
 var v: Any? = a_.al(0)
-return@f807 (yaz(cm(yaz(v), "replace", ".", ",")) + " kg")
+return@f808 (yaz(cm(yaz(v), "replace", ".", ",")) + " kg")
 Yok }
 var map: Any? = Yok
-map = cm(cm(diz(0.0, 1.0, 2.0, 3.0), "map", Fn f808@{ a_ -> 
+map = cm(cm(diz(0.0, 1.0, 2.0, 3.0), "map", Fn f809@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f808 ("<path d=\"" + yaz(ob(diz("M2 2h46v14q8 4 0 8v24H34q-4-8-8 0H2z", "M52 2h46v46H74q-4-8-8 0H52V24q8-4 0-8z", "M2 52h24q4-8 8 0h14v14q8 4 0 8v24H2z", "M52 52h14q4-8 8 0h24v46H52V74q8-4 0-8z"), i)) + "\" fill=\"" + (if (kiyas("<", i, ob(B, "map"))) "#e8c98a" else "#d9ccb4") + "\" stroke=\"#8a5a30\" stroke-width=\"1.200\" opacity=\"" + yaz((if (kiyas("<", i, ob(B, "map"))) 1.0 else 0.45)) + "\"/>")
+return@f809 ("<path d=\"" + yaz(ob(diz("M2 2h46v14q8 4 0 8v24H34q-4-8-8 0H2z", "M52 2h46v46H74q-4-8-8 0H52V24q8-4 0-8z", "M2 52h24q4-8 8 0h14v14q8 4 0 8v24H2z", "M52 52h14q4-8 8 0h24v46H52V74q8-4 0-8z"), i)) + "\" fill=\"" + (if (kiyas("<", i, ob(B, "map"))) "#e8c98a" else "#d9ccb4") + "\" stroke=\"#8a5a30\" stroke-width=\"1.200\" opacity=\"" + yaz((if (kiyas("<", i, ob(B, "map"))) 1.0 else 0.45)) + "\"/>")
 Yok }), "join", "")
-setHTML("book-list", ((((((((((((((yaz(cal(head, "fish")) + "<div class=\"bkg\">") + yaz(cm(cm(cm(FISH, "filter", Fn f809@{ a_ -> 
+setHTML("book-list", ((((((((((((((yaz(cal(head, "fish")) + "<div class=\"bkg\">") + yaz(cm(cm(cm(FISH, "filter", Fn f810@{ a_ -> 
 var f: Any? = a_.al(0)
-return@f809 ob(f, "kg")
-Yok }), "map", Fn f810@{ a_ -> 
+return@f810 ob(f, "kg")
+Yok }), "map", Fn f811@{ a_ -> 
 var f: Any? = a_.al(0)
 var e: Any? = ob(ob(B, "fish"), ob(f, "n"))
-return@f810 cal(cell, e, fishPic(f, !dogru(e)), ob(f, "n"), (if (dogru(e)) ("" + yaz(ob(e, "n")) + " adet, " + yaz(cal(kg, ob(e, "kg")))) else (if ((!es(ob(f, "s"), Yok))) (yaz(ob(ob(SEASONS, ob(f, "s")), "name")) + " balığı") else "Her mevsim")))
-Yok }), "join", ""))) + "</div>") + yaz(cal(head, "berry"))) + "<div class=\"bkg\">") + yaz(cm(cm(diz("cilek", "dag", "beyaz", "altin"), "map", Fn f811@{ a_ -> 
+return@f811 cal(cell, e, fishPic(f, !dogru(e)), ob(f, "n"), (if (dogru(e)) ("" + yaz(ob(e, "n")) + " adet, " + yaz(cal(kg, ob(e, "kg")))) else (if ((!es(ob(f, "s"), Yok))) (yaz(ob(ob(SEASONS, ob(f, "s")), "name")) + " balığı") else "Her mevsim")))
+Yok }), "join", ""))) + "</div>") + yaz(cal(head, "berry"))) + "<div class=\"bkg\">") + yaz(cm(cm(diz("cilek", "dag", "beyaz", "altin"), "map", Fn f812@{ a_ -> 
 var k: Any? = a_.al(0)
 var e: Any? = ob(ob(B, "berry"), k)
 var i: Any? = ob(ITEMS_INFO, (if (es(k, "cilek")) "strawberry" else k))
-return@f811 cal(cell, e, ob(i, "icon"), ob(i, "name"), (if (dogru(e)) ("" + yaz(fmtN(ob(e, "n"))) + " hasat, en irisi " + yaz(ob(e, "g")) + " gr") else (if (dogru(ob(KINDS, k))) kindLock(k) else "Hasat et")))
-Yok }), "join", ""))) + "</div>") + yaz(cal(head, "fest"))) + "<div class=\"bkg\">") + yaz(cm(cm(FESTS, "map", Fn f812@{ a_ -> 
+return@f812 cal(cell, e, ob(i, "icon"), ob(i, "name"), (if (dogru(e)) ("" + yaz(fmtN(ob(e, "n"))) + " hasat, en irisi " + yaz(ob(e, "g")) + " gr") else (if (dogru(ob(KINDS, k))) kindLock(k) else "Hasat et")))
+Yok }), "join", ""))) + "</div>") + yaz(cal(head, "fest"))) + "<div class=\"bkg\">") + yaz(cm(cm(FESTS, "map", Fn f813@{ a_ -> 
 var f: Any? = a_.al(0)
 var i: Any? = a_.al(1)
 var e: Any? = ob(ob(B, "fest"), i)
-return@f812 cal(cell, ve(e) { ob(e, "w") }, svgI("trophy"), ob(f, "name"), (if (dogru(e)) ("" + yaz(ob(e, "w")) + " kupa, rekor " + yaz(fmtN(ob(e, "best"))) + " " + yaz(ob(f, "unit"))) else (yaz(ob(ob(SEASONS, i), "name")) + " sonunda")))
-Yok }), "join", ""))) + "</div>") + yaz(cal(head, "let"))) + ("<div class=\"bkm\"><svg viewBox=\"0 0 100 100\">" + yaz(map) + (if ((say(ob(B, "map")) >= 4.0)) "<path d=\"M44 44l12 12M56 44l-12 12\" stroke=\"#c62828\" stroke-width=\"5\" stroke-linecap=\"round\"/>" else "") + "</svg><div><b>Hazine haritası " + yaz(ob(B, "map")) + "/4</b><small>" + (if ((say(ob(B, "map")) >= 4.0)) "Hazinenin yeri haritada işaretli, dokunup kaz." else "Mektuplar ve harita parçaları engellerin altından çıkar.") + " Bulunan hazine: " + yaz(ob(ob(GAME, "stats"), "treasure")) + "</small></div></div>")) + yaz(cm(cm(diz(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0), "map", Fn f813@{ a_ -> 
+return@f813 cal(cell, ve(e) { ob(e, "w") }, svgI("trophy"), ob(f, "name"), (if (dogru(e)) ("" + yaz(ob(e, "w")) + " kupa, rekor " + yaz(fmtN(ob(e, "best"))) + " " + yaz(ob(f, "unit"))) else (yaz(ob(ob(SEASONS, i), "name")) + " sonunda")))
+Yok }), "join", ""))) + "</div>") + yaz(cal(head, "let"))) + ("<div class=\"bkm\"><svg viewBox=\"0 0 100 100\">" + yaz(map) + (if ((say(ob(B, "map")) >= 4.0)) "<path d=\"M44 44l12 12M56 44l-12 12\" stroke=\"#c62828\" stroke-width=\"5\" stroke-linecap=\"round\"/>" else "") + "</svg><div><b>Hazine haritası " + yaz(ob(B, "map")) + "/4</b><small>" + (if ((say(ob(B, "map")) >= 4.0)) "Hazinenin yeri haritada işaretli, dokunup kaz." else "Mektuplar ve harita parçaları engellerin altından çıkar.") + " Bulunan hazine: " + yaz(ob(ob(GAME, "stats"), "treasure")) + "</small></div></div>")) + yaz(cm(cm(diz(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0), "map", Fn f814@{ a_ -> 
 var n: Any? = a_.al(0)
-return@f813 (if (dogru(cm(ob(B, "letters"), "includes", n))) ("<button class=\"letter\" onclick=\"dialog([LETTERS[" + yaz(n) + "]],null,()=>switchView('book'))\"><b>" + yaz(n) + ". mektup</b>" + yaz(cm(ob(ob(LETTERS, n), 1.0), "slice", 0.0, 46.0)) + "...</button>") else ("<div class=\"letter no\"><b>" + yaz(n) + ". mektup</b>" + (if (es(n, 7.0)) "Göletin dibinde bir yerde" else (if (es(n, 8.0)) "Hazine sandığında" else "Toprağın altında")) + "</div>"))
+return@f814 (if (dogru(cm(ob(B, "letters"), "includes", n))) ("<button class=\"letter\" onclick=\"dialog([LETTERS[" + yaz(n) + "]],null,()=>switchView('book'))\"><b>" + yaz(n) + ". mektup</b>" + yaz(cm(ob(ob(LETTERS, n), 1.0), "slice", 0.0, 46.0)) + "...</button>") else ("<div class=\"letter no\"><b>" + yaz(n) + ". mektup</b>" + (if (es(n, 7.0)) "Göletin dibinde bir yerde" else (if (es(n, 8.0)) "Hazine sandığında" else "Toprağın altında")) + "</div>"))
 Yok }), "join", ""))))
 return Yok
 }
@@ -269,11 +269,11 @@ var n: Any? = kotlin.math.floor((say(ob(A, "sampleRate")) * 1.7))
 var ir: Any? = cm(A, "createBuffer", 2.0, n, ob(A, "sampleRate"))
 run {
 var c: Any? = 0.0
-d821@ while ((say(c) < 2.0)) {
+d822@ while ((say(c) < 2.0)) {
 var d: Any? = cm(ir, "getChannelData", c)
 run {
 var i: Any? = 0.0
-d822@ while (kiyas("<", i, n)) {
+d823@ while (kiyas("<", i, n)) {
 ata(d, i, (((rastgele() * 2.0) - 1.0) * us((1.0 - (say(i) / say(n))), 2.8)))
 i = say(i) + 1.0
 }
@@ -393,10 +393,10 @@ if ((es(q, 0.0) || es(q, 4.0))) {
 voice(hz(art((say(ob(S, "root")) - 24.0), (if (dogru(q)) (say(ob(c, 2.0)) - (if ((say(ob(c, 2.0)) > 6.0)) 12.0 else 0.0)) else ob(c, 0.0)))), t, (say(dt) * 3.6), 0.15, "sine")
 }
 if (es(q, 0.0)) {
-d823@ for (e823 in yinele(c)) {
-var k: Any? = e823
-d824@ for (e824 in yinele(diz((-7.0), 7.0))) {
-var d: Any? = e824
+d824@ for (e824 in yinele(c)) {
+var k: Any? = e824
+d825@ for (e825 in yinele(diz((-7.0), 7.0))) {
+var d: Any? = e825
 voice(hz(art(ob(S, "root"), k)), t, (say(dt) * 8.2), 0.012, "sawtooth", nes("det", d, "lp", (if (dogru(dark)) 420.0 else 680.0), "a", (say(dt) * 2.0), "hold", 1.0, "rev", 1.0))
 }
 }
@@ -422,7 +422,7 @@ cm(ob(ob(AU, "bus"), "gain"), "setTargetAtTime", v, ob(audioCtx, "currentTime"),
 if (kiyas("<", ob(AU, "next"), ob(audioCtx, "currentTime"))) {
 ata(AU, "next", art(ob(audioCtx, "currentTime"), 0.08))
 }
-d825@ while (kiyas("<", ob(AU, "next"), art(ob(audioCtx, "currentTime"), 0.45))) {
+d826@ while (kiyas("<", ob(AU, "next"), art(ob(audioCtx, "currentTime"), 0.45))) {
 if (es((say(ob(AU, "step")) % 8.0), 0.0)) {
 var w: Any? = wantSong()
 if ((!es(w, ob(AU, "song")))) {
@@ -478,7 +478,7 @@ var vol: Any? = (0.02 + (rastgele() * 0.03))
 var gap: Any? = (0.09 + (rastgele() * 0.09))
 run {
 var i: Any? = 0.0
-d826@ while (kiyas("<", i, n)) {
+d827@ while (kiyas("<", i, n)) {
 var o: Any? = cm(A, "createOscillator")
 var g: Any? = cm(A, "createGain")
 var t: Any? = art(t0, (say(i) * say(gap)))
@@ -508,7 +508,7 @@ ata(ob(p, "pan"), "value", ((rastgele() * 1.8) - 0.9))
 cm(p, "connect", ob(AU, "amb"))
 run {
 var i: Any? = 0.0
-d827@ while ((say(i) < 3.0)) {
+d828@ while ((say(i) < 3.0)) {
 var o: Any? = cm(A, "createOscillator")
 var g: Any? = cm(A, "createGain")
 var t: Any? = art(t0, (say(i) * 0.055))
@@ -530,10 +530,10 @@ val cricket_f = Fn { a_ -> cricket() }
 fun owl(): Any? {
 var A: Any? = audioCtx
 var t0: Any? = art(ob(A, "currentTime"), 0.02)
-d828@ for (e828 in yinele(diz(diz(0.0, 0.22), diz(0.4, 0.5)))) {
-val p829: Any? = e828
-var d: Any? = sira(p829, 0)
-var l: Any? = sira(p829, 1)
+d829@ for (e829 in yinele(diz(diz(0.0, 0.22), diz(0.4, 0.5)))) {
+val p830: Any? = e829
+var d: Any? = sira(p830, 0)
+var l: Any? = sira(p830, 1)
 var o: Any? = cm(A, "createOscillator")
 var g: Any? = cm(A, "createGain")
 cm(ob(o, "frequency"), "setValueAtTime", 390.0, art(t0, d))
@@ -560,7 +560,7 @@ var d: Any? = cm(b, "getChannelData", 0.0)
 var y: Any? = 0.0
 run {
 var i: Any? = 0.0
-d830@ while ((say(i) < say(ob(d, "length")))) {
+d831@ while ((say(i) < say(ob(d, "length")))) {
 y = art(y, ((((rastgele() * 2.0) - 1.0) - say(y)) * 0.08))
 ata(d, i, (say(y) * 3.0))
 i = say(i) + 1.0
@@ -593,7 +593,7 @@ if ((!dogru(on) && dogru(ob(AU, "wind")))) {
 var w: Any? = ob(AU, "wind")
 ata(AU, "wind", null)
 cm(ob(ob(w, "g"), "gain"), "setTargetAtTime", 0.0, ob(A, "currentTime"), 0.8)
-sonra(Fn f831@{ a_ -> 
+sonra(Fn f832@{ a_ -> 
 cm(ob(w, "s"), "stop")
 cm(ob(w, "l"), "stop")
 Yok }, 4000.0)
@@ -645,8 +645,8 @@ ata(ob(GAME, "settings"), "ambVol", 50.0)
 }
 if (es(ob(GAME, "introLvl"), Yok)) {
 ata(GAME, "introLvl", enbL(1.0, bit("|", say(ob(GAME, "areaLvl")), 0.0), farmLevelFor(ob(GAME, "xp"))))
-d832@ for (e832 in yinele(diz("dag", "beyaz", "altin"))) {
-var k: Any? = e832
+d833@ for (e833 in yinele(diz("dag", "beyaz", "altin"))) {
+var k: Any? = e833
 if (dogru(ob(ob(GAME, "stats"), ("k_" + yaz(k))))) {
 ata(ob(ob(GAME, "book"), "berry"), k, nes("n", ob(ob(GAME, "stats"), ("k_" + yaz(k))), "g", 0.0))
 }
@@ -702,9 +702,9 @@ if ((es(r, "t") && (say(ob(d, "storage")) > 0.0))) {
 collectProduct(id)
 }
 playSystemBeep("high")
-toast(("<b>" + yaz(ob(s, "name")) + " işe başladı</b>" + yaz(ob(cm(BUILDINGS_DB, "find", Fn f835@{ a_ -> 
+toast(("<b>" + yaz(ob(s, "name")) + " işe başladı</b>" + yaz(ob(cm(BUILDINGS_DB, "find", Fn f836@{ a_ -> 
 var b: Any? = a_.al(0)
-return@f835 es(ob(b, "id"), id)
+return@f836 es(ob(b, "id"), id)
 Yok }), "name")) + ": " + yaz(ob(ob(ROLE, r), "name"))))
 updateUI()
 saveGame()
@@ -734,26 +734,26 @@ val restStaff_f = Fn { a_ -> restStaff(a_.al(0), a_.al(1)) }
 fun staffRows(a0_: Any? = Yok): Any? {
 var id: Any? = a0_
 var d: Any? = ob(ob(GAME, "producers"), id)
-return (("<div class=\"staff\">" + yaz(cm(cm(diz("t", "p"), "map", Fn f836@{ a_ -> 
+return (("<div class=\"staff\">" + yaz(cm(cm(diz("t", "p"), "map", Fn f837@{ a_ -> 
 var r: Any? = a_.al(0)
 var s: Any? = ob(ob(STAFF, id), r)
 var on: Any? = ob(ob(d, "staff"), r)
 var lk: Any? = ve(!dogru(on)) { staffLock(id, r) }
 var work: Any? = ob(d, ob(ob(ROLE, r), "key"))
-return@f836 ("<div class=\"st " + (if (dogru(on)) "on" else "") + "\"><img alt=\"\" src=\"" + yaz(staffFace(id, r)) + "\"><div><b>" + yaz(ob(s, "name")) + "</b><i>" + yaz(ob(ob(ROLE, r), "name")) + "</i><small>" + yaz(veya(lk) { ob(ob(ROLE, r), "desc") }) + "</small>" + yaz(masterChip(((yaz(id) + "_") + yaz(r)))) + "</div>" + yaz((if (dogru(on)) ("<label class=\"switch\" aria-label=\"" + yaz(ob(s, "name")) + " çalışsın\"><input type=\"checkbox\" " + (if (dogru(work)) "checked" else "") + " onchange=\"restStaff('" + yaz(id) + "','" + yaz(r) + "')\"><span class=\"slider\"></span></label>") else (if (dogru(lk)) svgI("lock") else ("<button class=\"buy\" onclick=\"hireStaff('" + yaz(id) + "','" + yaz(r) + "')\" " + (if (kiyas("<", ob(GAME, "money"), ob(s, "cost"))) "disabled" else "") + ">İşe al<br>" + yaz(fmtN(ob(s, "cost"))) + yaz(COIN) + "</button>")))) + "</div>")
+return@f837 ("<div class=\"st " + (if (dogru(on)) "on" else "") + "\"><img alt=\"\" src=\"" + yaz(staffFace(id, r)) + "\"><div><b>" + yaz(ob(s, "name")) + "</b><i>" + yaz(ob(ob(ROLE, r), "name")) + "</i><small>" + yaz(veya(lk) { ob(ob(ROLE, r), "desc") }) + "</small>" + yaz(masterChip(((yaz(id) + "_") + yaz(r)))) + "</div>" + yaz((if (dogru(on)) ("<label class=\"switch\" aria-label=\"" + yaz(ob(s, "name")) + " çalışsın\"><input type=\"checkbox\" " + (if (dogru(work)) "checked" else "") + " onchange=\"restStaff('" + yaz(id) + "','" + yaz(r) + "')\"><span class=\"slider\"></span></label>") else (if (dogru(lk)) svgI("lock") else ("<button class=\"buy\" onclick=\"hireStaff('" + yaz(id) + "','" + yaz(r) + "')\" " + (if (kiyas("<", ob(GAME, "money"), ob(s, "cost"))) "disabled" else "") + ">İşe al<br>" + yaz(fmtN(ob(s, "cost"))) + yaz(COIN) + "</button>")))) + "</div>")
 Yok }), "join", ""))) + "</div>")
 }
 val staffRows_f = Fn { a_ -> staffRows(a_.al(0)) }
 
 fun staffShop(): Any? {
 var L: Any? = Yok
-L = cm(BUILDINGS_DB, "filter", Fn f837@{ a_ -> 
+L = cm(BUILDINGS_DB, "filter", Fn f838@{ a_ -> 
 var b: Any? = a_.al(0)
-return@f837 ob(ob(GAME, "producers"), ob(b, "id"))
+return@f838 ob(ob(GAME, "producers"), ob(b, "id"))
 Yok })
-return ("<h3>Fabrika çalışanları</h3>" + yaz((if (dogru(say(ob(L, "length")))) cm(cm(L, "map", Fn f838@{ a_ -> 
+return ("<h3>Fabrika çalışanları</h3>" + yaz((if (dogru(say(ob(L, "length")))) cm(cm(L, "map", Fn f839@{ a_ -> 
 var b: Any? = a_.al(0)
-return@f838 ("<div class=\"stb\"><h4>" + yaz(ob(b, "icon")) + " " + yaz(ob(b, "name")) + "</h4>" + yaz(staffRows(ob(b, "id"))) + "</div>")
+return@f839 ("<div class=\"stb\"><h4>" + yaz(ob(b, "icon")) + " " + yaz(ob(b, "name")) + "</h4>" + yaz(staffRows(ob(b, "id"))) + "</div>")
 Yok }), "join", "") else "<p class=\"empty\">Tesis kurunca çalışanları burada görünür.</p>")))
 }
 val staffShop_f = Fn { a_ -> staffShop() }
@@ -777,8 +777,8 @@ val restHelper_f = Fn { a_ -> restHelper(a_.al(0)) }
 fun crewCount(): Any? {
 var on: Any? = 0.0
 var all: Any? = 0.0
-d839@ for (e839 in anahtarlar(HELPERS_DB)) {
-var t: Any? = e839
+d840@ for (e840 in anahtarlar(HELPERS_DB)) {
+var t: Any? = e840
 if ((say(ob(ob(GAME, "helpers"), t)) > 0.0)) {
 all = say(all) + 1.0
 if (dogru(helperOn(t))) {
@@ -786,10 +786,10 @@ on = say(on) + 1.0
 }
 }
 }
-d840@ for (e840 in anahtarlar(ob(GAME, "producers"))) {
-var id: Any? = e840
-d841@ for (e841 in anahtarlar(ROLE)) {
-var r: Any? = e841
+d841@ for (e841 in anahtarlar(ob(GAME, "producers"))) {
+var id: Any? = e841
+d842@ for (e842 in anahtarlar(ROLE)) {
+var r: Any? = e842
 if ((dogru(ob(ob(ob(GAME, "producers"), id), "staff")) && dogru(ob(ob(ob(ob(GAME, "producers"), id), "staff"), r)))) {
 all = say(all) + 1.0
 if (dogru(ob(ob(ob(GAME, "producers"), id), ob(ob(ROLE, r), "key")))) {
@@ -804,14 +804,14 @@ val crewCount_f = Fn { a_ -> crewCount() }
 
 fun restAll(): Any? {
 var go: Any? = es(ob(crewCount(), 0.0), 0.0)
-d842@ for (e842 in anahtarlar(HELPERS_DB)) {
-var t: Any? = e842
+d843@ for (e843 in anahtarlar(HELPERS_DB)) {
+var t: Any? = e843
 ata(ob(GAME, "rest"), t, !dogru(go))
 }
-d843@ for (e843 in anahtarlar(ob(GAME, "producers"))) {
-var id: Any? = e843
-d844@ for (e844 in anahtarlar(ROLE)) {
-var r: Any? = e844
+d844@ for (e844 in anahtarlar(ob(GAME, "producers"))) {
+var id: Any? = e844
+d845@ for (e845 in anahtarlar(ROLE)) {
+var r: Any? = e845
 var d: Any? = ob(ob(GAME, "producers"), id)
 if ((dogru(ob(d, "staff")) && dogru(ob(ob(d, "staff"), r)))) {
 ata(d, ob(ob(ROLE, r), "key"), go)
@@ -831,44 +831,44 @@ return Yok
 val restAll_f = Fn { a_ -> restAll() }
 
 fun crewBar(): Any? {
-val p845: Any? = crewCount()
-var on: Any? = sira(p845, 0)
-var all: Any? = sira(p845, 1)
+val p846: Any? = crewCount()
+var on: Any? = sira(p846, 0)
+var all: Any? = sira(p846, 1)
 return (if (dogru(all)) ("<div class=\"crewbar\"><div><b>" + (if (dogru(on)) ("" + yaz(on) + " çalışan işbaşında") else "Herkes molada") + "</b><small>Toplam " + yaz(all) + " çalışan</small></div><button class=\"buy " + (if (dogru(on)) "stop" else "") + "\" onclick=\"restAll()\">" + (if (dogru(on)) "Hepsini durdur" else "Hepsini çalıştır") + "</button></div>") else "")
 }
 val crewBar_f = Fn { a_ -> crewBar() }
 
 fun esc(a0_: Any? = Yok): Any? {
 var s: Any? = a0_
-return cm(yaz(s), "replace", Duzen("[&<>\"']", "g"), Fn f846@{ a_ -> 
+return cm(yaz(s), "replace", Duzen("[&<>\"']", "g"), Fn f847@{ a_ -> 
 var c: Any? = a_.al(0)
-return@f846 (("&#" + yaz(cm(c, "charCodeAt", 0.0))) + ";")
+return@f847 (("&#" + yaz(cm(c, "charCodeAt", 0.0))) + ";")
 Yok })
 }
 val esc_f = Fn { a_ -> esc(a_.al(0)) }
 
 fun cats(): Any? {
-return cm(ob(GAME, "items"), "filter", Fn f847@{ a_ -> 
+return cm(ob(GAME, "items"), "filter", Fn f848@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f847 es(ob(i, "t"), "kedievi")
+return@f848 es(ob(i, "t"), "kedievi")
 Yok })
 }
 val cats_f = Fn { a_ -> cats() }
 
 fun catOf(a0_: Any? = Yok): Any? {
 var id: Any? = a0_
-return cm(ob(GAME, "items"), "find", Fn f848@{ a_ -> 
+return cm(ob(GAME, "items"), "find", Fn f849@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f848 es(ob(i, "id"), id)
+return@f849 es(ob(i, "id"), id)
 Yok })
 }
 val catOf_f = Fn { a_ -> catOf(a_.al(0)) }
 
 fun catHeart(a0_: Any? = Yok): Any? {
 var it: Any? = a0_
-return say(ob(cm(CAT_HEART, "filter", Fn f849@{ a_ -> 
+return say(ob(cm(CAT_HEART, "filter", Fn f850@{ a_ -> 
 var n: Any? = a_.al(0)
-return@f849 kiyas(">=", veya(ob(it, "love")) { 0.0 }, n)
+return@f850 kiyas(">=", veya(ob(it, "love")) { 0.0 }, n)
 Yok }), "length"))
 }
 val catHeart_f = Fn { a_ -> catHeart(a_.al(0)) }
@@ -949,9 +949,9 @@ bindCat()
 if (es(ob(audioCtx, "state"), "suspended")) {
 cm(audioCtx, "resume")
 }
-sonra(Fn f850@{ a_ -> 
+sonra(Fn f851@{ a_ -> 
 if ((!dogru(ob(CT, "on")) || (!es(ob(CT, "id"), id)))) {
-return@f850 Yok
+return@f851 Yok
 }
 var a: Any? = ob(ob(ob(G_World, "catRoom"), "st"), "act")
 if ((es(a, "sit") || es(a, "tilt"))) {
@@ -1011,7 +1011,7 @@ var e: Any? = cm(G_document, "getElementById", "cx-pad")
 var d: Any? = false
 var x: Any? = 0.0
 var y: Any? = 0.0
-cm(e, "addEventListener", "pointerdown", Fn f851@{ a_ -> 
+cm(e, "addEventListener", "pointerdown", Fn f852@{ a_ -> 
 var ev: Any? = a_.al(0)
 cm(ev, "preventDefault")
 if (dogru(ob(G_document, "activeElement"))) {
@@ -1019,8 +1019,8 @@ cm(ob(G_document, "activeElement"), "blur")
 }
 try {
 cm(e, "setPointerCapture", ob(ev, "pointerId"))
-} catch (h852: Exception) {
-val alt1: Any? = hata(h852)
+} catch (h853: Exception) {
+val alt1: Any? = hata(h853)
 }
 if (es(ob(audioCtx, "state"), "suspended")) {
 cm(audioCtx, "resume")
@@ -1029,14 +1029,14 @@ d = true
 x = ob(ev, "clientX")
 y = ob(ev, "clientY")
 if (dogru(ob(CT, "play"))) {
-return@f851 cm(ob(G_World, "catRoom"), "ptr", "down", x, y)
+return@f852 cm(ob(G_World, "catRoom"), "ptr", "down", x, y)
 }
 if (dogru(ob(CT, "tool"))) {
 brushAt(x, y, true)
 }
 if (dogru(cm(ob(G_World, "catRoom"), "yarn", x, y))) {
 haptic("nib")
-return@f851 Yok
+return@f852 Yok
 }
 var wasSleep: Any? = es(ob(ob(ob(G_World, "catRoom"), "st"), "act"), "sleep")
 var z: Any? = cm(ob(G_World, "catRoom"), "touch", x, y, 0.0, 0.0)
@@ -1050,14 +1050,14 @@ ata(CT, "spin", 1.0)
 if ((dogru(z) && !dogru(catCross()))) {
 if (dogru(wasSleep)) {
 var n0: Any? = simdi()
-ata(CT, "pokes", cm(veya(ob(CT, "pokes")) { diz() }, "filter", Fn f853@{ a_ -> 
+ata(CT, "pokes", cm(veya(ob(CT, "pokes")) { diz() }, "filter", Fn f854@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f853 ((say(n0) - say(q)) < 5000.0)
+return@f854 ((say(n0) - say(q)) < 5000.0)
 Yok }))
 cm(ob(CT, "pokes"), "push", n0)
 if ((say(ob(ob(CT, "pokes"), "length")) > 3.0)) {
 ata(CT, "pokes", diz())
-return@f851 catMad(z, x, y)
+return@f852 catMad(z, x, y)
 }
 }
 haptic("nib")
@@ -1073,30 +1073,30 @@ catSay("zil")
 }
 }
 Yok })
-cm(e, "addEventListener", "pointermove", Fn f854@{ a_ -> 
+cm(e, "addEventListener", "pointermove", Fn f855@{ a_ -> 
 var ev: Any? = a_.al(0)
 if (!dogru(d)) {
-return@f854 Yok
+return@f855 Yok
 }
 var dx: Any? = (say(ob(ev, "clientX")) - say(x))
 var dy: Any? = (say(ob(ev, "clientY")) - say(y))
 x = ob(ev, "clientX")
 y = ob(ev, "clientY")
 if (dogru(ob(CT, "play"))) {
-return@f854 cm(ob(G_World, "catRoom"), "ptr", "move", x, y)
+return@f855 cm(ob(G_World, "catRoom"), "ptr", "move", x, y)
 }
 if (dogru(ob(CT, "spin"))) {
 cm(ob(G_World, "catRoom"), "spin", "move", dx)
-return@f854 Yok
+return@f855 Yok
 }
 if (dogru(ob(CT, "tool"))) {
 brushAt(x, y, true)
 }
 rubCat(x, y, dx, dy)
 Yok })
-d855@ for (e855 in yinele(diz("pointerup", "pointercancel", "lostpointercapture"))) {
-var n: Any? = e855
-cm(e, "addEventListener", n, Fn f856@{ a_ -> 
+d856@ for (e856 in yinele(diz("pointerup", "pointercancel", "lostpointercapture"))) {
+var n: Any? = e856
+cm(e, "addEventListener", n, Fn f857@{ a_ -> 
 if ((dogru(d) && dogru(ob(CT, "play")))) {
 cm(ob(G_World, "catRoom"), "ptr", "up", x, y)
 }
@@ -1214,10 +1214,10 @@ lullaby(true)
 cm(ob(G_World, "catRoom"), "startle")
 catSay("mik")
 haptic("hold")
-sonra(Fn f857@{ a_ -> 
+sonra(Fn f858@{ a_ -> 
 ata(CT, "waking", 0.0)
 if (!dogru(ob(CT, "on"))) {
-return@f857 Yok
+return@f858 Yok
 }
 ata(CT, "woke", simdi())
 cm(ob(G_World, "catRoom"), "setAct", "sit", 3.0)
@@ -1231,24 +1231,24 @@ hiss()
 haptic("error")
 ata(CT, "joy", enb(0.0, (say(ob(CT, "joy")) - 0.4)))
 ata(CT, "full", 0.0)
-ata(CT, "mads", cm(veya(ob(CT, "mads")) { diz() }, "filter", Fn f858@{ a_ -> 
+ata(CT, "mads", cm(veya(ob(CT, "mads")) { diz() }, "filter", Fn f859@{ a_ -> 
 var t: Any? = a_.al(0)
-return@f858 ((say(now) - say(t)) < 25000.0)
+return@f859 ((say(now) - say(t)) < 25000.0)
 Yok }))
 cm(ob(CT, "mads"), "push", now)
 var f: Any? = cm(G_document, "createElement", "i")
 ata(f, "className", "cx-mad")
 ata(f, "textContent", (if (((say(now) - say(veya(ob(CT, "woke")) { 0.0 })) < 900.0)) "Uyandırdın!" else (if (es(z, "gobek")) "Pat!" else "Tıss!")))
 ata(ob(f, "style"), "cssText", ("left:" + yaz(enb(50.0, enk((say(ob(G_window, "innerWidth")) - 50.0), say(x)))) + "px;top:" + yaz((say(y) - 30.0)) + "px"))
-ata(f, "onanimationend", Fn f859@{ a_ -> 
-return@f859 cm(f, "remove")
+ata(f, "onanimationend", Fn f860@{ a_ -> 
+return@f860 cm(f, "remove")
 Yok })
 cm(cm(G_document, "getElementById", "catx"), "appendChild", f)
 if ((say(ob(ob(CT, "mads"), "length")) >= 3.0)) {
 ata(CT, "mads", diz())
-sonra(Fn f860@{ a_ -> 
+sonra(Fn f861@{ a_ -> 
 if (!dogru(ob(CT, "on"))) {
-return@f860 Yok
+return@f861 Yok
 }
 cm(ob(G_World, "catRoom"), "sulk", 6.0)
 toast(("<b>" + yaz(esc(catName(it))) + " sana küstü</b>Biraz bekle, sonra başını okşa"))

@@ -4,6 +4,19 @@ package tr.com.febihub.cilek.kural
 
 import tr.com.febihub.cilek.uc.*
 
+fun pnd(): Any? {
+return ata(GAME, "pond", genel("Object.assign", nes("net", 0.0, "deep", 0.0, "skip", 0.0, "at", 0.0), ob(GAME, "pond")))
+}
+val pnd_f = Fn { a_ -> pnd() }
+
+fun clamp(a0_: Any? = Yok, a1_: Any? = Yok, a2_: Any? = Yok): Any? {
+var v: Any? = a0_
+var a: Any? = a1_
+var b: Any? = a2_
+return (if (kiyas("<", v, a)) a else (if (kiyas(">", v, b)) b else v))
+}
+val clamp_f = Fn { a_ -> clamp(a_.al(0), a_.al(1), a_.al(2)) }
+
 fun mix(a0_: Any? = Yok, a1_: Any? = Yok, a2_: Any? = Yok): Any? {
 var a: Any? = a0_
 var b: Any? = a1_
@@ -25,9 +38,9 @@ var k: Any? = a1_
 var n: Any? = tamSayi(cm(h, "slice", 1.0))
 var t: Any? = (if ((say(k) < 0.0)) 0.0 else 255.0)
 var p: Any? = kotlin.math.abs(say(k))
-return (("rgb(" + yaz(cm(cm(diz(bit(">>", say(n), 16.0), bit("&", bit(">>", say(n), 8.0), 255.0), bit("&", say(n), 255.0)), "map", Fn f557@{ a_ -> 
+return (("rgb(" + yaz(cm(cm(diz(bit(">>", say(n), 16.0), bit("&", bit(">>", say(n), 8.0), 255.0), bit("&", say(n), 255.0)), "map", Fn f558@{ a_ -> 
 var v: Any? = a_.al(0)
-return@f557 yuvarla(say(art(v, ((say(t) - say(v)) * say(p)))))
+return@f558 yuvarla(say(art(v, ((say(t) - say(v)) * say(p)))))
 Yok }), "join"))) + ")")
 }
 val shade_f = Fn { a_ -> shade(a_.al(0), a_.al(1)) }
@@ -38,9 +51,9 @@ var b: Any? = a1_
 var t: Any? = a2_
 var A: Any? = tamSayi(cm(a, "slice", 1.0))
 var B: Any? = tamSayi(cm(b, "slice", 1.0))
-return (("rgb(" + yaz(cm(cm(diz(16.0, 8.0, 0.0), "map", Fn f558@{ a_ -> 
+return (("rgb(" + yaz(cm(cm(diz(16.0, 8.0, 0.0), "map", Fn f559@{ a_ -> 
 var s: Any? = a_.al(0)
-return@f558 yuvarla(say(mix(bit("&", bit(">>", say(A), say(s)), 255.0), bit("&", bit(">>", say(B), say(s)), 255.0), t)))
+return@f559 yuvarla(say(mix(bit("&", bit(">>", say(A), say(s)), 255.0), bit("&", bit(">>", say(B), say(s)), 255.0), t)))
 Yok }), "join"))) + ")")
 }
 val mixHex_f = Fn { a_ -> mixHex(a_.al(0), a_.al(1), a_.al(2)) }
@@ -52,23 +65,23 @@ if (((((!es(box, false)) && (say(ob(ob(GAME, "stats"), "fish")) >= 5.0)) && !dog
 return nes("n", "Paslı Kutu", "b", 0.0, "v", 1.2, "box", 1.0)
 }
 var L: Any? = Yok
-L = cm(FISH, "filter", Fn f559@{ a_ -> 
+L = cm(FISH, "filter", Fn f560@{ a_ -> 
 var x: Any? = a_.al(0)
-return@f559 ve((es(ob(x, "s"), Yok) || es(ob(x, "s"), seasonIdx()))) { veya(!es(box, false)) { ob(x, "kg") } }
+return@f560 ve((es(ob(x, "s"), Yok) || es(ob(x, "s"), seasonIdx()))) { veya(!es(box, false)) { ob(x, "kg") } }
 Yok })
 var W: Any? = Yok
-W = Fn f560@{ a_ -> 
+W = Fn f561@{ a_ -> 
 var x: Any? = a_.al(0)
-return@f560 (say(ob(x, "w")) * (if (((say(ob(x, "w")) <= 10.0) && dogru(ob(x, "kg")))) (0.3 + (1.5 * say(far))) else 1.0))
+return@f561 (say(ob(x, "w")) * (if (((say(ob(x, "w")) <= 10.0) && dogru(ob(x, "kg")))) (0.3 + (1.5 * say(far))) else 1.0))
 Yok }
 var r: Any? = Yok
-r = (rastgele() * say(cm(L, "reduce", Fn f561@{ a_ -> 
+r = (rastgele() * say(cm(L, "reduce", Fn f562@{ a_ -> 
 var a: Any? = a_.al(0)
 var x: Any? = a_.al(1)
-return@f561 art(a, cal(W, x))
+return@f562 art(a, cal(W, x))
 Yok }, 0.0)))
-d562@ for (e562 in yinele(L)) {
-var x: Any? = e562
+d563@ for (e563 in yinele(L)) {
+var x: Any? = e563
 if (kiyas("<", r, cal(W, x))) {
 return x
 }
@@ -135,38 +148,38 @@ var cv: Any? = cm(G_document, "getElementById", "pd-c")
 ata(PD, "cv", cv)
 ata(PD, "c", cm(cv, "getContext", "2d"))
 var at: Any? = Yok
-at = Fn f563@{ a_ -> 
+at = Fn f564@{ a_ -> 
 var ev: Any? = a_.al(0)
 ata(ob(PD, "inp"), "x", ob(ev, "clientX"))
 ata(ob(PD, "inp"), "y", ob(ev, "clientY"))
 Yok }
-cm(cv, "addEventListener", "pointerdown", Fn f564@{ a_ -> 
+cm(cv, "addEventListener", "pointerdown", Fn f565@{ a_ -> 
 var ev: Any? = a_.al(0)
 cm(ev, "preventDefault")
 try {
 cm(cv, "setPointerCapture", ob(ev, "pointerId"))
-} catch (h565: Exception) {
-val alt1: Any? = hata(h565)
+} catch (h566: Exception) {
+val alt1: Any? = hata(h566)
 }
 cal(at, ev)
 ata(ob(PD, "inp"), "d", true)
 pondDown()
 Yok })
 cm(cv, "addEventListener", "pointermove", at)
-d566@ for (e566 in yinele(diz("pointerup", "pointercancel", "lostpointercapture"))) {
-var n: Any? = e566
-cm(cv, "addEventListener", n, Fn f567@{ a_ -> 
+d567@ for (e567 in yinele(diz("pointerup", "pointercancel", "lostpointercapture"))) {
+var n: Any? = e567
+cm(cv, "addEventListener", n, Fn f568@{ a_ -> 
 if (dogru(ob(ob(PD, "inp"), "d"))) {
 ata(ob(PD, "inp"), "d", false)
 pondUp()
 }
 Yok })
 }
-cm(cv, "addEventListener", "contextmenu", Fn f568@{ a_ -> 
+cm(cv, "addEventListener", "contextmenu", Fn f569@{ a_ -> 
 var ev: Any? = a_.al(0)
-return@f568 cm(ev, "preventDefault")
+return@f569 cm(ev, "preventDefault")
 Yok })
-cm(G_window, "addEventListener", "resize", Fn f569@{ a_ -> 
+cm(G_window, "addEventListener", "resize", Fn f570@{ a_ -> 
 if (dogru(fish)) {
 pondSize()
 }
@@ -174,13 +187,13 @@ Yok })
 }
 ata(PD, "man", null)
 var im: Any? = G_Image()
-ata(im, "onload", Fn f570@{ a_ -> 
-return@f570 ata(PD, "man", im)
+ata(im, "onload", Fn f571@{ a_ -> 
+return@f571 ata(PD, "man", im)
 Yok })
 try {
 ata(im, "src", cm(G_World, "farmerShot", ob(GAME, "look"), 1.05))
-} catch (h571: Exception) {
-val alt1: Any? = hata(h571)
+} catch (h572: Exception) {
+val alt1: Any? = hata(h572)
 }
 pondSize()
 pondHub()
@@ -261,9 +274,9 @@ val pondHead_f = Fn { a_ -> pondHead(a_.al(0), a_.al(1)) }
 fun pondHub(): Any? {
 ata(PD, "P", diz())
 ata(PD, "tx", diz())
-fish = nes("k", "hub", "t", 0.0, "fs", cm(diz(0.0, 1.0, 2.0, 3.0, 4.0), "map", Fn f572@{ a_ -> 
+fish = nes("k", "hub", "t", 0.0, "fs", cm(diz(0.0, 1.0, 2.0, 3.0, 4.0), "map", Fn f573@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f572 nes("f", pickFish(0.5, false), "x", rastgele(), "y", rastgele(), "v", (say(rnd(0.03, 0.07)) * (if (dogru((say(i) % 2.0))) 1.0 else (-1.0))), "p", (rastgele() * 6.0))
+return@f573 nes("f", pickFish(0.5, false), "x", rastgele(), "y", rastgele(), "v", (say(rnd(0.03, 0.07)) * (if (dogru((say(i) % 2.0))) 1.0 else (-1.0))), "p", (rastgele() * 6.0))
 Yok }))
 pondMsg("")
 hubCards()
@@ -276,21 +289,21 @@ var n: Any? = baits()
 var R: Any? = pnd()
 var done: Any? = ob(ob(GAME, "stats"), "fish")
 var rec: Any? = Yok
-rec = nes("olta", ("" + yaz(say(ob(cm(FISH, "filter", Fn f573@{ a_ -> 
+rec = nes("olta", ("" + yaz(say(ob(cm(FISH, "filter", Fn f574@{ a_ -> 
 var f: Any? = a_.al(0)
-return@f573 ve(ob(f, "kg")) { ob(ob(ob(GAME, "book"), "fish"), ob(f, "n")) }
-Yok }), "length"))) + "/" + yaz(say(ob(cm(FISH, "filter", Fn f574@{ a_ -> 
+return@f574 ve(ob(f, "kg")) { ob(ob(ob(GAME, "book"), "fish"), ob(f, "n")) }
+Yok }), "length"))) + "/" + yaz(say(ob(cm(FISH, "filter", Fn f575@{ a_ -> 
 var f: Any? = a_.al(0)
-return@f574 ob(f, "kg")
+return@f575 ob(f, "kg")
 Yok }), "length"))) + " tür"), "tas", (if (dogru(ob(R, "skip"))) ("Rekor " + yaz(ob(R, "skip"))) else ""), "kepce", (if (dogru(ob(R, "net"))) ("Rekor " + yaz(ob(R, "net"))) else ""), "derin", (if (dogru(ob(R, "deep"))) ("Rekor " + yaz(ob(R, "deep")) + " m") else ""))
 pondHead("Balık Göleti", (if (kiyas("<", n, BAIT_MAX)) ("Yeni yem " + yaz(sureYaz((say(baitMs()) - (simdi() - say(ob(ob(GAME, "bait"), "t"))))))) else "Yem kutusu dolu"))
 setHTML("pd-chip", ("" + yaz(svgI("fish")) + yaz(fmtN(ob(ob(GAME, "inventory"), "balik"))) + "<i></i>Yem " + yaz(n) + "/" + yaz(BAIT_MAX)))
-setHTML("pd-bot", ("<div class=\"pd-g\">" + yaz(cm(cm(genel("Object.keys", PGAMES), "map", Fn f575@{ a_ -> 
+setHTML("pd-bot", ("<div class=\"pd-g\">" + yaz(cm(cm(genel("Object.keys", PGAMES), "map", Fn f576@{ a_ -> 
 var k: Any? = a_.al(0)
 var g: Any? = ob(PGAMES, k)
 var lock: Any? = kiyas("<", done, ob(g, "need"))
 var no: Any? = kiyas("<", n, ob(g, "bait"))
-return@f575 ("<button class=\"pd-card " + yaz(k) + "\" onclick=\"pondPlay('" + yaz(k) + "')\" " + (if ((dogru(lock) || dogru(no))) "disabled" else "") + "><svg viewBox=\"0 0 64 50\">" + yaz(ob(PICO, k)) + "</svg><b>" + yaz(ob(g, "n")) + "</b><small>" + yaz((if (dogru(lock)) ("" + yaz((say(ob(g, "need")) - say(done))) + " balık daha tut, açılsın") else ob(g, "d"))) + "</small><em>" + (if (dogru(lock)) "Kilitli" else (if (dogru(no)) ("" + yaz(ob(g, "bait")) + " yem lazım") else (if (dogru(ob(g, "bait"))) (yaz(ob(g, "bait")) + " yem") else "Yemsiz"))) + (if ((dogru(ob(rec, k)) && !dogru(lock))) ("<u>" + yaz(ob(rec, k)) + "</u>") else "") + "</em></button>")
+return@f576 ("<button class=\"pd-card " + yaz(k) + "\" onclick=\"pondPlay('" + yaz(k) + "')\" " + (if ((dogru(lock) || dogru(no))) "disabled" else "") + "><svg viewBox=\"0 0 64 50\">" + yaz(ob(PICO, k)) + "</svg><b>" + yaz(ob(g, "n")) + "</b><small>" + yaz((if (dogru(lock)) ("" + yaz((say(ob(g, "need")) - say(done))) + " balık daha tut, açılsın") else ob(g, "d"))) + "</small><em>" + (if (dogru(lock)) "Kilitli" else (if (dogru(no)) ("" + yaz(ob(g, "bait")) + " yem lazım") else (if (dogru(ob(g, "bait"))) (yaz(ob(g, "bait")) + " yem") else "Yemsiz"))) + (if ((dogru(ob(rec, k)) && !dogru(lock))) ("<u>" + yaz(ob(rec, k)) + "</u>") else "") + "</em></button>")
 Yok }), "join", "")) + "</div>"))
 return Yok
 }
@@ -428,7 +441,7 @@ cm(c, "lineTo", ((-say(L)) * 0.2), (say(H) * 0.68))
 cm(c, "lineTo", ((-say(L)) * 0.22), (say(H) * 0.22))
 cm(c, "fill")
 var body: Any? = Yok
-body = Fn f576@{ a_ -> 
+body = Fn f577@{ a_ -> 
 cm(c, "beginPath")
 cm(c, "moveTo", (say(L) * 0.5), (say(H) * 0.04))
 cm(c, "bezierCurveTo", (say(L) * 0.38), ((-say(H)) * 0.5), (say(L) * 0.1), ((-say(H)) * 0.62), ((-say(L)) * 0.1), ((-say(H)) * 0.4))
@@ -459,7 +472,7 @@ ata(c, "strokeStyle", "rgba(40,60,25,.5)")
 ata(c, "lineWidth", (say(L) * 0.035))
 run {
 var i: Any? = 0.0
-d577@ while ((say(i) < 5.0)) {
+d578@ while ((say(i) < 5.0)) {
 cm(c, "beginPath")
 cm(c, "moveTo", (say(L) * (0.2 - (say(i) * 0.1))), ((-say(H)) * 0.6))
 cm(c, "lineTo", (say(L) * (0.18 - (say(i) * 0.1))), (say(H) * 0.12))
@@ -472,7 +485,7 @@ if (dogru(ob(f, "dots"))) {
 ata(c, "fillStyle", ob(f, "dots"))
 run {
 var i: Any? = 0.0
-d578@ while ((say(i) < 15.0)) {
+d579@ while ((say(i) < 15.0)) {
 cm(c, "beginPath")
 cm(c, "arc", (say(L) * (0.2 - ((((say(i) * 37.0) % 100.0) / 100.0) * 0.5))), (say(H) * ((-0.3) + ((((say(i) * 53.0) % 100.0) / 100.0) * 0.42))), ((say(L) * 0.012) + (((say(i) % 3.0) * say(L)) * 0.004)), 0.0, 7.0)
 cm(c, "fill")
@@ -485,10 +498,10 @@ ata(c, "strokeStyle", "rgba(0,0,0,.13)")
 ata(c, "lineWidth", (say(L) * 0.008))
 run {
 var x: Any? = 0.0
-d579@ while ((say(x) < 6.0)) {
+d580@ while ((say(x) < 6.0)) {
 run {
 var y: Any? = 0.0
-d580@ while ((say(y) < 4.0)) {
+d581@ while ((say(y) < 4.0)) {
 cm(c, "beginPath")
 cm(c, "arc", (say(L) * (0.14 - (say(x) * 0.075))), (say(H) * (((-0.3) + (say(y) * 0.2)) + ((say(x) % 2.0) * 0.1))), (say(L) * 0.04), (-1.2), 1.2)
 cm(c, "stroke")
@@ -516,8 +529,8 @@ cm(c, "restore")
 if (dogru(ob(f, "whisk"))) {
 ata(c, "strokeStyle", dk)
 ata(c, "lineWidth", (say(L) * 0.012))
-d581@ for (e581 in yinele(diz((-1.0), 1.0))) {
-var s: Any? = e581
+d582@ for (e582 in yinele(diz((-1.0), 1.0))) {
+var s: Any? = e582
 cm(c, "beginPath")
 cm(c, "moveTo", (say(L) * 0.46), (say(H) * 0.12))
 cm(c, "quadraticCurveTo", (say(L) * 0.56), (say(H) * (0.25 + (say(s) * 0.2))), (say(L) * 0.6), (say(H) * (0.5 + (say(s) * 0.3))))
@@ -587,23 +600,23 @@ cm(g, "addColorStop", 1.0, ob(p, 1.0))
 ata(c, "fillStyle", g)
 cm(c, "fillRect", 0.0, 0.0, W, S)
 ata(c, "fillStyle", "rgba(255,255,255,.85)")
-d582@ for (e582 in yinele(diz(diz(0.2, 0.42, 17.0), diz(0.72, 0.3, 22.0)))) {
-val p583: Any? = e582
-var x: Any? = sira(p583, 0)
-var y: Any? = sira(p583, 1)
-var r: Any? = sira(p583, 2)
-d584@ for (e584 in yinele(diz(diz((-1.2), 0.25, 0.7), diz(0.0, 0.0, 1.0), diz(1.1, 0.2, 0.75), diz(2.0, 0.35, 0.5)))) {
-val p585: Any? = e584
-var a: Any? = sira(p585, 0)
-var b: Any? = sira(p585, 1)
-var k: Any? = sira(p585, 2)
+d583@ for (e583 in yinele(diz(diz(0.2, 0.42, 17.0), diz(0.72, 0.3, 22.0)))) {
+val p584: Any? = e583
+var x: Any? = sira(p584, 0)
+var y: Any? = sira(p584, 1)
+var r: Any? = sira(p584, 2)
+d585@ for (e585 in yinele(diz(diz((-1.2), 0.25, 0.7), diz(0.0, 0.0, 1.0), diz(1.1, 0.2, 0.75), diz(2.0, 0.35, 0.5)))) {
+val p586: Any? = e585
+var a: Any? = sira(p586, 0)
+var b: Any? = sira(p586, 1)
+var k: Any? = sira(p586, 2)
 cm(c, "beginPath")
 cm(c, "arc", ((say(W) * say(x)) + (say(a) * say(r))), ((say(S) * say(y)) + (say(b) * say(r))), (say(r) * say(k)), 0.0, 7.0)
 cm(c, "fill")
 }
 }
 var hill: Any? = Yok
-hill = Fn f586@{ a_ -> 
+hill = Fn f587@{ a_ -> 
 var y: Any? = a_.al(0)
 var a: Any? = a_.al(1)
 var n: Any? = a_.al(2)
@@ -614,7 +627,7 @@ cm(c, "beginPath")
 cm(c, "moveTo", 0.0, S)
 run {
 var x: Any? = 0.0
-d587@ while (kiyas("<=", x, W)) {
+d588@ while (kiyas("<=", x, W)) {
 cm(c, "lineTo", x, art(y, (kotlin.math.sin(say(art((((say(x) / say(W)) * 6.2832) * say(n)), o))) * say(a))))
 x = art(x, 4.0)
 }
@@ -626,7 +639,7 @@ cal(hill, (say(S) * 0.72), (say(S) * 0.07), 1.0, 1.0, shadeRgb(ob(p, 2.0), 0.45)
 cal(hill, (say(S) * 0.83), (say(S) * 0.05), 2.0, 3.0, shadeRgb(ob(p, 2.0), 0.2))
 run {
 var i: Any? = 0.0
-d588@ while ((say(i) < 17.0)) {
+d589@ while ((say(i) < 17.0)) {
 var x: Any? = ((say(art(i, 0.5)) / 17.0) * say(W))
 var r: Any? = (12.0 + ((say(i) * 7.0) % 9.0))
 ata(c, "fillStyle", shade((if (dogru((say(i) % 3.0))) ob(p, 2.0) else ob(p, 3.0)), (if (dogru((say(i) % 2.0))) (-0.12) else 0.0)))
@@ -638,11 +651,11 @@ cm(c, "lineTo", (say(x) - (say(r) * 0.85)), (say(S) - 6.0))
 cm(c, "fill")
 } else {
 cm(c, "fillRect", (say(x) - 1.5), (say(S) - say(r)), 3.0, r)
-d589@ for (e589 in yinele(diz(diz((-0.5), (-1.1), 0.75), diz(0.5, (-1.05), 0.75), diz(0.0, (-1.6), 0.8)))) {
-val p590: Any? = e589
-var a: Any? = sira(p590, 0)
-var b: Any? = sira(p590, 1)
-var k: Any? = sira(p590, 2)
+d590@ for (e590 in yinele(diz(diz((-0.5), (-1.1), 0.75), diz(0.5, (-1.05), 0.75), diz(0.0, (-1.6), 0.8)))) {
+val p591: Any? = e590
+var a: Any? = sira(p591, 0)
+var b: Any? = sira(p591, 1)
+var k: Any? = sira(p591, 2)
 cm(c, "beginPath")
 cm(c, "arc", art(x, (say(a) * say(r))), art(S, (say(b) * say(r))), (say(r) * say(k)), 0.0, 7.0)
 cm(c, "fill")
@@ -681,7 +694,7 @@ cm(c, "beginPath")
 cm(c, "moveTo", 0.0, h)
 run {
 var x: Any? = 0.0
-d591@ while (kiyas("<=", x, W)) {
+d592@ while (kiyas("<=", x, W)) {
 cm(c, "lineTo", x, (((say(h) - 26.0) - (kotlin.math.sin((say(x) * 0.02)) * 10.0)) - (kotlin.math.sin((say(x) * 0.051)) * 6.0)))
 x = art(x, 6.0)
 }
@@ -690,7 +703,7 @@ cm(c, "lineTo", W, h)
 cm(c, "fill")
 run {
 var i: Any? = 0.0
-d592@ while ((say(i) < 12.0)) {
+d593@ while ((say(i) < 12.0)) {
 ata(c, "fillStyle", (if (dogru((say(i) % 2.0))) "#1c5670" else "#174a60"))
 cm(c, "beginPath")
 cm(c, "ellipse", ((say(i) * 83.0) % say(W)), ((say(h) - 20.0) - ((say(i) % 3.0) * 5.0)), (14.0 + ((say(i) % 4.0) * 6.0)), (9.0 + ((say(i) % 3.0) * 4.0)), 0.0, 0.0, 7.0)
@@ -710,7 +723,7 @@ cm(c, "save")
 ata(c, "globalCompositeOperation", "lighter")
 run {
 var i: Any? = 0.0
-d593@ while ((say(i) < 5.0)) {
+d594@ while ((say(i) < 5.0)) {
 var x: Any? = ((say(ob(PD, "W")) * (0.1 + (say(i) * 0.22))) + (kotlin.math.sin(say(art((say(ob(fish, "t")) * 0.3), i))) * 18.0))
 var g: Any? = cm(c, "createLinearGradient", 0.0, S, 0.0, art(S, (say(h) * 0.7)))
 cm(g, "addColorStop", 0.0, "rgba(190,240,255,.11)")
@@ -732,13 +745,13 @@ val rays_f = Fn { a_ -> rays(a_.al(0), a_.al(1), a_.al(2)) }
 
 fun weeds(a0_: Any? = Yok): Any? {
 var c: Any? = a0_
-val p594: Any? = PD
-var W: Any? = ob(p594, "W")
-var H: Any? = ob(p594, "H")
+val p595: Any? = PD
+var W: Any? = ob(p595, "W")
+var H: Any? = ob(p595, "H")
 ata(c, "lineCap", "round")
 run {
 var i: Any? = 0.0
-d595@ while ((say(i) < 11.0)) {
+d596@ while ((say(i) < 11.0)) {
 var x: Any? = (((say(i) * 97.0) + 20.0) % say(W))
 var h: Any? = (40.0 + ((say(i) * 31.0) % 50.0))
 ata(c, "strokeStyle", (if (dogru((say(i) % 2.0))) "#2f7d5c" else "#256a55"))
@@ -757,21 +770,21 @@ val weeds_f = Fn { a_ -> weeds(a_.al(0)) }
 fun surf(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
 var c: Any? = a0_
 var S: Any? = a1_
-val p596: Any? = PD
-var W: Any? = ob(p596, "W")
+val p597: Any? = PD
+var W: Any? = ob(p597, "W")
 var t: Any? = ob(fish, "t")
-d597@ for (e597 in yinele(diz(diz(4.0, 0.022, "rgba(255,255,255,.35)", 0.0), diz(3.0, 0.035, "rgba(255,255,255,.18)", 9.0)))) {
-val p598: Any? = e597
-var a: Any? = sira(p598, 0)
-var s: Any? = sira(p598, 1)
-var col: Any? = sira(p598, 2)
-var dy: Any? = sira(p598, 3)
+d598@ for (e598 in yinele(diz(diz(4.0, 0.022, "rgba(255,255,255,.35)", 0.0), diz(3.0, 0.035, "rgba(255,255,255,.18)", 9.0)))) {
+val p599: Any? = e598
+var a: Any? = sira(p599, 0)
+var s: Any? = sira(p599, 1)
+var col: Any? = sira(p599, 2)
+var dy: Any? = sira(p599, 3)
 ata(c, "strokeStyle", col)
 ata(c, "lineWidth", (if (dogru(dy)) 2.0 else 3.0))
 cm(c, "beginPath")
 run {
 var x: Any? = 0.0
-d599@ while (kiyas("<=", x, W)) {
+d600@ while (kiyas("<=", x, W)) {
 cm(c, "lineTo", x, art(art(S, dy), ((kotlin.math.sin(say(art(((say(x) * say(s)) + (say(t) * 1.7)), dy))) * say(a)) * 0.6)))
 x = art(x, 8.0)
 }
@@ -786,9 +799,9 @@ fun sideScene(a0_: Any? = Yok, a1_: Any? = Yok, a2_: Any? = Yok): Any? {
 var c: Any? = a0_
 var S: Any? = a1_
 var hud: Any? = a2_
-val p600: Any? = PD
-var W: Any? = ob(p600, "W")
-var H: Any? = ob(p600, "H")
+val p601: Any? = PD
+var W: Any? = ob(p601, "W")
+var H: Any? = ob(p601, "H")
 cm(c, "drawImage", layer(("sky" + yaz(S)), W, S, skyArt_f), 0.0, 0.0, W, S)
 cm(c, "drawImage", layer(("wat" + yaz(S)), W, (say(H) - say(S)), waterArt_f), 0.0, S, W, (say(H) - say(S)))
 rays(c, S, (say(H) - say(S)))
@@ -803,8 +816,8 @@ var S: Any? = a1_
 var w: Any? = (say(ob(PD, "W")) * 0.33)
 var y: Any? = (say(S) - 24.0)
 ata(c, "fillStyle", "#6e4a2b")
-d601@ for (e601 in yinele(diz(16.0, (say(w) - 24.0)))) {
-var x: Any? = e601
+d602@ for (e602 in yinele(diz(16.0, (say(w) - 24.0)))) {
+var x: Any? = e602
 cm(c, "fillRect", x, y, 11.0, 90.0)
 }
 var m: Any? = ob(PD, "man")
@@ -820,7 +833,7 @@ ata(c, "strokeStyle", "rgba(70,40,15,.45)")
 ata(c, "lineWidth", 1.5)
 run {
 var x: Any? = 18.0
-d602@ while (kiyas("<", x, w)) {
+d603@ while (kiyas("<", x, w)) {
 cm(c, "beginPath")
 cm(c, "moveTo", x, y)
 cm(c, "lineTo", x, art(y, 11.0))
@@ -931,7 +944,7 @@ var n: Any? = (if (a2_ === Yok) 12.0 else a2_)
 var v: Any? = (if (a3_ === Yok) 150.0 else a3_)
 run {
 var i: Any? = 0.0
-d603@ while (kiyas("<", i, n)) {
+d604@ while (kiyas("<", i, n)) {
 cm(ob(PD, "P"), "push", nes("x", x, "y", y, "vx", (say(rnd((-0.6), 0.6)) * say(v)), "vy", ((-say(rnd(0.4, 1.2))) * say(v)), "r", rnd(1.5, 4.0), "t", 0.0, "g", 420.0, "l", 0.7))
 i = say(i) + 1.0
 }
@@ -947,7 +960,7 @@ var y: Any? = a1_
 var n: Any? = (if (a2_ === Yok) 3.0 else a2_)
 run {
 var i: Any? = 0.0
-d604@ while (kiyas("<", i, n)) {
+d605@ while (kiyas("<", i, n)) {
 cm(ob(PD, "P"), "push", nes("x", art(x, rnd((-8.0), 8.0)), "y", y, "vx", rnd((-8.0), 8.0), "vy", (-say(rnd(30.0, 70.0))), "r", rnd(1.5, 4.0), "t", 0.0, "g", 0.0, "l", 1.0, "b", 1.0))
 i = say(i) + 1.0
 }
@@ -958,8 +971,8 @@ val bubbles_f = Fn { a_ -> bubbles(a_.al(0), a_.al(1), a_.al(2)) }
 
 fun fxStep(a0_: Any? = Yok): Any? {
 var dt: Any? = a0_
-d605@ for (e605 in yinele(ob(PD, "P"))) {
-var p: Any? = e605
+d606@ for (e606 in yinele(ob(PD, "P"))) {
+var p: Any? = e606
 ata(p, "t", art(ob(p, "t"), dt))
 if (!dogru(ob(p, "ring"))) {
 ata(p, "x", art(ob(p, "x"), (say(ob(p, "vx")) * say(dt))))
@@ -967,18 +980,18 @@ ata(p, "y", art(ob(p, "y"), (say(ob(p, "vy")) * say(dt))))
 ata(p, "vy", art(ob(p, "vy"), (say(ob(p, "g")) * say(dt))))
 }
 }
-ata(PD, "P", cm(cm(ob(PD, "P"), "filter", Fn f606@{ a_ -> 
+ata(PD, "P", cm(cm(ob(PD, "P"), "filter", Fn f607@{ a_ -> 
 var p: Any? = a_.al(0)
-return@f606 kiyas("<", ob(p, "t"), ob(p, "l"))
+return@f607 kiyas("<", ob(p, "t"), ob(p, "l"))
 Yok }), "slice", (-140.0)))
-d607@ for (e607 in yinele(ob(PD, "tx"))) {
-var t: Any? = e607
+d608@ for (e608 in yinele(ob(PD, "tx"))) {
+var t: Any? = e608
 ata(t, "t", art(ob(t, "t"), dt))
 ata(t, "y", say(ob(t, "y")) - ((say(dt) * 34.0)))
 }
-ata(PD, "tx", cm(ob(PD, "tx"), "filter", Fn f608@{ a_ -> 
+ata(PD, "tx", cm(ob(PD, "tx"), "filter", Fn f609@{ a_ -> 
 var t: Any? = a_.al(0)
-return@f608 (say(ob(t, "t")) < 1.1)
+return@f609 (say(ob(t, "t")) < 1.1)
 Yok }))
 return Yok
 }
@@ -987,8 +1000,8 @@ val fxStep_f = Fn { a_ -> fxStep(a_.al(0)) }
 fun fxDraw(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
 var c: Any? = a0_
 var flat: Any? = (if (a1_ === Yok) 0.32 else a1_)
-d609@ for (e609 in yinele(ob(PD, "P"))) {
-var p: Any? = e609
+d610@ for (e610 in yinele(ob(PD, "P"))) {
+var p: Any? = e610
 var a: Any? = (1.0 - (say(ob(p, "t")) / say(ob(p, "l"))))
 if (dogru(ob(p, "ring"))) {
 ata(c, "strokeStyle", ("rgba(255,255,255," + yaz((say(a) * 0.8)) + ")"))
@@ -1011,8 +1024,8 @@ cm(c, "fill")
 ata(c, "globalAlpha", 1.0)
 }
 }
-d610@ for (e610 in yinele(ob(PD, "tx"))) {
-var t: Any? = e610
+d611@ for (e611 in yinele(ob(PD, "tx"))) {
+var t: Any? = e611
 big(c, ob(t, "s"), ob(t, "x"), ob(t, "y"), veya(ob(t, "sz")) { 24.0 }, veya(ob(t, "col")) { "#fff" }, clamp(((1.1 - say(ob(t, "t"))) * 3.0), 0.0, 1.0))
 }
 return Yok
@@ -1098,18 +1111,18 @@ var now: Any? = simdi()
 var L: Any? = diz()
 var v: Any? = ob(GAME, "visit")
 var m: Any? = Yok
-m = Fn f726@{ a_ -> 
+m = Fn f727@{ a_ -> 
 var ms: Any? = a_.al(0)
-return@f726 mmssT(ms)
+return@f727 mmssT(ms)
 Yok }
 if ((dogru(v) && dogru(ob(v, "who")))) {
 cm(L, "push", ("<button onclick=\"World.look('visit');openVisit()\"><img alt=\"\" src=\"" + yaz(face(ob(v, "who"))) + "\"><span>" + yaz(ob(ob(FRIENDS_DB, ob(v, "who")), "name")) + "<small>" + yaz(cal(m, (say(ob(v, "until")) - say(now)))) + "</small></span></button>"))
 }
 if (dogru(festOn())) {
 var r: Any? = Yok
-r = art(cm(festRows(), "findIndex", Fn f727@{ a_ -> 
+r = art(cm(festRows(), "findIndex", Fn f728@{ a_ -> 
 var x: Any? = a_.al(0)
-return@f727 ob(x, 2.0)
+return@f728 ob(x, 2.0)
 Yok }), 1.0)
 cm(L, "push", ("<button class=\"fe\" onclick=\"showFest()\">" + yaz(svgI("trophy")) + "<span>" + yaz(ob(ob(FESTS, ob(ob(GAME, "fest"), "kind")), "name")) + "<small>" + yaz(r) + ". sıra, " + yaz(cal(m, (say(ob(ob(GAME, "fest"), "end")) - say(now)))) + "</small></span></button>"))
 }
@@ -1117,9 +1130,9 @@ var c: Any? = cm(G_World, "crowCount")
 if (dogru(c)) {
 cm(L, "push", ("<button class=\"cr\" onclick=\"World.look('crow')\">" + yaz(svgI("crow")) + "<span>" + yaz(c) + " karga<small>Kovala</small></span></button>"))
 }
-if (dogru(cm(ob(GAME, "obstacles"), "some", Fn f728@{ a_ -> 
+if (dogru(cm(ob(GAME, "obstacles"), "some", Fn f729@{ a_ -> 
 var o: Any? = a_.al(0)
-return@f728 (es(ob(o, "t"), "hazine") && !dogru(ob(o, "end")))
+return@f729 (es(ob(o, "t"), "hazine") && !dogru(ob(o, "end")))
 Yok }))) {
 cm(L, "push", ("<button onclick=\"World.look('hazine')\">" + yaz(svgI("chest")) + "<span>Hazine<small>Kazmaya git</small></span></button>"))
 }
@@ -1147,13 +1160,13 @@ val mmssT_f = Fn { a_ -> mmssT(a_.al(0)) }
 fun v8Init(): Any? {
 ata(GAME, "seeds", genel("Object.assign", nes("dag", 0.0, "beyaz", 0.0, "altin", 0.0), ob(GAME, "seeds")))
 ata(GAME, "hearts", veya(ob(GAME, "hearts")) { nes() })
-d729@ for (e729 in anahtarlar(ob(GAME, "producers"))) {
-var id: Any? = e729
+d730@ for (e730 in anahtarlar(ob(GAME, "producers"))) {
+var id: Any? = e730
 sil(ob(ob(GAME, "producers"), id), "left")
 sil(ob(ob(GAME, "producers"), id), "hold")
 }
-d730@ for (e730 in yinele(diz("dag", "beyaz", "altin", "balik", "tavuk"))) {
-var k: Any? = e730
+d731@ for (e731 in yinele(diz("dag", "beyaz", "altin", "balik", "tavuk"))) {
+var k: Any? = e731
 ata(ob(GAME, "inventory"), k, veya(ob(ob(GAME, "inventory"), k)) { 0.0 })
 }
 ata(GAME, "stats", genel("Object.assign", nes("visits", 0.0, "fests", 0.0, "crows", 0.0, "fish", 0.0, "feeds", 0.0, "k_dag", 0.0, "k_beyaz", 0.0, "k_altin", 0.0), ob(GAME, "stats")))
@@ -1190,9 +1203,9 @@ val heartReqs_f = Fn { a_ -> heartReqs(a_.al(0)) }
 
 fun reqDone(a0_: Any? = Yok): Any? {
 var k: Any? = a0_
-return cm(heartReqs(k), "every", Fn f765@{ a_ -> 
+return cm(heartReqs(k), "every", Fn f766@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f765 kiyas(">=", ob(q, "v"), ob(q, "n"))
+return@f766 kiyas(">=", ob(q, "v"), ob(q, "n"))
 Yok })
 }
 val reqDone_f = Fn { a_ -> reqDone(a_.al(0)) }
@@ -1209,15 +1222,15 @@ var t: Any? = ob(UNLOCKS, l)
 if (!dogru(t)) {
 return ""
 }
-return cm(cm(cm(t, "split", Duzen(", | ve ", "")), "map", Fn f775@{ a_ -> 
+return cm(cm(cm(t, "split", Duzen(", | ve ", "")), "map", Fn f776@{ a_ -> 
 var p: Any? = a_.al(0)
 var k: Any? = Yok
-k = ob(veya(cm(NEWS_IC, "find", Fn f776@{ a_ -> 
+k = ob(veya(cm(NEWS_IC, "find", Fn f777@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f776 cm(cm(p, "toLocaleLowerCase", "tr-TR"), "includes", cm(ob(q, 0.0), "toLocaleLowerCase", "tr-TR"))
+return@f777 cm(cm(p, "toLocaleLowerCase", "tr-TR"), "includes", cm(ob(q, 0.0), "toLocaleLowerCase", "tr-TR"))
 Yok })) { diz(0.0, "star") }, 1.0)
 var im: Any? = (if (es(ob(k, 0.0), "@")) ("<img alt=\"\" src=\"" + yaz(veya(ob(NFACE, k)) { ata(NFACE, k, cm(G_World, "face", cm(k, "slice", 1.0))) }) + "\">") else (if (es(ob(k, 0.0), "#")) thumb(cm(k, "slice", 1.0)) else svgI(k)))
-return@f775 ("<div><span>" + yaz(im) + "</span><b>" + yaz(art(cm(ob(p, 0.0), "toLocaleUpperCase", "tr-TR"), cm(p, "slice", 1.0))) + "</b></div>")
+return@f776 ("<div><span>" + yaz(im) + "</span><b>" + yaz(art(cm(ob(p, 0.0), "toLocaleUpperCase", "tr-TR"), cm(p, "slice", 1.0))) + "</b></div>")
 Yok }), "join", "")
 }
 val newsHTML_f = Fn { a_ -> newsHTML(a_.al(0)) }
@@ -1232,16 +1245,16 @@ val xpBar_f = Fn { a_ -> xpBar(a_.al(0), a_.al(1)) }
 fun miniMap(a0_: Any? = Yok): Any? {
 var l: Any? = a0_
 var r: Any? = Yok
-r = Fn f777@{ a_ -> 
+r = Fn f778@{ a_ -> 
 var a: Any? = a_.al(0)
 var c: Any? = a_.al(1)
-return@f777 ("<rect x=\"" + yaz(ob(a, 0.0)) + "\" y=\"" + yaz(ob(a, 1.0)) + "\" width=\"" + yaz((say(ob(a, 2.0)) - say(ob(a, 0.0)))) + "\" height=\"" + yaz((say(ob(a, 3.0)) - say(ob(a, 1.0)))) + "\" rx=\"1.500\" " + yaz(c) + "/>")
+return@f778 ("<rect x=\"" + yaz(ob(a, 0.0)) + "\" y=\"" + yaz(ob(a, 1.0)) + "\" width=\"" + yaz((say(ob(a, 2.0)) - say(ob(a, 0.0)))) + "\" height=\"" + yaz((say(ob(a, 3.0)) - say(ob(a, 1.0)))) + "\" rx=\"1.500\" " + yaz(c) + "/>")
 Yok }
 var n: Any? = ob(FARM_AREAS, l)
 var h: Any? = "<rect width=\"32\" height=\"32\" rx=\"3\" fill=\"#3f7d3a\"/>"
 run {
 var i: Any? = 0.0
-d778@ while ((say(i) < 46.0)) {
+d779@ while ((say(i) < 46.0)) {
 h = art(h, ("<circle cx=\"" + yaz((((say(i) * 7.3) + (say(i) % 5.0)) % 32.0)) + "\" cy=\"" + yaz(((say(i) * 11.7) % 32.0)) + "\" r=\"" + yaz((1.0 + ((say(i) % 3.0) * 0.3))) + "\" fill=\"" + (if (dogru((say(i) % 2.0))) "#35702f" else "#4c8d43") + "\"/>"))
 i = say(i) + 1.0
 }
@@ -1250,17 +1263,17 @@ if (dogru(n)) {
 h = art(h, cal(r, ob(n, "alan"), "fill=\"#a9d977\" fill-opacity=\".55\" stroke=\"#fff3b0\" stroke-width=\".5\" stroke-dasharray=\"1.300 1\""))
 }
 h = art(h, cal(r, ob(ob(FARM_AREAS, (say(l) - 1.0)), "alan"), "fill=\"#9fd069\" stroke=\"#fff\" stroke-width=\".5\""))
-d779@ for (e779 in yinele(ob(GAME, "farm"))) {
-var t: Any? = e779
+d780@ for (e780 in yinele(ob(GAME, "farm"))) {
+var t: Any? = e780
 if ((!es(ob(t, "cx"), Yok))) {
 h = art(h, ("<rect x=\"" + yaz(art(ob(t, "cx"), 0.08)) + "\" y=\"" + yaz(art(ob(t, "cz"), 0.08)) + "\" width=\".84\" height=\".84\" rx=\".15\" fill=\"#7a4a2a\"/>"))
 }
 }
-d780@ for (e780 in yinele(cm(G_World, "spots"))) {
-val p781: Any? = e780
-var x: Any? = sira(p781, 0)
-var z: Any? = sira(p781, 1)
-var c: Any? = sira(p781, 2)
+d781@ for (e781 in yinele(cm(G_World, "spots"))) {
+val p782: Any? = e781
+var x: Any? = sira(p782, 0)
+var z: Any? = sira(p782, 1)
+var c: Any? = sira(p782, 2)
 h = art(h, ("<rect x=\"" + yaz((say(x) - 1.3)) + "\" y=\"" + yaz((say(z) - 1.2)) + "\" width=\"2.600\" height=\"2.400\" rx=\".5\" fill=\"" + yaz(c) + "\" stroke=\"#fff\" stroke-width=\".25\"/>"))
 }
 return ("<svg class=\"lv-map\" viewBox=\"0 0 32 32\" role=\"img\" aria-label=\"Çiftliğin haritası\">" + yaz(h) + "</svg>")

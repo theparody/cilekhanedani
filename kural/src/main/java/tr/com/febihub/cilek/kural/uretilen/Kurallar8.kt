@@ -4,6 +4,16 @@ package tr.com.febihub.cilek.kural
 
 import tr.com.febihub.cilek.uc.*
 
+fun melOf(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
+var a: Any? = a0_
+var b: Any? = a1_
+return veya(cm(MEL_ALL, "find", Fn f490@{ a_ -> 
+var k: Any? = a_.al(0)
+return@f490 es(pairKey_f.cagir(Yay(ob(ob(KINDS, k), "mel"))), pairKey(a, b))
+Yok })) { "" }
+}
+val melOf_f = Fn { a_ -> melOf(a_.al(0), a_.al(1)) }
+
 fun melTier(a0_: Any? = Yok): Any? {
 var k: Any? = a0_
 return (if (dogru(k)) ob(ob(KINDS, k), "kat") else 1.0)
@@ -539,15 +549,15 @@ playSystemBeep("coin")
 cm(G_World, "friendJoy", who)
 if (((say(h) < 5.0) && !dogru(reqDone(who)))) {
 var q: Any? = Yok
-q = cm(heartReqs(who), "find", Fn f523@{ a_ -> 
+q = cm(heartReqs(who), "find", Fn f524@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f523 kiyas("<", ob(q, "v"), ob(q, "n"))
+return@f524 kiyas("<", ob(q, "v"), ob(q, "n"))
 Yok })
 toast(("<b>" + yaz(ob(d, "name")) + " memnun kaldı</b>Sıradaki kalp için: " + yaz(ob(q, "t"))))
 } else {
 if ((say(h) < 5.0)) {
 ata(ob(GAME, "hearts"), who, art(h, 1.0))
-dialog(ob(ob(SCENES, who), h), null, Fn f524@{ a_ -> 
+dialog(ob(ob(SCENES, who), h), null, Fn f525@{ a_ -> 
 var t: Any? = ("<b>" + yaz(ob(d, "name")) + ": " + yaz(art(h, 1.0)) + " kalp</b>")
 if (es(art(h, 1.0), 3.0)) {
 t = art(t, ("Hediye: " + yaz(cm(d, "gift"))))
@@ -599,12 +609,12 @@ cm(G_World, "closeSheet")
 cm(G_World, "finale", true)
 playSystemBeep("high")
 updateUI()
-sonra(Fn f525@{ a_ -> 
-return@f525 dialog(FINALE, cm(genel("Object.keys", ENDINGS), "map", Fn f526@{ a_ -> 
+sonra(Fn f526@{ a_ -> 
+return@f526 dialog(FINALE, cm(genel("Object.keys", ENDINGS), "map", Fn f527@{ a_ -> 
 var e: Any? = a_.al(0)
-return@f526 nes("t", ob(ob(ENDINGS, e), "btn"), "fn", Fn f527@{ a_ -> 
-return@f527 dialog(ob(ob(ENDINGS, e), "scene"), null, Fn f528@{ a_ -> 
-return@f528 showFinale(e)
+return@f527 nes("t", ob(ob(ENDINGS, e), "btn"), "fn", Fn f528@{ a_ -> 
+return@f528 dialog(ob(ob(ENDINGS, e), "scene"), null, Fn f529@{ a_ -> 
+return@f529 showFinale(e)
 Yok })
 Yok })
 Yok }))
@@ -622,9 +632,9 @@ var E: Any? = ob(ENDINGS, e)
 var ms: Any? = (simdi() - say(veya(ob(GAME, "startedAt")) { simdi() }))
 var h: Any? = kotlin.math.floor((say(ms) / 3600000.0))
 var m: Any? = (kotlin.math.floor((say(ms) / 60000.0)) % 60.0)
-ata(cm(G_document, "getElementById", "fin-box"), "innerHTML", ("<small>Çilek Hanedanı</small><h1>" + yaz(ob(E, "title")) + "</h1><p>" + yaz(ob(E, "text")) + "</p><div class=\"cast\">" + yaz(cm(cm(cm(genel("Object.keys", FRIENDS_DB), "concat", "kerem"), "map", Fn f529@{ a_ -> 
+ata(cm(G_document, "getElementById", "fin-box"), "innerHTML", ("<small>Çilek Hanedanı</small><h1>" + yaz(ob(E, "title")) + "</h1><p>" + yaz(ob(E, "text")) + "</p><div class=\"cast\">" + yaz(cm(cm(cm(genel("Object.keys", FRIENDS_DB), "concat", "kerem"), "map", Fn f530@{ a_ -> 
 var k: Any? = a_.al(0)
-return@f529 ("<figure><img alt=\"\" src=\"" + yaz(face(k)) + "\"><figcaption>" + yaz((if (es(k, "kerem")) "Kerem Bey" else ob(ob(FRIENDS_DB, k), "name"))) + "</figcaption></figure>")
+return@f530 ("<figure><img alt=\"\" src=\"" + yaz(face(k)) + "\"><figcaption>" + yaz((if (es(k, "kerem")) "Kerem Bey" else ob(ob(FRIENDS_DB, k), "name"))) + "</figcaption></figure>")
 Yok }), "join", "")) + "</div><p class=\"nums\">" + (if (dogru(h)) (yaz(h) + " saat ") else "") + yaz(m) + " dakika, " + yaz(cm(veya(ob(GAME, "harvestCount")) { 0.0 }, "toLocaleString", "tr-TR")) + " hasat, " + yaz(ob(ob(GAME, "stats"), "visits")) + " ziyaret</p><h2>Son</h2><button class=\"buy\" onclick=\"closeFinale()\">Çiftliğe Devam Et</button>"))
 cm(ob(cm(G_document, "getElementById", "fin"), "classList"), "add", "open")
 return Yok
@@ -664,16 +674,16 @@ return Yok
 val dialog_f = Fn { a_ -> dialog(a_.al(0), a_.al(1), a_.al(2)) }
 
 fun showLine(): Any? {
-val p530: Any? = ob(ob(dlg, "lines"), ob(dlg, "i"))
-var w: Any? = sira(p530, 0)
-var t: Any? = sira(p530, 1)
+val p531: Any? = ob(ob(dlg, "lines"), ob(dlg, "i"))
+var w: Any? = sira(p531, 0)
+var t: Any? = sira(p531, 1)
 var last: Any? = es(ob(dlg, "i"), (say(ob(ob(dlg, "lines"), "length")) - 1.0))
 var e: Any? = cm(G_document, "getElementById", "dlg")
 ata(e, "className", ("open " + (if (dogru(cm(NOTES, "includes", w))) "note" else (if (es(w, "ben")) "me" else ""))))
-ata(e, "innerHTML", ("" + (if (dogru(cm(NOTES, "includes", w))) "" else ("<img alt=\"\" src=\"" + yaz(face(w)) + "\">")) + "<div class=\"say\"><b>" + yaz(veya(ob(WHO, w)) { ob(ob(FRIENDS_DB, w), "name") }) + "</b><p>" + yaz(t) + "</p><div class=\"dbtn\">" + yaz((if ((dogru(last) && dogru(ob(dlg, "choices")))) cm(cm(ob(dlg, "choices"), "map", Fn f531@{ a_ -> 
+ata(e, "innerHTML", ("" + (if (dogru(cm(NOTES, "includes", w))) "" else ("<img alt=\"\" src=\"" + yaz(face(w)) + "\">")) + "<div class=\"say\"><b>" + yaz(veya(ob(WHO, w)) { ob(ob(FRIENDS_DB, w), "name") }) + "</b><p>" + yaz(t) + "</p><div class=\"dbtn\">" + yaz((if ((dogru(last) && dogru(ob(dlg, "choices")))) cm(cm(ob(dlg, "choices"), "map", Fn f532@{ a_ -> 
 var c: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f531 ("<button class=\"" + (if (dogru(ob(c, "soft"))) "soft" else "") + "\" " + (if (dogru(ob(c, "off"))) "disabled" else "") + " onclick=\"dlgPick(" + yaz(i) + ")\">" + yaz(ob(c, "t")) + "</button>")
+return@f532 ("<button class=\"" + (if (dogru(ob(c, "soft"))) "soft" else "") + "\" " + (if (dogru(ob(c, "off"))) "disabled" else "") + " onclick=\"dlgPick(" + yaz(i) + ")\">" + yaz(ob(c, "t")) + "</button>")
 Yok }), "join", "") else ("<button onclick=\"dlgNext()\">" + (if (dogru(last)) "Tamam" else "Devam") + "</button>"))) + "</div></div>"))
 return Yok
 }
@@ -720,7 +730,7 @@ val closeDlg_f = Fn { a_ -> closeDlg(a_.al(0)) }
 fun readStory(a0_: Any? = Yok): Any? {
 var k: Any? = a0_
 var h: Any? = bit("|", say(ob(ob(GAME, "hearts"), k)), 0.0)
-dialog(cm((if (es(k, "cemile")) STORY_INTRO else diz()), "concat", Yay(cm(ob(SCENES, k), "slice", 0.0, h))), null, Fn f532@{ a_ -> 
+dialog(cm((if (es(k, "cemile")) STORY_INTRO else diz()), "concat", Yay(cm(ob(SCENES, k), "slice", 0.0, h))), null, Fn f533@{ a_ -> 
 switchView("dost")
 Yok })
 return Yok
@@ -729,9 +739,9 @@ val readStory_f = Fn { a_ -> readStory(a_.al(0)) }
 
 fun heartsHtml(a0_: Any? = Yok): Any? {
 var n: Any? = a0_
-return ("<span class=\"hearts\">" + yaz(cm(cm(diz(0.0, 1.0, 2.0, 3.0, 4.0), "map", Fn f533@{ a_ -> 
+return ("<span class=\"hearts\">" + yaz(cm(cm(diz(0.0, 1.0, 2.0, 3.0, 4.0), "map", Fn f534@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f533 ("<svg viewBox=\"0 0 24 24\" class=\"" + (if (kiyas("<", i, n)) "on" else "") + "\"><path d=\"M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21z\"/></svg>")
+return@f534 ("<svg viewBox=\"0 0 24 24\" class=\"" + (if (kiyas("<", i, n)) "on" else "") + "\"><path d=\"M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21z\"/></svg>")
 Yok }), "join", "")) + "</span>")
 }
 val heartsHtml_f = Fn { a_ -> heartsHtml(a_.al(0)) }
@@ -740,16 +750,16 @@ fun renderFriends(): Any? {
 var s: Any? = heartSum()
 var g: Any? = veya(ob(ob(GAME, "inventory"), "altin")) { 0.0 }
 var end: Any? = ob(ob(GAME, "flags"), "storyDone")
-setHTML("dost-list", (("<div class=\"beauty\"><b>" + yaz((if (dogru(end)) ob(ob(ENDINGS, ob(GAME, "ending")), "title") else "Büyük Çilek Şenliği")) + "</b>" + (if (dogru(end)) "Hikâye tamamlandı. Dostların uğramaya devam ediyor." else ("Bütün köyle dost ol ve " + yaz(GOLD_NEED) + " altın çilek yetiştir, otuz yıllık şenliği geri getir.")) + "<i><s style=\"width:" + yaz((say(s) * 4.0)) + "%\"></s></i><small>" + yaz(s) + "/25 kalp, " + yaz(enk(say(g), say(GOLD_NEED))) + "/" + yaz(GOLD_NEED) + " altın çilek</small><button class=\"buy fin-go\" onclick=\"startFinale()\" " + (if (dogru(finaleReady())) "" else "disabled") + ">" + (if (dogru(end)) "Şenliği Tekrar Yap" else "Şenliği Başlat") + "</button></div>") + yaz(cm(cm(genel("Object.keys", FRIENDS_DB), "map", Fn f534@{ a_ -> 
+setHTML("dost-list", (("<div class=\"beauty\"><b>" + yaz((if (dogru(end)) ob(ob(ENDINGS, ob(GAME, "ending")), "title") else "Büyük Çilek Şenliği")) + "</b>" + (if (dogru(end)) "Hikâye tamamlandı. Dostların uğramaya devam ediyor." else ("Bütün köyle dost ol ve " + yaz(GOLD_NEED) + " altın çilek yetiştir, otuz yıllık şenliği geri getir.")) + "<i><s style=\"width:" + yaz((say(s) * 4.0)) + "%\"></s></i><small>" + yaz(s) + "/25 kalp, " + yaz(enk(say(g), say(GOLD_NEED))) + "/" + yaz(GOLD_NEED) + " altın çilek</small><button class=\"buy fin-go\" onclick=\"startFinale()\" " + (if (dogru(finaleReady())) "" else "disabled") + ">" + (if (dogru(end)) "Şenliği Tekrar Yap" else "Şenliği Başlat") + "</button></div>") + yaz(cm(cm(genel("Object.keys", FRIENDS_DB), "map", Fn f535@{ a_ -> 
 var k: Any? = a_.al(0)
 var d: Any? = ob(FRIENDS_DB, k)
 var h: Any? = bit("|", say(ob(ob(GAME, "hearts"), k)), 0.0)
 if (!dogru(isMet(k))) {
-return@f534 ("<div class=\"shop-item friend lock\"><img alt=\"\" src=\"" + yaz(face(k)) + "\"><div><b>Henüz tanışmadın</b><span>Çiftlik seviyesi " + yaz(ob(FRIEND_LVL, k)) + " olunca gelir</span></div></div>")
+return@f535 ("<div class=\"shop-item friend lock\"><img alt=\"\" src=\"" + yaz(face(k)) + "\"><div><b>Henüz tanışmadın</b><span>Çiftlik seviyesi " + yaz(ob(FRIEND_LVL, k)) + " olunca gelir</span></div></div>")
 }
-return@f534 ("<div class=\"shop-item friend\"><img alt=\"\" src=\"" + yaz(face(k)) + "\"><div><b>" + yaz(ob(d, "name")) + "</b><span>" + yaz(ob(d, "job")) + "</span>" + yaz(heartsHtml(h)) + "<small>" + yaz((if ((say(h) >= 5.0)) ob(d, "perk") else ("5 kalpte: " + yaz(ob(d, "perk"))))) + "</small>" + (if (((say(h) < 5.0) && dogru(isMet(k)))) ("<div class=\"reqs\">" + yaz(veya(cm(cm(heartReqs(k), "map", Fn f535@{ a_ -> 
+return@f535 ("<div class=\"shop-item friend\"><img alt=\"\" src=\"" + yaz(face(k)) + "\"><div><b>" + yaz(ob(d, "name")) + "</b><span>" + yaz(ob(d, "job")) + "</span>" + yaz(heartsHtml(h)) + "<small>" + yaz((if ((say(h) >= 5.0)) ob(d, "perk") else ("5 kalpte: " + yaz(ob(d, "perk"))))) + "</small>" + (if (((say(h) < 5.0) && dogru(isMet(k)))) ("<div class=\"reqs\">" + yaz(veya(cm(cm(heartReqs(k), "map", Fn f536@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f535 ("<span class=\"" + (if (kiyas(">=", ob(q, "v"), ob(q, "n"))) "ok" else "") + "\">" + yaz(ob(q, "t")) + (if (kiyas(">=", ob(q, "v"), ob(q, "n"))) "" else (" (" + yaz(ob(q, "v")) + "/" + yaz(ob(q, "n")) + ")")) + "</span>")
+return@f536 ("<span class=\"" + (if (kiyas(">=", ob(q, "v"), ob(q, "n"))) "ok" else "") + "\">" + yaz(ob(q, "t")) + (if (kiyas(">=", ob(q, "v"), ob(q, "n"))) "" else (" (" + yaz(ob(q, "v")) + "/" + yaz(ob(q, "n")) + ")")) + "</span>")
 Yok }), "join", "")) { "<span class=\"ok\">Bir sonraki ziyarette kalp verir</span>" }) + "</div>") else "") + "</div>" + (if (dogru(h)) ("<button class=\"buy\" onclick=\"readStory('" + yaz(k) + "')\">Hikâyesi</button>") else "") + "</div>")
 Yok }), "join", ""))))
 return Yok
@@ -782,9 +792,9 @@ return Yok
 }
 var kind: Any? = seasonIdx()
 var D: Any? = ob(FESTS, kind)
-ata(GAME, "fest", nes("cyc", c, "kind", kind, "end", (say(art(now, left)) - 1500.0), "start", now, "score", 0.0, "riv", cm(RIVALS, "map", Fn f541@{ a_ -> 
+ata(GAME, "fest", nes("cyc", c, "kind", kind, "end", (say(art(now, left)) - 1500.0), "start", now, "score", 0.0, "riv", cm(RIVALS, "map", Fn f542@{ a_ -> 
 var n: Any? = a_.al(0)
-return@f541 diz(n, enb(1.0, yuvarla(say(cm(D, "goal", ob(GAME, "totalCells"))))))
+return@f542 diz(n, enb(1.0, yuvarla(say(cm(D, "goal", ob(GAME, "totalCells"))))))
 Yok })))
 toast(("<b>Şenlik: " + yaz(ob(D, "name")) + "</b>" + yaz(ob(D, "txt"))))
 playSystemBeep("high")
@@ -833,16 +843,16 @@ fun festRows(a0_: Any? = Yok): Any? {
 var now: Any? = (if (a0_ === Yok) simdi() else a0_)
 var f: Any? = ob(GAME, "fest")
 var p: Any? = enk(1.0, ((say(now) - say(ob(f, "start"))) / (say(ob(f, "end")) - say(ob(f, "start")))))
-return cm(diz(diz("Sen", ob(f, "score"), 1.0), Yay(cm(ob(f, "riv"), "map", Fn f542@{ a_ -> 
-val p543: Any? = a_.al(0)
-var n: Any? = sira(p543, 0)
-var g: Any? = sira(p543, 1)
+return cm(diz(diz("Sen", ob(f, "score"), 1.0), Yay(cm(ob(f, "riv"), "map", Fn f543@{ a_ -> 
+val p544: Any? = a_.al(0)
+var n: Any? = sira(p544, 0)
+var g: Any? = sira(p544, 1)
 var i: Any? = a_.al(1)
-return@f542 diz(n, yuvarla((if (es(ob(ob(FESTS, ob(f, "kind")), "act"), "iri")) (say(g) * enk(1.0, (0.55 + (say(p) * 0.6)))) else (say(g) * say(p)))), 0.0)
-Yok }))), "sort", Fn f544@{ a_ -> 
+return@f543 diz(n, yuvarla((if (es(ob(ob(FESTS, ob(f, "kind")), "act"), "iri")) (say(g) * enk(1.0, (0.55 + (say(p) * 0.6)))) else (say(g) * say(p)))), 0.0)
+Yok }))), "sort", Fn f545@{ a_ -> 
 var a: Any? = a_.al(0)
 var b: Any? = a_.al(1)
-return@f544 veya((say(ob(b, 1.0)) - say(ob(a, 1.0)))) { (say(ob(b, 2.0)) - say(ob(a, 2.0))) }
+return@f545 veya((say(ob(b, 1.0)) - say(ob(a, 1.0)))) { (say(ob(b, 2.0)) - say(ob(a, 2.0))) }
 Yok })
 }
 val festRows_f = Fn { a_ -> festRows(a_.al(0)) }
@@ -850,10 +860,10 @@ val festRows_f = Fn { a_ -> festRows(a_.al(0)) }
 fun festTable(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
 var rows: Any? = a0_
 var unit: Any? = a1_
-return ("<div class=\"rank\">" + yaz(cm(cm(rows, "map", Fn f545@{ a_ -> 
+return ("<div class=\"rank\">" + yaz(cm(cm(rows, "map", Fn f546@{ a_ -> 
 var r: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f545 ("<div class=\"" + (if (dogru(ob(r, 2.0))) "me" else "") + "\"><b>" + yaz(art(i, 1.0)) + "</b><span>" + yaz(ob(r, 0.0)) + "</span><em>" + yaz(cm(ob(r, 1.0), "toLocaleString", "tr-TR")) + " " + yaz(unit) + "</em></div>")
+return@f546 ("<div class=\"" + (if (dogru(ob(r, 2.0))) "me" else "") + "\"><b>" + yaz(art(i, 1.0)) + "</b><span>" + yaz(ob(r, 0.0)) + "</span><em>" + yaz(cm(ob(r, 1.0), "toLocaleString", "tr-TR")) + " " + yaz(unit) + "</em></div>")
 Yok }), "join", "")) + "</div>")
 }
 val festTable_f = Fn { a_ -> festTable(a_.al(0), a_.al(1)) }
@@ -880,9 +890,9 @@ return saveGame()
 }
 var rows: Any? = festRows(ob(f, "end"))
 var r: Any? = Yok
-r = cm(rows, "findIndex", Fn f546@{ a_ -> 
+r = cm(rows, "findIndex", Fn f547@{ a_ -> 
 var x: Any? = a_.al(0)
-return@f546 ob(x, 2.0)
+return@f547 ob(x, 2.0)
 Yok })
 var gold: Any? = (yuvarla(((say(marketBase()) * say(ob(diz(40.0, 20.0, 10.0, 4.0), r))) / 10.0)) * 10.0)
 var ex: Any? = ""
@@ -904,7 +914,7 @@ ex = (" ve 10 " + yaz(ob(ob(KINDS, k), "name")) + " tohumu")
 addMoney(gold)
 addXP(yuvarla((say(gold) / 4.0)))
 saveGame()
-whenFree(Fn f547@{ a_ -> 
+whenFree(Fn f548@{ a_ -> 
 playSystemBeep("high")
 if (es(r, 0.0)) {
 cm(G_World, "confetti")
@@ -975,8 +985,8 @@ return Yok
 }
 var t: Any? = ob(audioCtx, "currentTime")
 var v: Any? = ((say(ob(ob(GAME, "settings"), "sfxVol")) / 100.0) * 0.05)
-d548@ for (e548 in yinele(diz(0.0, 0.22))) {
-var d: Any? = e548
+d549@ for (e549 in yinele(diz(0.0, 0.22))) {
+var d: Any? = e549
 var o: Any? = cm(audioCtx, "createOscillator")
 var g: Any? = cm(audioCtx, "createGain")
 var f: Any? = cm(audioCtx, "createBiquadFilter")
@@ -994,8 +1004,8 @@ cm(g, "connect", ob(audioCtx, "destination"))
 cm(o, "start", art(t, d))
 cm(o, "stop", art(art(t, d), 0.18))
 }
-} catch (h549: Exception) {
-val alt1: Any? = hata(h549)
+} catch (h550: Exception) {
+val alt1: Any? = hata(h550)
 }
 return Yok
 }
@@ -1008,9 +1018,9 @@ return (say(veya(ob(it, "fed")) { 0.0 }) > simdi())
 val isFed_f = Fn { a_ -> isFed(a_.al(0)) }
 
 fun coops(): Any? {
-return cm(ob(GAME, "items"), "filter", Fn f550@{ a_ -> 
+return cm(ob(GAME, "items"), "filter", Fn f551@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f550 es(ob(i, "t"), "kumes")
+return@f551 es(ob(i, "t"), "kumes")
 Yok })
 }
 val coops_f = Fn { a_ -> coops() }
@@ -1032,7 +1042,7 @@ return Yok
 if (kiyas(">", end, from)) {
 ata(it, "hg", art(ob(it, "hg"), (say(end) - say(from))))
 }
-d551@ while ((kiyas(">=", ob(it, "hg"), HEN_MS) && kiyas("<", ob(it, "hs"), HEN_MAX))) {
+d552@ while ((kiyas(">=", ob(it, "hg"), HEN_MS) && kiyas("<", ob(it, "hs"), HEN_MAX))) {
 ata(it, "hg", say(ob(it, "hg")) - (say(HEN_MS)))
 arttir(it, "hs", 1.0, false)
 }
@@ -1052,11 +1062,11 @@ ata(ob(GAME, "inventory"), "tavuk", art(veya(ob(ob(GAME, "inventory"), "tavuk"))
 playSystemBeep("coin")
 run {
 var i: Any? = 0.0
-d552@ while (kiyas("<", i, n)) {
-val i_d552: Any? = i
-sonra(Fn f553@{ a_ -> 
-return@f553 flyBerry(el, "tavuk")
-Yok }, (say(i_d552) * 80.0))
+d553@ while (kiyas("<", i, n)) {
+val i_d553: Any? = i
+sonra(Fn f554@{ a_ -> 
+return@f554 flyBerry(el, "tavuk")
+Yok }, (say(i_d553) * 80.0))
 i = say(i) + 1.0
 }
 }
@@ -1108,20 +1118,20 @@ if (kiyas("<", now, henT)) {
 return Yok
 }
 henT = art(now, 12000.0)
-d554@ for (e554 in yinele(ob(GAME, "items"))) {
-var it: Any? = e554
+d555@ for (e555 in yinele(ob(GAME, "items"))) {
+var it: Any? = e555
 if ((es(ob(it, "t"), "kumes") && dogru(isFed(it)))) {
 var i: Any? = Yok
-i = cm(ob(GAME, "farm"), "findIndex", Fn f555@{ a_ -> 
+i = cm(ob(GAME, "farm"), "findIndex", Fn f556@{ a_ -> 
 var t: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f555 ve(es(ob(t, "state"), 1.0)) { cm(G_World, "inRange", it, i) }
+return@f556 ve(es(ob(t, "state"), 1.0)) { cm(G_World, "inRange", it, i) }
 Yok })
 if ((say(i) < 0.0)) {
-continue@d554
+continue@d555
 }
 cm(G_World, "henTo", it, i)
-sonra(Fn f556@{ a_ -> 
+sonra(Fn f557@{ a_ -> 
 if ((dogru(ob(ob(GAME, "farm"), i)) && es(ob(ob(ob(GAME, "farm"), i), "state"), 1.0))) {
 helperDo("temizlikci", i)
 floatAt(cm(G_World, "cell", i), "Tavuk temizledi")
@@ -1152,16 +1162,3 @@ ata(b, "t", now)
 return ob(b, "n")
 }
 val baits_f = Fn { a_ -> baits() }
-
-fun pnd(): Any? {
-return ata(GAME, "pond", genel("Object.assign", nes("net", 0.0, "deep", 0.0, "skip", 0.0, "at", 0.0), ob(GAME, "pond")))
-}
-val pnd_f = Fn { a_ -> pnd() }
-
-fun clamp(a0_: Any? = Yok, a1_: Any? = Yok, a2_: Any? = Yok): Any? {
-var v: Any? = a0_
-var a: Any? = a1_
-var b: Any? = a2_
-return (if (kiyas("<", v, a)) a else (if (kiyas(">", v, b)) b else v))
-}
-val clamp_f = Fn { a_ -> clamp(a_.al(0), a_.al(1), a_.al(2)) }

@@ -12,17 +12,17 @@ jobHit("sev")
 ata(CT, "full", simdi())
 cm(ob(G_World, "catRoom"), "hop")
 playSystemBeep("coin")
-sonra(Fn f861@{ a_ -> 
-return@f861 catSay("miyav")
+sonra(Fn f862@{ a_ -> 
+return@f862 catSay("miyav")
 Yok }, 200.0)
 haptic("high")
 run {
 var i: Any? = 0.0
-d862@ while ((say(i) < 12.0)) {
-val i_d862: Any? = i
-sonra(Fn f863@{ a_ -> 
-return@f863 ve(ob(CT, "on")) { heartAt(art(x, ((rastgele() - 0.5) * 170.0)), art(y, ((rastgele() - 0.5) * 90.0)), 1.0) }
-Yok }, (say(i_d862) * 45.0))
+d863@ while ((say(i) < 12.0)) {
+val i_d863: Any? = i
+sonra(Fn f864@{ a_ -> 
+return@f864 ve(ob(CT, "on")) { heartAt(art(x, ((rastgele() - 0.5) * 170.0)), art(y, ((rastgele() - 0.5) * 90.0)), 1.0) }
+Yok }, (say(i_d863) * 45.0))
 i = say(i) + 1.0
 }
 }
@@ -30,8 +30,8 @@ if ((((simdi() - say(veya(ob(it, "pet")) { 0.0 })) > say(PET_MS)) && (say(veya(o
 ata(it, "pet", simdi())
 var n: Any? = (if ((say(ob(CT, "fav")) > 1.0)) 5.0 else 4.0)
 catLove(it, n)
-floatAt(nes("getBoundingClientRect", Fn f864@{ a_ -> 
-return@f864 nes("left", ((say(ob(G_window, "innerWidth")) / 2.0) - 30.0), "top", enb(120.0, (say(y) - 80.0)))
+floatAt(nes("getBoundingClientRect", Fn f865@{ a_ -> 
+return@f865 nes("left", ((say(ob(G_window, "innerWidth")) / 2.0) - 30.0), "top", enb(120.0, (say(y) - 80.0)))
 Yok }), ("+" + yaz(n) + " sevgi"))
 saveGame()
 }
@@ -50,8 +50,8 @@ ata(h, "className", "cx-h")
 var s: Any? = ((if (dogru(big)) 24.0 else 17.0) + (rastgele() * 12.0))
 ata(ob(h, "style"), "cssText", ("left:" + yaz(x) + "px;top:" + yaz((say(y) - 20.0)) + "px;width:" + yaz(s) + "px;height:" + yaz(s) + "px;--dx:" + yaz(((rastgele() - 0.5) * 90.0)) + "px;color:" + yaz(ob(diz("#ff4f7b", "#ff7d9c", "#e2385f"), bit("|", (rastgele() * 3.0), 0.0)))))
 ata(h, "innerHTML", HEART)
-ata(h, "onanimationend", Fn f865@{ a_ -> 
-return@f865 cm(h, "remove")
+ata(h, "onanimationend", Fn f866@{ a_ -> 
+return@f866 cm(h, "remove")
 Yok })
 cm(cm(G_document, "getElementById", "catx"), "appendChild", h)
 return Yok
@@ -166,16 +166,16 @@ cm(ob(G_World, "catRoom"), "turnBack", false)
 }
 catSay("mrrp")
 cm(ob(G_World, "catRoom"), "eat", f)
-sonra(Fn f867@{ a_ -> 
-return@f867 ve(ob(CT, "on")) { catSay("miyav") }
+sonra(Fn f868@{ a_ -> 
+return@f868 ve(ob(CT, "on")) { catSay("miyav") }
 Yok }, 3300.0)
 run {
 var i: Any? = 1.0
-d868@ while ((say(i) < 8.0)) {
-val i_d868: Any? = i
-sonra(Fn f869@{ a_ -> 
-return@f869 ve(ob(CT, "on")) { catSay("ye") }
-Yok }, (say(i_d868) * 300.0))
+d869@ while ((say(i) < 8.0)) {
+val i_d869: Any? = i
+sonra(Fn f870@{ a_ -> 
+return@f870 ve(ob(CT, "on")) { catSay("ye") }
+Yok }, (say(i_d869) * 300.0))
 i = say(i) + 1.0
 }
 }
@@ -238,48 +238,48 @@ var next: Any? = ob(CAT_HEART, h)
 var pk: Any? = catCoat(it)
 var T: Any? = ob(CT, "tab")
 setHTML("cx-name", esc(catName(it)))
-setHTML("cx-hearts", (yaz(cm(cm(diz(0.0, 1.0, 2.0, 3.0, 4.0), "map", Fn f870@{ a_ -> 
+setHTML("cx-hearts", (yaz(cm(cm(diz(0.0, 1.0, 2.0, 3.0, 4.0), "map", Fn f871@{ a_ -> 
 var i: Any? = a_.al(0)
-return@f870 ("<span class=\"" + (if (kiyas("<", i, h)) "on" else "") + "\">" + yaz(HEART) + "</span>")
+return@f871 ("<span class=\"" + (if (kiyas("<", i, h)) "on" else "") + "\">" + yaz(HEART) + "</span>")
 Yok }), "join", "")) + ("<small>" + (if (dogru(next)) ("" + yaz(veya(ob(it, "love")) { 0.0 }) + "/" + yaz(next)) else "Tam") + "</small>")))
 setHTML("cx-fed", (if (dogru(fed)) ("Tok<b>" + yaz(dkT(left)) + "</b>") else "Karnı<b>aç</b>"))
 cm(ob(cm(G_document, "getElementById", "cx-fed"), "classList"), "toggle", "hungry", !dogru(fed))
 setHTML("cx-snd", svgI("sound"))
 cm(ob(cm(G_document, "getElementById", "cx-snd"), "classList"), "toggle", "off", !(say(ob(ob(GAME, "settings"), "sfxVol")) > 0.0))
 cm(ob(cm(G_document, "getElementById", "cx-turn"), "classList"), "toggle", "on", !!dogru(ob(ob(ob(G_World, "catRoom"), "st"), "turned")))
-setHTML("cx-tabs", cm(cm(diz(diz("besle", "Besle"), diz("oyna", "Oyna"), diz("bakim", "Bakım"), diz("gorun", "Görünüm"), diz("bag", "Bağınız")), "map", Fn f871@{ a_ -> 
-val p872: Any? = a_.al(0)
-var k: Any? = sira(p872, 0)
-var n: Any? = sira(p872, 1)
-return@f871 ("<button aria-pressed=\"" + yaz(es(T, k)) + "\" onclick=\"catTab('" + yaz(k) + "')\">" + yaz(n) + "</button>")
+setHTML("cx-tabs", cm(cm(diz(diz("besle", "Besle"), diz("oyna", "Oyna"), diz("bakim", "Bakım"), diz("gorun", "Görünüm"), diz("bag", "Bağınız")), "map", Fn f872@{ a_ -> 
+val p873: Any? = a_.al(0)
+var k: Any? = sira(p873, 0)
+var n: Any? = sira(p873, 1)
+return@f872 ("<button aria-pressed=\"" + yaz(es(T, k)) + "\" onclick=\"catTab('" + yaz(k) + "')\">" + yaz(n) + "</button>")
 Yok }), "join", ""))
-setHTML("cat-list", (if (es(T, "besle")) ("<div class=\"foods\">" + yaz(cm(cm(genel("Object.keys", CAT_FOOD), "map", Fn f873@{ a_ -> 
+setHTML("cat-list", (if (es(T, "besle")) ("<div class=\"foods\">" + yaz(cm(cm(genel("Object.keys", CAT_FOOD), "map", Fn f874@{ a_ -> 
 var f: Any? = a_.al(0)
 var d: Any? = ob(CAT_FOOD, f)
 var s: Any? = veya(ob(ob(GAME, "inventory"), (if (es(f, "sut")) "milk" else f))) { 0.0 }
 var c: Any? = foodCost(f)
 var dis: Any? = (if ((!es(f, "sut"))) !dogru(s) else (!dogru(s) && kiyas("<", ob(GAME, "money"), c)))
 var fav: Any? = ve(ve(ob(it, "seen")) { ob(ob(it, "seen"), f) }) { es(catFav(it), f) }
-return@f873 ("<div class=\"pc food " + (if (dogru(dis)) "lock" else "") + "\"><div class=\"pc-i ico\">" + yaz(svgI(ob(d, "icon"))) + (if (dogru(fav)) "<span class=\"pc-n\">En sevdiği</span>" else "") + "</div><b>" + yaz(ob(d, "name")) + "</b><small>" + yaz(ob(d, "dk")) + " dk tok, +" + yaz((if (dogru(fav)) (say(ob(d, "love")) * 2.0) else ob(d, "love"))) + " sevgi</small><button class=\"pc-b\" onclick=\"feedCat('" + yaz(f) + "')\" " + (if (dogru(dis)) "disabled" else "") + ">" + yaz((if (dogru(s)) ("Ver<i>" + yaz(fmtN(s)) + " tane var</i>") else (if (es(f, "balik")) "Yok<i>Gölden tut</i>" else (if (es(f, "tavuk")) ("Yok<i>" + (if (dogru(say(ob(coops(), "length")))) "Kümesten topla" else "Kümes kur") + "</i>") else art(fmtN(c), COIN))))) + "</button></div>")
-Yok }), "join", "")) + "</div>") else (if (es(T, "oyna")) oynaHTML(it) else (if (es(T, "bakim")) bakimHTML(it) else (if (es(T, "gorun")) ("<label class=\"cx-l\">Adı<input class=\"catname\" maxlength=\"14\" value=\"" + yaz(esc(catName(it))) + "\" onchange=\"nameCat(this.value)\"></label><div class=\"coats\">" + yaz(cm(cm(COATS, "map", Fn f874@{ a_ -> 
+return@f874 ("<div class=\"pc food " + (if (dogru(dis)) "lock" else "") + "\"><div class=\"pc-i ico\">" + yaz(svgI(ob(d, "icon"))) + (if (dogru(fav)) "<span class=\"pc-n\">En sevdiği</span>" else "") + "</div><b>" + yaz(ob(d, "name")) + "</b><small>" + yaz(ob(d, "dk")) + " dk tok, +" + yaz((if (dogru(fav)) (say(ob(d, "love")) * 2.0) else ob(d, "love"))) + " sevgi</small><button class=\"pc-b\" onclick=\"feedCat('" + yaz(f) + "')\" " + (if (dogru(dis)) "disabled" else "") + ">" + yaz((if (dogru(s)) ("Ver<i>" + yaz(fmtN(s)) + " tane var</i>") else (if (es(f, "balik")) "Yok<i>Gölden tut</i>" else (if (es(f, "tavuk")) ("Yok<i>" + (if (dogru(say(ob(coops(), "length")))) "Kümesten topla" else "Kümes kur") + "</i>") else art(fmtN(c), COIN))))) + "</button></div>")
+Yok }), "join", "")) + "</div>") else (if (es(T, "oyna")) oynaHTML(it) else (if (es(T, "bakim")) bakimHTML(it) else (if (es(T, "gorun")) ("<label class=\"cx-l\">Adı<input class=\"catname\" maxlength=\"14\" value=\"" + yaz(esc(catName(it))) + "\" onchange=\"nameCat(this.value)\"></label><div class=\"coats\">" + yaz(cm(cm(COATS, "map", Fn f875@{ a_ -> 
 var n: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f874 ("<button aria-pressed=\"" + yaz(es(pk, i)) + "\" onclick=\"coatCat(" + yaz(i) + ")\"><i style=\"background:linear-gradient(135deg," + yaz(ob(COATC, i)) + ")\"></i>" + yaz(n) + "</button>")
-Yok }), "join", "")) + "</div><h4 class=\"cx-h4\">Göz rengi</h4><div class=\"eyes\">" + yaz(cm(cm(EYES, "map", Fn f875@{ a_ -> 
-val p876: Any? = a_.al(0)
-var n: Any? = sira(p876, 0)
-var c: Any? = sira(p876, 1)
+return@f875 ("<button aria-pressed=\"" + yaz(es(pk, i)) + "\" onclick=\"coatCat(" + yaz(i) + ")\"><i style=\"background:linear-gradient(135deg," + yaz(ob(COATC, i)) + ")\"></i>" + yaz(n) + "</button>")
+Yok }), "join", "")) + "</div><h4 class=\"cx-h4\">Göz rengi</h4><div class=\"eyes\">" + yaz(cm(cm(EYES, "map", Fn f876@{ a_ -> 
+val p877: Any? = a_.al(0)
+var n: Any? = sira(p877, 0)
+var c: Any? = sira(p877, 1)
 var i: Any? = a_.al(1)
-return@f875 ("<button aria-pressed=\"" + yaz(es(catEye(it), i)) + "\" onclick=\"eyeCat(" + yaz(i) + ")\" aria-label=\"" + yaz(n) + "\"><i style=\"background:" + yaz((if (es(i, 6.0)) ("linear-gradient(90deg," + yaz(c) + ")") else c)) + "\"></i>" + yaz(n) + "</button>")
-Yok }), "join", "")) + "</div><h4 class=\"cx-h4\">Kıyafet ve takı</h4>" + (if (dogru(ob(CT, "tryA"))) ("<div class=\"acb\"><span><b>" + yaz(ob(ob(CACC, ob(CT, "tryA")), 0.0)) + "</b><small>" + (if (kiyas(">=", ob(GAME, "money"), ob(ob(CACC, ob(CT, "tryA")), 1.0))) "Deniyor, yakıştı mı?" else ("" + yaz(fmtN((say(ob(ob(CACC, ob(CT, "tryA")), 1.0)) - say(ob(GAME, "money"))))) + " altın eksik")) + "</small></span><button class=\"pc-b\" onclick=\"buyAcc()\" " + (if (kiyas(">=", ob(GAME, "money"), ob(ob(CACC, ob(CT, "tryA")), 1.0))) "" else "disabled") + ">" + yaz(fmtN(ob(ob(CACC, ob(CT, "tryA")), 1.0))) + yaz(COIN) + "<i>Satın al</i></button></div>") else "") + "<div class=\"coats\">" + yaz(cm(cm(ACC_ORD, "map", Fn f877@{ a_ -> 
+return@f876 ("<button aria-pressed=\"" + yaz(es(catEye(it), i)) + "\" onclick=\"eyeCat(" + yaz(i) + ")\" aria-label=\"" + yaz(n) + "\"><i style=\"background:" + yaz((if (es(i, 6.0)) ("linear-gradient(90deg," + yaz(c) + ")") else c)) + "\"></i>" + yaz(n) + "</button>")
+Yok }), "join", "")) + "</div><h4 class=\"cx-h4\">Kıyafet ve takı</h4>" + (if (dogru(ob(CT, "tryA"))) ("<div class=\"acb\"><span><b>" + yaz(ob(ob(CACC, ob(CT, "tryA")), 0.0)) + "</b><small>" + (if (kiyas(">=", ob(GAME, "money"), ob(ob(CACC, ob(CT, "tryA")), 1.0))) "Deniyor, yakıştı mı?" else ("" + yaz(fmtN((say(ob(ob(CACC, ob(CT, "tryA")), 1.0)) - say(ob(GAME, "money"))))) + " altın eksik")) + "</small></span><button class=\"pc-b\" onclick=\"buyAcc()\" " + (if (kiyas(">=", ob(GAME, "money"), ob(ob(CACC, ob(CT, "tryA")), 1.0))) "" else "disabled") + ">" + yaz(fmtN(ob(ob(CACC, ob(CT, "tryA")), 1.0))) + yaz(COIN) + "<i>Satın al</i></button></div>") else "") + "<div class=\"coats\">" + yaz(cm(cm(ACC_ORD, "map", Fn f878@{ a_ -> 
 var i: Any? = a_.al(0)
 var o: Any? = accOwn(i)
 var on: Any? = (if (dogru(ob(CT, "tryA"))) es(ob(CT, "tryA"), i) else es(bit("|", say(ob(it, "acc")), 0.0), i))
-return@f877 ("<button class=\"" + (if ((dogru(ob(CT, "tryA")) && es(ob(CT, "tryA"), i))) "try" else "") + "\" aria-pressed=\"" + yaz(on) + "\" onclick=\"accCat(" + yaz(i) + ")\">" + yaz(ob(ob(CACC, i), 0.0)) + "<small>" + yaz((if (!dogru(i)) "" else (if (dogru(o)) "Senin" else art(fmtN(ob(ob(CACC, i), 1.0)), COIN)))) + "</small></button>")
-Yok }), "join", "")) + "</div>") else ("" + (if (dogru(h)) "<button class=\"pc-b cx-call\" onclick=\"callCat()\">Tarlaya, yanına çağır</button>" else "") + "<ul class=\"perks\">" + yaz(cm(cm(CAT_PERK, "map", Fn f878@{ a_ -> 
+return@f878 ("<button class=\"" + (if ((dogru(ob(CT, "tryA")) && es(ob(CT, "tryA"), i))) "try" else "") + "\" aria-pressed=\"" + yaz(on) + "\" onclick=\"accCat(" + yaz(i) + ")\">" + yaz(ob(ob(CACC, i), 0.0)) + "<small>" + yaz((if (!dogru(i)) "" else (if (dogru(o)) "Senin" else art(fmtN(ob(ob(CACC, i), 1.0)), COIN)))) + "</small></button>")
+Yok }), "join", "")) + "</div>") else ("" + (if (dogru(h)) "<button class=\"pc-b cx-call\" onclick=\"callCat()\">Tarlaya, yanına çağır</button>" else "") + "<ul class=\"perks\">" + yaz(cm(cm(CAT_PERK, "map", Fn f879@{ a_ -> 
 var p: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-return@f878 ("<li class=\"" + (if (kiyas("<", i, h)) "on" else "") + "\">" + yaz(HEART) + "<div><b>" + yaz(art(i, 1.0)) + ". kalp</b>" + yaz(p) + "</div>" + (if (kiyas("<", i, h)) "" else ("<em>" + yaz(ob(CAT_HEART, i)) + "</em>")) + "</li>")
+return@f879 ("<li class=\"" + (if (kiyas("<", i, h)) "on" else "") + "\">" + yaz(HEART) + "<div><b>" + yaz(art(i, 1.0)) + ". kalp</b>" + yaz(p) + "</div>" + (if (kiyas("<", i, h)) "" else ("<em>" + yaz(ob(CAT_HEART, i)) + "</em>")) + "</li>")
 Yok }), "join", "")) + "</ul><p class=\"cx-n\"><b>Huyu: " + yaz(ob(CTRAIT, catTrait(it))) + ".</b> " + yaz(ob(CTRAITT, catTrait(it))) + ".</p><p class=\"cx-n\">" + (if (dogru(ob(it, "spot"))) ("" + yaz(esc(catName(it))) + " en çok " + yaz(ob(CSPOT, catSpot(it))) + " okşatmayı sever.") else "Bir yerini okşatmayı daha çok seviyor. Okşayarak bul.") + "</p>"))))))
 return Yok
 }
@@ -291,10 +291,10 @@ var t: Any? = a1_
 var dur: Any? = a2_
 var pts: Any? = a3_
 cm(p, "setValueAtTime", ob(ob(pts, 0.0), 1.0), t)
-d879@ for (e879 in yinele(cm(pts, "slice", 1.0))) {
-val p880: Any? = e879
-var k: Any? = sira(p880, 0)
-var v: Any? = sira(p880, 1)
+d880@ for (e880 in yinele(cm(pts, "slice", 1.0))) {
+val p881: Any? = e880
+var k: Any? = sira(p881, 0)
+var v: Any? = sira(p881, 1)
 cm(p, "linearRampToValueAtTime", v, art(t, (say(k) * say(dur))))
 }
 return Yok
@@ -306,11 +306,11 @@ var A: Any? = a0_
 if ((dogru(NOISE) && es(ob(NOISE, "sampleRate"), ob(A, "sampleRate")))) {
 return NOISE
 }
-var b: Any? = (cm(A, "createBuffer", 1.0, (say(ob(A, "sampleRate")) * 2.0), ob(A, "sampleRate"))).also { q881 -> NOISE = q881 }
+var b: Any? = (cm(A, "createBuffer", 1.0, (say(ob(A, "sampleRate")) * 2.0), ob(A, "sampleRate"))).also { q882 -> NOISE = q882 }
 var d: Any? = cm(b, "getChannelData", 0.0)
 run {
 var i: Any? = 0.0
-d882@ while ((say(i) < say(ob(d, "length")))) {
+d883@ while ((say(i) < say(ob(d, "length")))) {
 ata(d, i, ((rastgele() * 2.0) - 1.0))
 i = say(i) + 1.0
 }
@@ -333,11 +333,11 @@ var vg: Any? = cm(A, "createGain")
 ata(s, "type", "sawtooth")
 ata(s2, "type", "triangle")
 var P: Any? = Yok
-P = cm(ob(o, "p"), "map", Fn f883@{ a_ -> 
-val p884: Any? = a_.al(0)
-var k: Any? = sira(p884, 0)
-var v: Any? = sira(p884, 1)
-return@f883 diz(k, (say(v) * say(ob(o, "tone"))))
+P = cm(ob(o, "p"), "map", Fn f884@{ a_ -> 
+val p885: Any? = a_.al(0)
+var k: Any? = sira(p885, 0)
+var v: Any? = sira(p885, 1)
+return@f884 diz(k, (say(v) * say(ob(o, "tone"))))
 Yok })
 curveOf(ob(s, "frequency"), t, ob(o, "d"), P)
 curveOf(ob(s2, "frequency"), t, ob(o, "d"), P)
@@ -355,11 +355,11 @@ ata(n, "loop", true)
 ata(ob(ng, "gain"), "value", veya(ob(o, "breath")) { 0.1 })
 cm(n, "connect", ng)
 cm(ng, "connect", src)
-d885@ for (e885 in yinele(diz(diz(ob(o, "f1"), 5.0, 1.0), diz(ob(o, "f2"), 7.0, 0.75), diz(diz(diz(0.0, 3100.0), diz(1.0, 3400.0)), 8.0, 0.22)))) {
-val p886: Any? = e885
-var pts: Any? = sira(p886, 0)
-var q: Any? = sira(p886, 1)
-var g: Any? = sira(p886, 2)
+d886@ for (e886 in yinele(diz(diz(ob(o, "f1"), 5.0, 1.0), diz(ob(o, "f2"), 7.0, 0.75), diz(diz(diz(0.0, 3100.0), diz(1.0, 3400.0)), 8.0, 0.22)))) {
+val p887: Any? = e886
+var pts: Any? = sira(p887, 0)
+var q: Any? = sira(p887, 1)
+var g: Any? = sira(p887, 2)
 var f: Any? = cm(A, "createBiquadFilter")
 var fg: Any? = cm(A, "createGain")
 ata(f, "type", "bandpass")
@@ -375,15 +375,15 @@ ata(ob(dry, "gain"), "value", 0.07)
 cm(src, "connect", dry)
 cm(dry, "connect", env)
 cm(ob(env, "gain"), "setValueAtTime", 0.0, t)
-d887@ for (e887 in yinele(veya(ob(o, "e")) { diz(diz(0.12, 0.8), diz(0.35, 1.0), diz(0.7, 0.75), diz(1.0, 0.0)) })) {
-val p888: Any? = e887
-var k: Any? = sira(p888, 0)
-var v: Any? = sira(p888, 1)
+d888@ for (e888 in yinele(veya(ob(o, "e")) { diz(diz(0.12, 0.8), diz(0.35, 1.0), diz(0.7, 0.75), diz(1.0, 0.0)) })) {
+val p889: Any? = e888
+var k: Any? = sira(p889, 0)
+var v: Any? = sira(p889, 1)
 cm(ob(env, "gain"), "linearRampToValueAtTime", (say(v) * say(ob(o, "v"))), art(t, (say(k) * say(ob(o, "d")))))
 }
 cm(env, "connect", out)
-d889@ for (e889 in yinele(diz(s, s2, vb, n))) {
-var x: Any? = e889
+d890@ for (e890 in yinele(diz(s, s2, vb, n))) {
+var x: Any? = e890
 cm(x, "start", t)
 cm(x, "stop", art(art(t, ob(o, "d")), 0.03))
 }
@@ -457,8 +457,8 @@ var g: Any? = cm(audioCtx, "createGain")
 ata(ob(g, "gain"), "value", ((say(ob(ob(GAME, "settings"), "sfxVol")) / 100.0) * 0.42))
 cm(g, "connect", ob(audioCtx, "destination"))
 cm(VOICE, k, audioCtx, g, art(ob(audioCtx, "currentTime"), 0.01), catTone(it))
-} catch (h907: Exception) {
-val alt1: Any? = hata(h907)
+} catch (h908: Exception) {
+val alt1: Any? = hata(h908)
 }
 return Yok
 }
@@ -474,8 +474,8 @@ val meow_f = Fn { a_ -> meow() }
 fun hiss(): Any? {
 catSay("tis")
 if ((rastgele() < 0.5)) {
-sonra(Fn f908@{ a_ -> 
-return@f908 catSay("homur")
+sonra(Fn f909@{ a_ -> 
+return@f909 catSay("homur")
 Yok }, 450.0)
 }
 return Yok
@@ -493,7 +493,7 @@ var l2: Any? = 0.0
 var h: Any? = 0.0
 run {
 var i: Any? = 0.0
-d909@ while (kiyas("<", i, n)) {
+d910@ while (kiyas("<", i, n)) {
 var t: Any? = (say(i) / say(R))
 var inh: Any? = (say(t) < 1.1)
 var br: Any? = us(kotlin.math.sin((Math.PI * (if (dogru(inh)) (say(t) / 1.1) else ((say(t) - 1.1) / 1.3)))), 0.5)
@@ -511,13 +511,13 @@ i = say(i) + 1.0
 }
 }
 var m: Any? = 0.0
-d910@ for (e910 in yinele(d)) {
-var v: Any? = e910
+d911@ for (e911 in yinele(d)) {
+var v: Any? = e911
 m = enb(say(m), kotlin.math.abs(say(v)))
 }
 run {
 var i: Any? = 0.0
-d911@ while (kiyas("<", i, n)) {
+d912@ while (kiyas("<", i, n)) {
 ata(d, i, say(ob(d, i)) / (say(m)))
 i = say(i) + 1.0
 }
@@ -549,8 +549,8 @@ if ((!es(ob(PR, "v"), t))) {
 ata(PR, "v", t)
 cm(ob(ob(PR, "m"), "gain"), "setTargetAtTime", t, ob(audioCtx, "currentTime"), 0.18)
 }
-} catch (h912: Exception) {
-val alt1: Any? = hata(h912)
+} catch (h913: Exception) {
+val alt1: Any? = hata(h913)
 }
 return Yok
 }
@@ -574,8 +574,8 @@ var it: Any? = catOf(ob(CT, "id"))
 playSystemBeep("click")
 cm(ob(G_World, "catRoom"), "acc", i)
 cm(ob(G_World, "catRoom"), "hop")
-sonra(Fn f913@{ a_ -> 
-return@f913 catSay((if (es(i, 1.0)) "zil" else "mrrp"))
+sonra(Fn f914@{ a_ -> 
+return@f914 catSay((if (es(i, 1.0)) "zil" else "mrrp"))
 Yok }, 120.0)
 if (dogru(accOwn(i))) {
 ata(it, "acc", i)
@@ -602,8 +602,8 @@ ata(it, "acc", i)
 ata(CT, "tryA", 0.0)
 playSystemBeep("coin")
 haptic("high")
-sonra(Fn f914@{ a_ -> 
-return@f914 catSay("miyav")
+sonra(Fn f915@{ a_ -> 
+return@f915 catSay("miyav")
 Yok }, 200.0)
 toast(("<b>" + yaz(ob(ob(CACC, i), 0.0)) + " artık senin</b>Bütün kedilerin takabilir"))
 saveGame()
@@ -652,8 +652,8 @@ cm(audioCtx, "resume")
 if (dogru(on)) {
 purrSet(0.0)
 } else {
-sonra(Fn f915@{ a_ -> 
-return@f915 catSay("miyav")
+sonra(Fn f916@{ a_ -> 
+return@f916 catSay("miyav")
 Yok }, 150.0)
 }
 saveGame()
@@ -708,13 +708,13 @@ val needAdd_f = Fn { a_ -> needAdd(a_.al(0), a_.al(1), a_.al(2)) }
 
 fun needsHTML(a0_: Any? = Yok): Any? {
 var it: Any? = a0_
-return cm(cm(NEED, "map", Fn f916@{ a_ -> 
-val p917: Any? = a_.al(0)
-var k: Any? = sira(p917, 0)
-var ic: Any? = sira(p917, 1)
-var n: Any? = sira(p917, 2)
+return cm(cm(NEED, "map", Fn f917@{ a_ -> 
+val p918: Any? = a_.al(0)
+var k: Any? = sira(p918, 0)
+var ic: Any? = sira(p918, 1)
+var n: Any? = sira(p918, 2)
 var v: Any? = yuvarla(say(needV(it, k)))
-return@f916 ("<button class=\"" + (if ((say(v) < 30.0)) "low" else "") + "\" style=\"--v:" + yaz(v) + "\" onclick=\"needTip('" + yaz(k) + "')\" aria-label=\"" + yaz(n) + " yüzde " + yaz(v) + "\">" + yaz(svgI(ic)) + "</button>")
+return@f917 ("<button class=\"" + (if ((say(v) < 30.0)) "low" else "") + "\" style=\"--v:" + yaz(v) + "\" onclick=\"needTip('" + yaz(k) + "')\" aria-label=\"" + yaz(n) + " yüzde " + yaz(v) + "\">" + yaz(svgI(ic)) + "</button>")
 Yok }), "join", "")
 }
 val needsHTML_f = Fn { a_ -> needsHTML(a_.al(0)) }
@@ -722,9 +722,9 @@ val needsHTML_f = Fn { a_ -> needsHTML(a_.al(0)) }
 fun needTip(a0_: Any? = Yok): Any? {
 var k: Any? = a0_
 var q: Any? = Yok
-q = cm(NEED, "find", Fn f918@{ a_ -> 
+q = cm(NEED, "find", Fn f919@{ a_ -> 
 var n: Any? = a_.al(0)
-return@f918 es(ob(n, 0.0), k)
+return@f919 es(ob(n, 0.0), k)
 Yok })
 var it: Any? = catOf(ob(CT, "id"))
 playSystemBeep("click")
@@ -736,11 +736,11 @@ val needTip_f = Fn { a_ -> needTip(a_.al(0)) }
 fun oynaHTML(a0_: Any? = Yok): Any? {
 var it: Any? = a0_
 var t: Any? = (say(ob(nd(it), "e")) < 14.0)
-return ("<div class=\"cg\">" + yaz(cm(cm(genel("Object.keys", CPLAY), "map", Fn f919@{ a_ -> 
+return ("<div class=\"cg\">" + yaz(cm(cm(genel("Object.keys", CPLAY), "map", Fn f920@{ a_ -> 
 var k: Any? = a_.al(0)
 var g: Any? = ob(CPLAY, k)
 var r: Any? = ob(veya(ob(it, "rec")) { nes() }, k)
-return@f919 ("<button onclick=\"catPlay('" + yaz(k) + "')\" " + (if (dogru(t)) "disabled" else "") + "><svg viewBox=\"0 0 64 50\" class=\"" + yaz(k) + "\">" + yaz(ob(CPIC, k)) + "</svg><span><b>" + yaz(ob(g, "n")) + "</b><small>" + yaz((if (dogru(t)) "Çok yorgun" else ob(g, "d"))) + "</small>" + (if (dogru(r)) ("<em>Rekor " + yaz(r) + "</em>") else "") + "</span></button>")
+return@f920 ("<button onclick=\"catPlay('" + yaz(k) + "')\" " + (if (dogru(t)) "disabled" else "") + "><svg viewBox=\"0 0 64 50\" class=\"" + yaz(k) + "\">" + yaz(ob(CPIC, k)) + "</svg><span><b>" + yaz(ob(g, "n")) + "</b><small>" + yaz((if (dogru(t)) "Çok yorgun" else ob(g, "d"))) + "</small>" + (if (dogru(r)) ("<em>Rekor " + yaz(r) + "</em>") else "") + "</span></button>")
 Yok }), "join", "")) + "</div>")
 }
 val oynaHTML_f = Fn { a_ -> oynaHTML(a_.al(0)) }
@@ -750,14 +750,14 @@ var it: Any? = a0_
 var n: Any? = nd(it)
 var s: Any? = ob(it, "slp")
 var B: Any? = Yok
-B = Fn f920@{ a_ -> 
+B = Fn f921@{ a_ -> 
 var ic: Any? = a_.al(0)
 var b: Any? = a_.al(1)
 var d: Any? = a_.al(2)
 var fn: Any? = a_.al(3)
 var on: Any? = a_.al(4)
 var dis: Any? = a_.al(5)
-return@f920 ("<button class=\"" + (if (dogru(on)) "on" else "") + "\" onclick=\"" + yaz(fn) + "\" " + (if (dogru(dis)) "disabled" else "") + ">" + yaz(ic) + "<span><b>" + yaz(b) + "</b><small>" + yaz(d) + "</small></span></button>")
+return@f921 ("<button class=\"" + (if (dogru(on)) "on" else "") + "\" onclick=\"" + yaz(fn) + "\" " + (if (dogru(dis)) "disabled" else "") + ">" + yaz(ic) + "<span><b>" + yaz(b) + "</b><small>" + yaz(d) + "</small></span></button>")
 Yok }
 return ("<div class=\"cb\">" + yaz(cal(B, "<svg viewBox=\"0 0 48 48\"><rect x=\"6\" y=\"6\" width=\"36\" height=\"13\" rx=\"6\" fill=\"#d9576d\"/><path d=\"M10 19v14M16 19v17M22 19v18M28 19v18M34 19v17M39 19v14\" stroke=\"#8a5a30\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>", (if (dogru(ob(CT, "tool"))) "Tarağı bırak" else "Tüylerini tara"), (if (dogru(ob(CT, "tool"))) "Tarağı tüylerinde gezdir" else ("Temizlik %" + yaz(yuvarla(say(ob(n, "c")))) + ", " + yaz(ob(diz("bahar tüyü", "yaz tüyü, kısa", "tüyleri kalınlaşıyor", "kış kürkü, kabarık"), seasonIdx())))), "catTool()", ob(CT, "tool"), s)) + yaz(cal(B, svgI("note"), (if (dogru(s)) "Uyandır" else "Ninniyle uyut"), (if (dogru(s)) ("Dinleniyor, enerji %" + yaz(yuvarla(say(ob(n, "e"))))) else (if ((say(ob(n, "e")) > 85.0)) "Hiç uykusu yok" else ("Enerji %" + yaz(yuvarla(say(ob(n, "e"))))))), (if (dogru(s)) "catWake()" else "catSleep()"), s, (!dogru(s) && (say(ob(n, "e")) > 85.0)))) + "</div>")
 }
@@ -838,19 +838,19 @@ if (((dogru(stop) || (say(ob(ob(GAME, "settings"), "sfxVol")) <= 0.0)) || (!es(o
 return Yok
 }
 var A: Any? = audioCtx
-var g: Any? = (cm(A, "createGain")).also { q921 -> LG = q921 }
+var g: Any? = (cm(A, "createGain")).also { q922 -> LG = q922 }
 ata(ob(g, "gain"), "value", ((say(ob(ob(GAME, "settings"), "sfxVol")) / 100.0) * 0.16))
 cm(g, "connect", ob(A, "destination"))
 var N: Any? = Yok
-N = Fn f922@{ a_ -> 
+N = Fn f923@{ a_ -> 
 var t: Any? = a_.al(0)
 var m: Any? = a_.al(1)
 var v: Any? = a_.al(2)
 var d: Any? = a_.al(3)
-d923@ for (e923 in yinele(diz(diz(1.0, 1.0), diz(3.01, 0.22)))) {
-val p924: Any? = e923
-var k: Any? = sira(p924, 0)
-var q: Any? = sira(p924, 1)
+d924@ for (e924 in yinele(diz(diz(1.0, 1.0), diz(3.01, 0.22)))) {
+val p925: Any? = e924
+var k: Any? = sira(p925, 0)
+var q: Any? = sira(p925, 1)
 var o: Any? = cm(A, "createOscillator")
 var e: Any? = cm(A, "createGain")
 ata(ob(o, "frequency"), "value", ((440.0 * us(2.0, ((say(m) - 69.0) / 12.0))) * say(k)))
@@ -867,24 +867,24 @@ var B: Any? = 0.62
 var t0: Any? = art(ob(A, "currentTime"), 0.15)
 run {
 var r: Any? = 0.0
-d925@ while ((say(r) < 2.0)) {
-d926@ for (e926 in yinele(LUL)) {
-val p927: Any? = e926
-var b: Any? = sira(p927, 0)
-var m: Any? = sira(p927, 1)
+d926@ while ((say(r) < 2.0)) {
+d927@ for (e927 in yinele(LUL)) {
+val p928: Any? = e927
+var b: Any? = sira(p928, 0)
+var m: Any? = sira(p928, 1)
 cal(N, art(t0, (say(art(b, (say(r) * 16.0))) * say(B))), m, 0.8, 1.7)
 }
-d928@ for (e928 in yinele(LBASS)) {
-val p929: Any? = e928
-var b: Any? = sira(p929, 0)
-var m: Any? = sira(p929, 1)
+d929@ for (e929 in yinele(LBASS)) {
+val p930: Any? = e929
+var b: Any? = sira(p930, 0)
+var m: Any? = sira(p930, 1)
 cal(N, art(t0, (say(art(b, (say(r) * 16.0))) * say(B))), art(m, 12.0), 0.4, 2.2)
 }
 r = say(r) + 1.0
 }
 }
-} catch (h930: Exception) {
-val alt1: Any? = hata(h930)
+} catch (h931: Exception) {
+val alt1: Any? = hata(h931)
 }
 return Yok
 }
@@ -912,8 +912,8 @@ ata(ob(ob(G_World, "catRoom"), "st"), "tired", (say(ob(n, "e")) < 35.0))
 cm(ob(G_World, "catRoom"), "play", k)
 cm(ob(cm(G_document, "getElementById", "catx"), "classList"), "add", "play")
 catHud()
-sonra(Fn f931@{ a_ -> 
-return@f931 catSay("mrrp")
+sonra(Fn f932@{ a_ -> 
+return@f932 catSay("mrrp")
 Yok }, 300.0)
 return Yok
 }
@@ -991,8 +991,8 @@ catLove(it, 5.0)
 }
 ata(ob(ob(G_World, "catRoom"), "st"), "tired", (say(ob(n0, "e")) < 35.0))
 playSystemBeep("high")
-sonra(Fn f932@{ a_ -> 
-return@f932 catSay("miyav")
+sonra(Fn f933@{ a_ -> 
+return@f933 catSay("miyav")
 Yok }, 250.0)
 saveGame()
 ata(cm(G_document, "getElementById", "cx-end"), "innerHTML", ("<div class=\"pd-res win\"><b>" + yaz(n) + " " + yaz(ob(g, "u")) + "</b><p>" + (if (dogru(rec)) "Yeni rekor! " else "") + (if (dogru(ok)) "+5 sevgi. " else "") + "Eğlencesi %" + yaz(yuvarla(say(ob(n0, "f")))) + ", enerjisi %" + yaz(yuvarla(say(ob(n0, "e")))) + "</p><div class=\"pd-b\"><button class=\"pc-b soft\" onclick=\"catPlayEnd()\">Bitir</button><button class=\"pc-b\" onclick=\"document.getElementById('cx-end').innerHTML='';catPlay('" + yaz(ob(CT, "play")) + "')\" " + (if ((say(ob(n0, "e")) < 14.0)) "disabled" else "") + ">" + (if ((say(ob(n0, "e")) < 14.0)) "Çok yoruldu" else "Tekrar oyna") + "</button></div></div>"))
@@ -1023,8 +1023,8 @@ var h: Any? = cm(G_document, "createElement", "i")
 ata(h, "className", "cx-hair")
 ata(ob(h, "style"), "cssText", ("left:" + yaz(x) + "px;top:" + yaz(y) + "px;--dx:" + yaz(((rastgele() - 0.5) * 120.0)) + "px;--r:" + yaz((rastgele() * 360.0)) + "deg;color:" + yaz(ob(cm(ob(COATC, catCoat(it)), "split", Duzen("[ ,]", "")), 0.0))))
 ata(h, "innerHTML", "<svg viewBox=\"0 0 24 24\"><path d=\"M3 14c5-9 9 5 13-3 2-4 4-4 5-3M5 19c4-6 8 2 13-4\" stroke=\"currentColor\" stroke-width=\"2.200\" fill=\"none\" stroke-linecap=\"round\"/></svg>")
-ata(h, "onanimationend", Fn f933@{ a_ -> 
-return@f933 cm(h, "remove")
+ata(h, "onanimationend", Fn f934@{ a_ -> 
+return@f934 cm(h, "remove")
 Yok })
 cm(cm(G_document, "getElementById", "catx"), "appendChild", h)
 return Yok
@@ -1080,17 +1080,17 @@ val dkT_f = Fn { a_ -> dkT(a_.al(0)) }
 
 fun catTick(): Any? {
 var now: Any? = simdi()
-d934@ for (e934 in yinele(cats())) {
-var it: Any? = e934
+d935@ for (e935 in yinele(cats())) {
+var it: Any? = e935
 if (((say(catHeart(it)) < 3.0) || !dogru(isFed(it)))) {
 ata(it, "gift", 0.0)
-continue@d934
+continue@d935
 }
 if (!dogru(ob(it, "gift"))) {
 ata(it, "gift", art(art(now, 420000.0), (rastgele() * 300000.0)))
 }
 if ((kiyas("<", now, ob(it, "gift")) || !dogru(isFree()))) {
-continue@d934
+continue@d935
 }
 ata(it, "gift", 0.0)
 var x: Any? = (if ((say(catHeart(it)) >= 5.0)) 2.0 else 1.0)
@@ -1128,9 +1128,9 @@ val steps_f = Fn { a_ -> steps(a_.al(0)) }
 
 fun workLvl(a0_: Any? = Yok): Any? {
 var k: Any? = a0_
-return say(ob(cm(steps(k), "filter", Fn f935@{ a_ -> 
+return say(ob(cm(steps(k), "filter", Fn f936@{ a_ -> 
 var n: Any? = a_.al(0)
-return@f935 kiyas(">=", veya(ob(ob(GAME, "work"), k)) { 0.0 }, n)
+return@f936 kiyas(">=", veya(ob(ob(GAME, "work"), k)) { 0.0 }, n)
 Yok }), "length"))
 }
 val workLvl_f = Fn { a_ -> workLvl(a_.al(0)) }

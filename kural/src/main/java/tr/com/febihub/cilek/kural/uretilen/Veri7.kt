@@ -23,7 +23,7 @@ COATC = diz("#e8953f,#b5601c", "#a3a9af,#575e66", "#454147,#1d1b1f", "#ffffff,#e
 NOISE = null
 A1 = diz(diz(0.0, 380.0), diz(0.35, 950.0), diz(0.7, 880.0), diz(1.0, 420.0))
 A2 = diz(diz(0.0, 1000.0), diz(0.22, 2300.0), diz(0.55, 1550.0), diz(1.0, 850.0))
-VOICE = nes("miyav", Fn f890@{ a_ -> 
+VOICE = nes("miyav", Fn f891@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
@@ -31,25 +31,25 @@ var k: Any? = a_.al(3)
 var j: Any? = (0.94 + (rastgele() * 0.14))
 var d: Any? = (0.55 + (rastgele() * 0.3))
 vMeow(A, o, t, nes("d", d, "tone", (say(k) * say(j)), "v", 0.9, "f1", A1, "f2", A2, "p", (if ((rastgele() < 0.5)) diz(diz(0.0, 480.0), diz(0.25, 730.0), diz(0.6, 660.0), diz(1.0, 420.0)) else diz(diz(0.0, 560.0), diz(0.35, 640.0), diz(0.75, 800.0), diz(1.0, 690.0)))))
-Yok }, "aglan", Fn f891@{ a_ -> 
+Yok }, "aglan", Fn f892@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 var k: Any? = a_.al(3)
-return@f891 vMeow(A, o, t, nes("d", (1.0 + (rastgele() * 0.3)), "tone", k, "v", 0.9, "f1", A1, "f2", A2, "p", diz(diz(0.0, 520.0), diz(0.2, 800.0), diz(0.65, 860.0), diz(1.0, 470.0)), "e", diz(diz(0.1, 0.7), diz(0.3, 1.0), diz(0.8, 0.85), diz(1.0, 0.0))))
-Yok }, "mik", Fn f892@{ a_ -> 
+return@f892 vMeow(A, o, t, nes("d", (1.0 + (rastgele() * 0.3)), "tone", k, "v", 0.9, "f1", A1, "f2", A2, "p", diz(diz(0.0, 520.0), diz(0.2, 800.0), diz(0.65, 860.0), diz(1.0, 470.0)), "e", diz(diz(0.1, 0.7), diz(0.3, 1.0), diz(0.8, 0.85), diz(1.0, 0.0))))
+Yok }, "mik", Fn f893@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 var k: Any? = a_.al(3)
-return@f892 vMeow(A, o, t, nes("d", 0.24, "tone", (say(k) * (1.0 + (rastgele() * 0.15))), "v", 0.75, "f1", diz(diz(0.0, 500.0), diz(0.5, 900.0), diz(1.0, 600.0)), "f2", diz(diz(0.0, 1700.0), diz(0.5, 2400.0), diz(1.0, 1800.0)), "p", diz(diz(0.0, 680.0), diz(0.5, 930.0), diz(1.0, 740.0))))
-Yok }, "mrrp", Fn f893@{ a_ -> 
+return@f893 vMeow(A, o, t, nes("d", 0.24, "tone", (say(k) * (1.0 + (rastgele() * 0.15))), "v", 0.75, "f1", diz(diz(0.0, 500.0), diz(0.5, 900.0), diz(1.0, 600.0)), "f2", diz(diz(0.0, 1700.0), diz(0.5, 2400.0), diz(1.0, 1800.0)), "p", diz(diz(0.0, 680.0), diz(0.5, 930.0), diz(1.0, 740.0))))
+Yok }, "mrrp", Fn f894@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 var k: Any? = a_.al(3)
-return@f893 vMeow(A, o, t, nes("d", 0.42, "tone", k, "v", 0.85, "trill", 27.0, "breath", 0.16, "f1", diz(diz(0.0, 420.0), diz(1.0, 800.0)), "f2", diz(diz(0.0, 1100.0), diz(1.0, 2100.0)), "p", diz(diz(0.0, 400.0), diz(0.6, 520.0), diz(1.0, 800.0))))
-Yok }, "cik", Fn f894@{ a_ -> 
+return@f894 vMeow(A, o, t, nes("d", 0.42, "tone", k, "v", 0.85, "trill", 27.0, "breath", 0.16, "f1", diz(diz(0.0, 420.0), diz(1.0, 800.0)), "f2", diz(diz(0.0, 1100.0), diz(1.0, 2100.0)), "p", diz(diz(0.0, 400.0), diz(0.6, 520.0), diz(1.0, 800.0))))
+Yok }, "cik", Fn f895@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
@@ -57,65 +57,65 @@ var k: Any? = a_.al(3)
 run {
 var i: Any? = 0.0
 var n: Any? = (4.0 + (rastgele() * 3.0))
-d895@ while (kiyas("<", i, n)) {
+d896@ while (kiyas("<", i, n)) {
 vMeow(A, o, art(t, (say(i) * 0.115)), nes("d", 0.065, "tone", (say(k) * (1.0 + ((say(i) % 2.0) * 0.06))), "v", 0.7, "breath", 0.3, "f1", diz(diz(0.0, 900.0), diz(1.0, 700.0)), "f2", diz(diz(0.0, 2500.0), diz(1.0, 2000.0)), "p", diz(diz(0.0, 900.0), diz(1.0, 720.0))))
 i = say(i) + 1.0
 }
 }
-Yok }, "esne", Fn f896@{ a_ -> 
+Yok }, "esne", Fn f897@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 var k: Any? = a_.al(3)
 vMeow(A, o, art(t, 0.25), nes("d", 1.2, "tone", k, "v", 0.45, "breath", 0.5, "f1", diz(diz(0.0, 500.0), diz(0.4, 1050.0), diz(1.0, 450.0)), "f2", diz(diz(0.0, 1500.0), diz(0.4, 1700.0), diz(1.0, 900.0)), "p", diz(diz(0.0, 760.0), diz(0.4, 640.0), diz(1.0, 360.0))))
 vNoise(A, o, t, 1.5, 1800.0, 700.0, 1.2, 0.5)
-Yok }, "yala", Fn f897@{ a_ -> 
+Yok }, "yala", Fn f898@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
-return@f897 vNoise(A, o, t, 0.13, 2100.0, 3600.0, 1.6, 1.7)
-Yok }, "horla", Fn f898@{ a_ -> 
+return@f898 vNoise(A, o, t, 0.13, 2100.0, 3600.0, 1.6, 1.7)
+Yok }, "horla", Fn f899@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 vNoise(A, o, t, 1.3, 420.0, 640.0, 1.4, 2.8, 24.0)
 vNoise(A, o, art(t, 1.7), 1.2, 900.0, 500.0, 1.4, 1.1)
-Yok }, "tara", Fn f899@{ a_ -> 
+Yok }, "tara", Fn f900@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
-return@f899 vNoise(A, o, t, 0.2, 1700.0, 3000.0, 0.9, 1.1)
-Yok }, "pat", Fn f900@{ a_ -> 
+return@f900 vNoise(A, o, t, 0.2, 1700.0, 3000.0, 0.9, 1.1)
+Yok }, "pat", Fn f901@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
-return@f900 vNoise(A, o, t, 0.11, 480.0, 260.0, 1.0, 3.0)
-Yok }, "ye", Fn f901@{ a_ -> 
+return@f901 vNoise(A, o, t, 0.11, 480.0, 260.0, 1.0, 3.0)
+Yok }, "ye", Fn f902@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 vNoise(A, o, t, 0.07, 1500.0, 900.0, 1.2, 2.2)
 vNoise(A, o, art(t, 0.09), 0.06, 2600.0, 1500.0, 1.5, 1.4)
-Yok }, "tis", Fn f902@{ a_ -> 
+Yok }, "tis", Fn f903@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 vNoise(A, o, t, 0.85, 5200.0, 3300.0, 0.7, 1.1)
 vNoise(A, o, t, 0.5, 1900.0, 1300.0, 1.5, 0.4)
-Yok }, "homur", Fn f903@{ a_ -> 
+Yok }, "homur", Fn f904@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
 var k: Any? = a_.al(3)
-return@f903 vMeow(A, o, t, nes("d", 0.8, "tone", (say(k) * 0.42), "v", 0.8, "trill", 31.0, "breath", 0.35, "f1", diz(diz(0.0, 420.0), diz(1.0, 380.0)), "f2", diz(diz(0.0, 1100.0), diz(1.0, 900.0)), "p", diz(diz(0.0, 420.0), diz(0.5, 500.0), diz(1.0, 380.0))))
-Yok }, "zil", Fn f904@{ a_ -> 
+return@f904 vMeow(A, o, t, nes("d", 0.8, "tone", (say(k) * 0.42), "v", 0.8, "trill", 31.0, "breath", 0.35, "f1", diz(diz(0.0, 420.0), diz(1.0, 380.0)), "f2", diz(diz(0.0, 1100.0), diz(1.0, 900.0)), "p", diz(diz(0.0, 420.0), diz(0.5, 500.0), diz(1.0, 380.0))))
+Yok }, "zil", Fn f905@{ a_ -> 
 var A: Any? = a_.al(0)
 var o: Any? = a_.al(1)
 var t: Any? = a_.al(2)
-d905@ for (e905 in yinele(diz(diz(2637.0, 0.3), diz(3951.0, 0.2), diz(5274.0, 0.1)))) {
-val p906: Any? = e905
-var f: Any? = sira(p906, 0)
-var v: Any? = sira(p906, 1)
+d906@ for (e906 in yinele(diz(diz(2637.0, 0.3), diz(3951.0, 0.2), diz(5274.0, 0.1)))) {
+val p907: Any? = e906
+var f: Any? = sira(p907, 0)
+var v: Any? = sira(p907, 1)
 var s: Any? = cm(A, "createOscillator")
 var g: Any? = cm(A, "createGain")
 ata(ob(s, "frequency"), "value", (say(f) * (1.0 + (rastgele() * 0.01))))

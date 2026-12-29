@@ -33,6 +33,7 @@ class MainActivity : Activity() {
         yazi = EditText(this).apply { alpha = 0f; isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS; setOnEditorActionListener { _, _, _ -> oyun.yap { Sayfa.odakla(null) }; true }
             addTextChangedListener(object : TextWatcher { override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}; override fun afterTextChanged(s: Editable?) { if (!kendim) { val m = s.toString(); oyun.yap { Sayfa.yazildi(m) } } } }) }
         oyun = OyunYuzu(this, ust, Dosya(), { runOnUiThread { finishAndRemoveTask(); android.os.Process.killProcess(android.os.Process.myPid()) } }) { m, boy, _ -> runOnUiThread { klavye(m, boy) } }
+        if (packageName.endsWith(".deneme")) oyun.kucult = intent.getFloatExtra("kucult", 1f)
         setContentView(FrameLayout(this).apply { addView(yazi, FrameLayout.LayoutParams(10, 10)); addView(oyun); addView(ust) })
         // yalnızca deneme sürümünde: sanal telefonda hazır kayıtla açmak için
         if (packageName.endsWith(".deneme")) intent.getStringExtra("kayit")?.let { k -> Dosya().yaz("cilekhanedani", String(android.util.Base64.decode(k, 0))) }

@@ -420,7 +420,7 @@ var r: Any? = a_.al(0)
 return@f376 (yuvarla(((say(marketBase()) * say(ob(r, "m"))) / 10.0)) * 10.0)
 Yok }
 whenFree(Fn f377@{ a_ -> 
-return@f377 showModal("Günlük Ödül", ("<p>Her gün gel, ödül büyüsün.</p><div class=\"daily\">" + yaz(cm(cm(DAILY, "map", Fn f378@{ a_ -> 
+return@f377 (if (es(ob(ob(GAME, "daily"), "d"), today)) 0.0 else showModal("Günlük Ödül", ("<p>Her gün gel, ödül büyüsün.</p><div class=\"daily\">" + yaz(cm(cm(DAILY, "map", Fn f378@{ a_ -> 
 var r: Any? = a_.al(0)
 var i: Any? = a_.al(1)
 return@f378 ("<div class=\"" + (if (kiyas("<", i, s)) "got" else (if (es(i, s)) "now" else "")) + "\"><small>" + yaz(art(i, 1.0)) + ". gün</small>" + yaz(COIN) + "<b>" + yaz(fmtN(cal(amt, r))) + "</b>" + (if (dogru(ob(r, "seed"))) ("<small>+" + yaz(ob(r, "seed")) + " tohum</small>") else "") + "</div>")
@@ -435,7 +435,7 @@ ata(ob(GAME, "inventory"), "seed", art(ob(ob(GAME, "inventory"), "seed"), veya(o
 playSystemBeep("high")
 updateUI()
 saveGame()
-Yok })))
+Yok }))))
 Yok })
 return Yok
 }
@@ -1314,13 +1314,3 @@ var b: Any? = a1_
 return cm(cm(diz(a, b), "sort"), "join", "+")
 }
 val pairKey_f = Fn { a_ -> pairKey(a_.al(0), a_.al(1)) }
-
-fun melOf(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var a: Any? = a0_
-var b: Any? = a1_
-return veya(cm(MEL_ALL, "find", Fn f490@{ a_ -> 
-var k: Any? = a_.al(0)
-return@f490 es(pairKey_f.cagir(Yay(ob(ob(KINDS, k), "mel"))), pairKey(a, b))
-Yok })) { "" }
-}
-val melOf_f = Fn { a_ -> melOf(a_.al(0), a_.al(1)) }

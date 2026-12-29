@@ -941,15 +941,24 @@ ata(lastTap, "t", simdi())
 Yok }, true)
 cal(G_addEventListener, "resize", layoutMode_f)
 surekli(askTick_f, 150.0)
-surekli(Fn f522@{ a_ -> 
+run {
+var t: Any? = Yok
+t = surekli(Fn f522@{ a_ -> 
+if ((((dogru(ob(GAME, "world")) && dogru(cm(G_document, "getElementById", "me-pic"))) && dogru(ob(G_World, "dbg"))) && dogru(cm(ob(G_World, "dbg"), "me")))) {
+iptal(t)
+mePic()
+}
+Yok }, 300.0)
+}
+surekli(Fn f523@{ a_ -> 
 if ((dogru(ob(GAME, "world")) && dogru(S_id("coach")))) {
 guideTick()
 }
 Yok }, 200.0)
-cm(G_window, "addEventListener", "keydown", Fn f611@{ a_ -> 
+cm(G_window, "addEventListener", "keydown", Fn f612@{ a_ -> 
 var e: Any? = a_.al(0)
 if (!dogru(fish)) {
-return@f611 Yok
+return@f612 Yok
 }
 if ((((es(ob(e, "code"), "Space") && !dogru(ob(e, "repeat"))) && (!es(ob(fish, "k"), "hub"))) && (!es(ob(fish, "st"), "end")))) {
 cm(e, "preventDefault")
@@ -957,14 +966,14 @@ ata(ob(PD, "inp"), "d", true)
 pondDown()
 }
 Yok })
-cm(G_window, "addEventListener", "keyup", Fn f612@{ a_ -> 
+cm(G_window, "addEventListener", "keyup", Fn f613@{ a_ -> 
 var e: Any? = a_.al(0)
 if (((dogru(fish) && es(ob(e, "code"), "Space")) && dogru(ob(ob(PD, "inp"), "d")))) {
 ata(ob(PD, "inp"), "d", false)
 pondUp()
 }
 Yok })
-cm(G_document, "addEventListener", "visibilitychange", Fn f833@{ a_ -> 
+cm(G_document, "addEventListener", "visibilitychange", Fn f834@{ a_ -> 
 try {
 if (dogru(ob(G_document, "hidden"))) {
 cm(audioCtx, "suspend")
@@ -972,20 +981,20 @@ saveGame()
 } else {
 cm(audioCtx, "resume")
 }
-} catch (h834: Exception) {
-val alt1: Any? = hata(h834)
+} catch (h835: Exception) {
+val alt1: Any? = hata(h835)
 }
 Yok })
-surekli(Fn f866@{ a_ -> 
-return@f866 catLive(0.1)
+surekli(Fn f867@{ a_ -> 
+return@f867 catLive(0.1)
 Yok }, 100.0)
-cm(cm(G_document, "getElementById", "sheet"), "addEventListener", "pointerdown", Fn f978@{ a_ -> 
+cm(cm(G_document, "getElementById", "sheet"), "addEventListener", "pointerdown", Fn f979@{ a_ -> 
 uiPressed = true
 Yok })
-cm(diz("pointerup", "pointercancel"), "forEach", Fn f979@{ a_ -> 
+cm(diz("pointerup", "pointercancel"), "forEach", Fn f980@{ a_ -> 
 var ev: Any? = a_.al(0)
-return@f979 cm(G_window, "addEventListener", ev, Fn f980@{ a_ -> 
-return@f980 sonra(Fn f981@{ a_ -> 
+return@f980 cm(G_window, "addEventListener", ev, Fn f981@{ a_ -> 
+return@f981 sonra(Fn f982@{ a_ -> 
 uiPressed = false
 if (dogru(ob(renderPanels_f, "late"))) {
 ata(renderPanels_f, "late", false)
@@ -994,30 +1003,30 @@ renderPanels()
 Yok }, 40.0)
 Yok })
 Yok })
-kareSonra(Fn f982@{ a_ -> 
-return@f982 sonra(Fn f983@{ a_ -> 
+kareSonra(Fn f983@{ a_ -> 
+return@f983 sonra(Fn f984@{ a_ -> 
 try {
 cm(G_World, "create")
-} catch (h984: Exception) {
-val e: Any? = hata(h984)
+} catch (h985: Exception) {
+val e: Any? = hata(h985)
 Yok
 ata(cm(G_document, "querySelector", ".loading-text"), "textContent", "Bu cihaz 3D görüntüyü açamadı.")
-return@f983 Yok
+return@f984 Yok
 }
 init()
 cm(G_World, "start", ob(ob(GAME, "settings"), "gfx"))
 setupHoldControls()
 setupMerchantHold()
 setupNative()
-cm(G_document, "addEventListener", "pointerdown", Fn f985@{ a_ -> 
+cm(G_document, "addEventListener", "pointerdown", Fn f986@{ a_ -> 
 var e: Any? = a_.al(0)
 if (!dogru(cm(ob(e, "target"), "closest", "#seed-pop, #seed-chip"))) {
 cm(ob(cm(G_document, "getElementById", "seed-pop"), "classList"), "remove", "open")
 }
 Yok })
 if (dogru(ob(store, "off"))) {
-sonra(Fn f986@{ a_ -> 
-return@f986 toast("<b>Burada kayıt tutulamıyor</b>İlerlemen için oyunu tarayıcıda aç")
+sonra(Fn f987@{ a_ -> 
+return@f987 toast("<b>Burada kayıt tutulamıyor</b>İlerlemen için oyunu tarayıcıda aç")
 Yok }, 5000.0)
 }
 sonra(checkDaily_f, 3600.0)
@@ -1029,8 +1038,8 @@ obstacleTick()
 surekli(obstacleTick_f, 500.0)
 surekli(ambTick_f, 450.0)
 if (false) {
-sonra(Fn f987@{ a_ -> 
-return@f987 showModal("Haritada Engeller Var", "<p>Çiftliğin çevresinde taş, ağaç, kütük ve kalaslar var. Bunların üstüne arazi veya tesis kuramazsın.</p><p>Engele dokun, çiftçin kaldırsın. Yer açılır, XP kazanırsın ve bazen altın çıkar.</p>")
+sonra(Fn f988@{ a_ -> 
+return@f988 showModal("Haritada Engeller Var", "<p>Çiftliğin çevresinde taş, ağaç, kütük ve kalaslar var. Bunların üstüne arazi veya tesis kuramazsın.</p><p>Engele dokun, çiftçin kaldırsın. Yer açılır, XP kazanırsın ve bazen altın çıkar.</p>")
 Yok }, 3200.0)
 }
 ata(ob(GAME, "flags"), "tipsOb", true)
