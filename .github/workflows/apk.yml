@@ -9,8 +9,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.14.3 }
@@ -19,7 +19,7 @@ jobs:
           set -o pipefail
           gradle --no-daemon -q :app:motorSurumu | tee motor.txt
           echo "::notice title=motor::$(grep GECKO= motor.txt | sort -u | tr '\n' ' ')"
-          gradle --no-daemon :app:assembleTelefonRelease 2>&1 | tee derle.txt || { grep -E "^e: |error:|What went wrong|Could not|> " derle.txt | head -12 | while read -r l; do echo "::error title=derleme::$l"; done; exit 1; }
+          gradle --no-daemon :app:assembleTelefonRelease 2>&1 | tee derle.txt || { echo "::error title=derleme::$(grep -vE '^> Task|^$|^\s+at ' derle.txt | grep -A40 -E '^e: |What went wrong' | head -45 | cut -c1-300 | sed 's/%/%25/g' | tr '\n' '~' | sed 's/~/%0A/g')"; exit 1; }
       - name: Kontrol et
         id: k
         run: |
