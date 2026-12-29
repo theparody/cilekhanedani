@@ -675,12 +675,12 @@ return@f72 cal(stop)
 n = say(n) + 1.0
 var c0: Any? = cur
 var w0: Any? = cm(G_performance, "now")
-sonra(Fn f73@{ a_ -> 
+kareSonra(Fn f73@{ a_ -> 
 if (((!es(cur, null)) && es(cur, c0))) {
 iptal(t2)
 t2 = sonra(tick, enbL(75.0, (170.0 - (say(n) * 6.0)), ((say(cm(G_performance, "now")) - say(w0)) * 1.5)))
 }
-Yok }, 16.0)
+Yok })
 Yok }
 var down: Any? = Yok
 down = Fn f74@{ a_ -> 

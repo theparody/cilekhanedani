@@ -16,7 +16,8 @@ open class Nesne : Yerli {
     @JvmField val konum = V3(); @JvmField val donus = Euler(); @JvmField val olcek = V3(1.0, 1.0, 1.0); private var dq: Q4? = null; @JvmField val yerel = M4(); @JvmField val dunya = M4(); @JvmField val cocuk = ArrayList<Nesne>(); @JvmField var ust: Nesne? = null; @JvmField var gorunur = true; @JvmField var golgeVer = false; @JvmField var golgeAl = false; @JvmField var sira = 0; @JvmField var kirp = true; private val ek = Nes(); private var cn: Dizi? = null
     open val tur get() = "Object3D"
     fun kat(): M4 { val q = dq ?: Q.euler(donus); return yerel.kur(konum.x, konum.y, konum.z, q, olcek.x, olcek.y, olcek.z) }
-    open fun dunyaGuncelle(z: Boolean = false) { kat(); val u = ust; if (u == null) dunya.copy(yerel) else dunya.carpim(u.dunya, yerel); for (c in cocuk) c.dunyaGuncelle(z) }
+    /** z yanlışsa görünmeyen dallar atlanır. */
+    open fun dunyaGuncelle(z: Boolean = false) { if (!z && !gorunur) return; kat(); val u = ust; if (u == null) dunya.copy(yerel) else dunya.carpim(u.dunya, yerel); for (c in cocuk) c.dunyaGuncelle(z) }
     fun ustten() { ust?.ustten(); kat(); val u = ust; if (u == null) dunya.copy(yerel) else dunya.carpim(u.dunya, yerel) }
     fun ekle(o: Nesne) { o.ust?.cocuk?.remove(o); o.ust = this; cocuk.add(o); surum++ }; fun gez(f: (Nesne) -> Unit) { f(this); for (c in cocuk.toList()) c.gez(f) }
     override fun al(k: String): Any? = when (k) { "position" -> konum; "rotation" -> donus; "scale" -> olcek; "visible" -> gorunur; "children" -> Dizi(cocuk); "parent" -> ust; "matrixWorld" -> dunya; "matrix" -> yerel; "renderOrder" -> sira.toDouble(); "castShadow" -> golgeVer; "receiveShadow" -> golgeAl; "type" -> tur; "is$tur" -> true

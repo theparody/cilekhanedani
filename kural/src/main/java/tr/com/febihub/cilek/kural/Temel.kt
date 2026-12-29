@@ -173,6 +173,8 @@ object Zaman {
     fun ilerle(son: Double, sanal: ((Double) -> Unit)? = null) { icinde = true; var n = 0; while (isler.isNotEmpty()) { val i = isler.first(); if (i.an > son) break; isler.remove(i); sanal?.invoke(i.an); if (i.ara > 0) { i.an = if (sanal != null) i.an + i.ara else enb(i.an + i.ara, son - i.ara); i.kuyruk = ++siradaki; isler.add(i) } else harita.remove(i.no); try { cal(i.f, *i.a) } catch (e: Exception) { hata(e) }; if (sanal == null && ++n > 2000) break }; sanal?.invoke(son); icinde = false }
 }
 fun simdi(): Double = floor(Zaman.saat()); fun rastgele(): Double = Zaman.zar()
+/** requestAnimationFrame: işleve o anın zamanını verir. */
+fun kareSonra(f: Any?): Any? = Zaman.ekle(Fn { cal(f, simdi()) }, 16.0, false, arrayOf())
 fun sonra(f: Any?, s: Any? = 0.0, vararg a: Any?): Any? = Zaman.ekle(f, s, false, a); fun surekli(f: Any?, s: Any? = 0.0, vararg a: Any?): Any? = Zaman.ekle(f, s, true, a); fun iptal(n: Any? = Yok): Any? { Zaman.cikar(n); return Yok }
 class Tarih(vararg a: Any?) {
     var ms: Double = if (a.isEmpty()) simdi() else if (a.size == 1) say(a[0]) else LocalDateTime.of(say(a[0]).toInt(), 1, 1, 0, 0).plusMonths(say(a[1]).toLong()).plusDays((if (a.size > 2) say(a[2]).toLong() else 1L) - 1).let { it.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli().toDouble() }

@@ -201,7 +201,7 @@ val p941: Any? = cm(ob(ob(e, "dataset"), "k"), "split", "|")
 var c: Any? = sira(p941, 0)
 var k: Any? = sira(p941, 1)
 ata(e, "src", ata(TH, thKey(c, k), cm(G_World, "wearShot", c, k)))
-sonra(fillThumbs_f, 16.0)
+kareSonra(fillThumbs_f)
 return Yok
 }
 val fillThumbs_f = Fn { a_ -> fillThumbs() }
@@ -270,7 +270,7 @@ Yok })
 }
 if (!dogru(ob(fillThumbs_f, "on"))) {
 ata(fillThumbs_f, "on", 1.0)
-sonra(fillThumbs_f, 16.0)
+kareSonra(fillThumbs_f)
 }
 return Yok
 }

@@ -186,7 +186,7 @@ pondSize()
 pondHub()
 ata(PD, "last", cm(G_performance, "now"))
 iptal(ob(PD, "raf"))
-ata(PD, "raf", sonra(pondLoop_f, 16.0))
+ata(PD, "raf", kareSonra(pondLoop_f))
 return Yok
 }
 val openFish_f = Fn { a_ -> openFish() }
@@ -230,7 +230,7 @@ var t: Any? = a0_
 if (!dogru(fish)) {
 return Yok
 }
-ata(PD, "raf", sonra(pondLoop_f, 16.0))
+ata(PD, "raf", kareSonra(pondLoop_f))
 var dt: Any? = clamp(((say(t) - say(ob(PD, "last"))) / 1000.0), 0.0, 0.05)
 ata(PD, "last", t)
 pondStep(dt)

@@ -994,7 +994,7 @@ renderPanels()
 Yok }, 40.0)
 Yok })
 Yok })
-sonra(Fn f982@{ a_ -> 
+kareSonra(Fn f982@{ a_ -> 
 return@f982 sonra(Fn f983@{ a_ -> 
 try {
 cm(G_World, "create")
@@ -1035,5 +1035,5 @@ Yok }, 3200.0)
 }
 ata(ob(GAME, "flags"), "tipsOb", true)
 Yok }, 30.0)
-Yok }, 16.0)
+Yok })
 }

@@ -8,7 +8,7 @@ import kotlin.math.*
 
 /** Yazı tipleri ve resimler. */
 class Kasa(private val a: AssetManager) {
-    private val boylar = intArrayOf(400, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000); private val yazilar = HashMap<Int, Typeface>(); private val resimler = java.util.concurrent.ConcurrentHashMap<String, Bitmap>(); private var no = 0; private val olcu = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
+    private val boylar = intArrayOf(400, 500, 550, 600, 650, 700, 750, 800, 850, 900, 1000); private val yazilar = HashMap<Int, Typeface>(); private val resimler = java.util.concurrent.ConcurrentHashMap<String, Bitmap>(); private var no = 0; private val olcu = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).also { it.hinting = Paint.HINTING_OFF }
     fun yazi(k: Int): Typeface { val b = boylar.minBy { abs(it - k) }; return yazilar.getOrPut(b) { Typeface.createFromAsset(a, "yazi/n$b.ttf") } }
     fun resim(ad: String): Bitmap? = resimler[ad] ?: try { a.open(ad).use { BitmapFactory.decodeStream(it) }?.also { resimler[ad] = it } } catch (_: java.io.IOException) { null }
     fun koy(b: Bitmap): String { val ad = "res:${++no}"; resimler[ad] = b; return ad }
@@ -25,7 +25,7 @@ class TuvalCizici(private val kasa: Kasa) : Cizici {
     override fun kes(x: Double, y: Double, w: Double, h: Double, r: DoubleArray?) { if (r == null) c.clipRect(x.toFloat(), y.toFloat(), (x + w).toFloat(), (y + h).toFloat()) else c.clipPath(rr(x, y, w, h, r)) }
     override fun kesYol(y: Yol) { c.clipPath(yolu(y)) }
     override fun katman(saydam: Double, renkler: FloatArray?, tekRenk: Int?) { val q = Paint(); q.alpha = (saydam.coerceIn(0.0, 1.0) * 255).roundToInt(); if (tekRenk != null) q.colorFilter = PorterDuffColorFilter(tekRenk, PorterDuff.Mode.SRC_IN) else if (renkler != null) q.colorFilter = ColorMatrixColorFilter(renkler); c.saveLayer(null, q) }
-    private fun hazir(): Paint { p.reset(); p.flags = Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG or Paint.SUBPIXEL_TEXT_FLAG; return p }
+    private fun hazir(): Paint { p.reset(); p.flags = Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG; p.hinting = Paint.HINTING_OFF; return p }
     private fun boya(q: Paint, b: Firca) { when (b) { is DuzF -> q.color = b.renk; is DogruF -> { var x1 = b.x1; var y1 = b.y1; var d = b.d; if (b.tekrar) { val u = d.last().yer; x1 = b.x0 + (b.x1 - b.x0) * u; y1 = b.y0 + (b.y1 - b.y0) * u; d = d.map { Durak(it.yer / u, it.renk) } }; if (d.size < 2 || hypot(x1 - b.x0, y1 - b.y0) < 1e-4) q.color = d.last().renk else q.shader = LinearGradient(b.x0.toFloat(), b.y0.toFloat(), x1.toFloat(), y1.toFloat(), rk(d), yer(d), if (b.tekrar) Shader.TileMode.REPEAT else Shader.TileMode.CLAMP) }
         is DaireF -> if (b.d.size < 2) q.color = b.d.last().renk else q.shader = RadialGradient(b.cx.toFloat(), b.cy.toFloat(), b.rx.toFloat(), rk(b.d), yer(b.d), Shader.TileMode.CLAMP).also { s -> if (abs(b.rx - b.ry) > .01) s.setLocalMatrix(Matrix().apply { setScale(1f, (b.ry / b.rx).toFloat(), b.cx.toFloat(), b.cy.toFloat()) }) }; is KonikF -> q.shader = SweepGradient(b.cx.toFloat(), b.cy.toFloat(), rk(b.d), yer(b.d)).also { s -> s.setLocalMatrix(Matrix().apply { setRotate((b.aci - 90).toFloat(), b.cx.toFloat(), b.cy.toFloat()) }) } } }
     private fun rk(d: List<Durak>) = IntArray(d.size) { d[it].renk }; private fun yer(d: List<Durak>) = FloatArray(d.size) { d[it].yer.toFloat().coerceIn(0f, 1f) }

@@ -927,7 +927,7 @@ cm(ob(cm(G_document, "getElementById", "catx"), "classList"), "remove", "play")
 ata(cm(G_document, "getElementById", "cx-end"), "innerHTML", "")
 ata(CT, "tab", "oyna")
 renderCat()
-sonra(catLayout_f, 16.0)
+kareSonra(catLayout_f)
 return Yok
 }
 val catPlayEnd_f = Fn { a_ -> catPlayEnd() }

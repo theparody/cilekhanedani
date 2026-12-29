@@ -74,7 +74,7 @@ var k: Any? = sira(p113, 1)
 ata(e, "src", ata(BIMG, k, cm(G_World, "buildShot", id)))
 cm(e, "removeAttribute", "data-b")
 ata(cm(G_document, "getElementById", "buildings-list"), "_h", "")
-sonra(fillBimg_f, 16.0)
+kareSonra(fillBimg_f)
 return Yok
 }
 val fillBimg_f = Fn { a_ -> fillBimg() }
@@ -176,7 +176,7 @@ setHTML("buildings-list", (if ((dogru(id) && dogru(ob(ob(GAME, "producers"), id)
 fxTick()
 if (!dogru(ob(fillBimg_f, "on"))) {
 ata(fillBimg_f, "on", 1.0)
-sonra(fillBimg_f, 16.0)
+kareSonra(fillBimg_f)
 }
 return Yok
 }

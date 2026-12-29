@@ -1039,13 +1039,13 @@ var q: Any? = (1.0 - us((1.0 - say(k)), 3.0))
 ata(o, "v", art(ob(o, "from"), ((say(ob(o, "to")) - say(ob(o, "from"))) * say(q))))
 ata(e, "textContent", cm(yuvarla(say(ob(o, "v"))), "toLocaleString", "tr-TR"))
 if ((say(k) < 1.0)) {
-ata(o, "raf", sonra(f, 16.0))
+ata(o, "raf", kareSonra(f))
 } else {
 ata(o, "v", ob(o, "to"))
 ata(o, "raf", 0.0)
 }
 Yok }
-ata(o, "raf", sonra(f, 16.0))
+ata(o, "raf", kareSonra(f))
 return Yok
 }
 val rollNum_f = Fn { a_ -> rollNum(a_.al(0), a_.al(1)) }

@@ -1104,7 +1104,7 @@ ata(g, "x", (0.5 - (0.5 * kotlin.math.cos((((say(cm(G_performance, "now")) - say
 if (dogru(n)) {
 ata(ob(n, "style"), "left", (yaz((say(ob(g, "x")) * 100.0)) + "%"))
 }
-ata(CK, "raf", sonra(f, 16.0))
+ata(CK, "raf", kareSonra(f))
 Yok }
 cal(f)
 return Yok
