@@ -54,13 +54,13 @@ class Cizer(private val dosya: AssetManager, private val bilgi: (String) -> Unit
     private fun ciz() {
         glViewport(0, 0, kamera.en, kamera.boy); glDepthMask(true); glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT); glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); var o = -1; var gokCizildi = false
         for (p in s.parcalar) {
-            val m = p.malzeme; if (m.harman && !gokCizildi) { gokCiz(); gokCizildi = true; o = -1 }; if (m.saydam <= 0f) continue; val g = program(m.cesit); if (g.id != o) { o = g.id; ortak(g) }
+            val m = p.malzeme; if (m.harman && !gokCizildi) { gokCiz(); gokCizildi = true; o = -1 }; if (m.saydam <= 0f || m.bulut) continue; val g = program(m.cesit); if (g.id != o) { o = g.id; ortak(g) }
             glUniform3fv(g.y("uRenk"), 1, m.renk, 0); glUniform3fv(g.y("uIsima"), 1, m.isima, 0); glUniform1f(g.y("uPuruz"), m.puruz); glUniform1f(g.y("uMetal"), m.metal); glUniform1f(g.y("uEsik"), m.alfaEsik); glUniform1f(g.y("uSaydam"), m.saydam); glUniform1f(g.y("uNG"), m.normalGuc); glUniform1f(g.y("uKarM"), m.kar); glUniform1f(g.y("uR"), m.ruzgar); glUniform1f(g.y("uMevK"), 0f)
             if (m.doku >= 0) bagla(0, m.doku); if (m.normalDoku >= 0) bagla(1, m.normalDoku); if (m.alfaDoku >= 0) bagla(2, m.alfaDoku)
             if (m.ciftYuz) glDisable(GL_CULL_FACE) else glEnable(GL_CULL_FACE); if (m.harman) { glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, if (m.topla) GL_ONE else GL_ONE_MINUS_SRC_ALPHA) } else glDisable(GL_BLEND); glDepthMask(m.derinlikYaz); if (m.one) { glEnable(GL_POLYGON_OFFSET_FILL); glPolygonOffset(-2f, -2f) } else glDisable(GL_POLYGON_OFFSET_FILL)
             parca(p, kamera.duzlem)
         }
-        if (!gokCizildi) gokCiz(); glDepthMask(true); glBindVertexArray(0)
+        if (!gokCizildi) gokCiz(); bulutCiz(); glDepthMask(true); glBindVertexArray(0)
     }
 
     private fun ortak(g: Program) {
@@ -68,6 +68,15 @@ class Cizer(private val dosya: AssetManager, private val bilgi: (String) -> Unit
         glUniform3f(g.y("uGunesR"), 3.3f, .79129f * 3.3f, .50888f * 3.3f); glUniform3f(g.y("uUst"), .62396f * .55f, .79130f * .55f, .55f); glUniform3f(g.y("uAlt"), .19462f * .55f, .25415f * .55f, .06848f * .55f); glUniform3f(g.y("uSis"), .521f, .68669f, .7913f); glUniform2f(g.y("uSisM"), kamera.uzak + 38, kamera.uzak + 190)
         glUniform1f(g.y("uGokG"), .62f); glUniform1f(g.y("uGolgeB"), GOLGE.toFloat()); glUniform1f(g.y("uKar"), 0f); glUniform3f(g.y("uMevR"), 1f, 1f, 1f)
         glUniform1i(g.y("uDoku"), 0); glUniform1i(g.y("uNormal"), 1); glUniform1i(g.y("uAlfa"), 2); glUniform1i(g.y("uGolge"), 3); glUniform1i(g.y("uGok"), 4); glActiveTexture(GL_TEXTURE3); glBindTexture(GL_TEXTURE_2D, gDoku); glActiveTexture(GL_TEXTURE4); glBindTexture(GL_TEXTURE_CUBE_MAP, s.gok)
+    }
+
+    /** Çiftliğin üstünden süzülen bulut gölgeleri; yakına inince kaybolur. */
+    private fun bulutCiz() {
+        val p = s.parcalar.firstOrNull { it.malzeme.bulut } ?: return; val m = p.malzeme; val u = ((kamera.uzak - 17) / 13).coerceIn(0f, 1f); val a = .2f * u * u * (3 - 2 * u); if (a < .01f) return
+        val g = program(m.cesit); ortak(g); glUniform3fv(g.y("uRenk"), 1, m.renk, 0); glUniform1f(g.y("uSaydam"), a); glUniform1f(g.y("uR"), 0f); bagla(2, m.alfaDoku)
+        glUniform3f(g.y("uKay"), kamera.x, 0f, kamera.z + 1); glUniform3f(g.y("uDK"), kamera.x / 260 * 2.2f + t * .0045f, -kamera.z / 260 * 2.2f + t * .0018f, 1.2f)
+        glDisable(GL_CULL_FACE); glDisable(GL_POLYGON_OFFSET_FILL); glDisable(GL_DEPTH_TEST); glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(false); parca(p, kamera.duzlem); glEnable(GL_DEPTH_TEST)
+        glUniform3f(g.y("uKay"), 0f, 0f, 0f); glUniform3f(g.y("uDK"), 0f, 0f, 0f)
     }
 
     private fun gokCiz() { glUseProgram(gokP.id); glUniformMatrix4fv(gokP.y("uTers"), 1, false, kamera.ters, 0); glDisable(GL_CULL_FACE); glDisable(GL_BLEND); glDepthMask(false); glBindVertexArray(bosVao); glDrawArrays(GL_TRIANGLES, 0, 3); cizim++ }

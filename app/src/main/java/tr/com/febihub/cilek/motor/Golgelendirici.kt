@@ -19,8 +19,8 @@ layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2)
 uniform mat4 uVP; uniform float uT, uR; out vec2 vU;
 vec3 yer(){ vec3 p=aP; float k=max(aP.y,0.)*uR; p.x+=sin(uT*1.6+i3.x*.45+i3.z*.3+aP.x*.8)*k; p.z+=cos(uT*1.3+i3.z*.5+aP.z*.8)*k*.7; return mat3(i0,i1,i2)*p+i3; }
 """
-    const val TEPE = ORTAK + """uniform mat4 uGVP; out vec3 vW, vN, vC; out vec4 vG;
-void main(){ vec3 w=yer(); mat3 m=mat3(i0,i1,i2); vN=normalize(m*(aN/vec3(dot(i0,i0),dot(i1,i1),dot(i2,i2)))); vW=w; vC=aC*iC; vU=aU; vG=uGVP*vec4(w+vN*.045,1.); gl_Position=uVP*vec4(w,1.); }"""
+    const val TEPE = ORTAK + """uniform mat4 uGVP; uniform vec3 uKay,uDK; out vec3 vW, vN, vC; out vec4 vG;
+void main(){ vec3 w=yer()+uKay; mat3 m=mat3(i0,i1,i2); vN=normalize(m*(aN/vec3(dot(i0,i0),dot(i1,i1),dot(i2,i2)))); vW=w; vC=aC*iC; vU=aU*(1.+uDK.z)+uDK.xy; vG=uGVP*vec4(w+vN*.045,1.); gl_Position=uVP*vec4(w,1.); }"""
     const val GOLGE_TEPE = ORTAK + "void main(){ vU=aU; gl_Position=uVP*vec4(yer(),1.); }"
     const val GOLGE_PIKSEL = """precision mediump float; in vec2 vU; uniform sampler2D uDoku; uniform float uEsik;
 void main(){

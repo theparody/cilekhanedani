@@ -24,6 +24,6 @@ def f(pg):
     pg.wait_for_timeout(500)
     pg.evaluate("GAME.weather&&(GAME.weather.rain=false);World.dbg.cam.dist=World.dbg.cam.tdist=44"); step(pg,12)
     pg.add_style_tag(content='body>*:not(#scene){visibility:hidden!important}#scene{visibility:visible!important}')
-    step(pg,1,.001); pg.screenshot(path=OUT+'web.png'); d=pg.evaluate(JS); json.dump(d,open(OUT+'ham.json','w'))
+    step(pg,1,.001); pg.screenshot(path=OUT+'web.png'); d=pg.evaluate(JS); pg.evaluate("Object.assign(World.dbg.cam,{x:2,z:2,tx:2,tz:2,dist:18,tdist:18,yaw:.38,tyaw:.38})"); step(pg,1,.001); pg.screenshot(path=OUT+'web2.png'); json.dump(d,open(OUT+'ham.json','w'))
     print({k:len(d[k]) for k in('geos','mats','texs','nodes')},d['skip'],'çizim',d['calls'],'üçgen',d['tri'],d['cam'],d['fog'],d['env'],d['L'],pg.evaluate("[innerWidth,innerHeight,document.getElementById('scene').width]"))
 run(f,1200,540,s)

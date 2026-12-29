@@ -10,7 +10,7 @@ class Malzeme(
     val renk: FloatArray, val puruz: Float, val metal: Float, val isima: FloatArray, val alfaEsik: Float, val saydam: Float, val normalGuc: Float,
     val kar: Float, val ruzgar: Float, val doku: Int, val normalDoku: Int, val alfaDoku: Int, private val bayrak: Int, val mevsim: Int,
 ) {
-    val harman get() = bayrak and 2 != 0; val derinlikYaz get() = bayrak and 4 != 0; val ciftYuz get() = bayrak and 8 != 0; val topla get() = bayrak and 16 != 0; val one get() = bayrak and 32 != 0; val duz get() = bayrak and 64 != 0; val yaprak get() = bayrak and 128 != 0
+    val harman get() = bayrak and 2 != 0; val derinlikYaz get() = bayrak and 4 != 0; val ciftYuz get() = bayrak and 8 != 0; val topla get() = bayrak and 16 != 0; val one get() = bayrak and 32 != 0; val bulut get() = duz && alfaDoku >= 0; val duz get() = bayrak and 64 != 0; val yaprak get() = bayrak and 128 != 0
     /** Gölgelendirici çeşidi: yalnızca gereken hesap yapılır. */
     val cesit get() = (if (doku >= 0) 1 else 0) or (if (normalDoku >= 0) 2 else 0) or (if (alfaEsik > 0) 4 else 0) or (if (alfaDoku >= 0) 8 else 0) or (if (yaprak) 16 else 0) or (if (ciftYuz) 32 else 0) or (mevsim shl 6) or (if (kar > 0) 256 else 0) or (if (duz) 512 else 0)
 }
