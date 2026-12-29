@@ -1,0 +1,382 @@
+--------- beginning of system
+--------- beginning of main
+12-29 19:10:54.219  1105  1123 W System  : A resource failed to call AbstractCursor.close. 
+12-29 19:10:54.219  1105  1123 W System  : A resource failed to call AbstractCursor.close. 
+12-29 19:10:54.220  1105  1123 W System  : A resource failed to call AbstractCursor.close. 
+12-29 19:10:54.220  1105  1123 W System  : A resource failed to call AbstractCursor.close. 
+12-29 19:10:54.220  1105  1123 W System  : A resource failed to call AbstractCursor.close. 
+12-29 19:10:54.220  1105  1123 W System  : A resource failed to call AbstractCursor.close. 
+12-29 19:10:54.228   873  2498 I PermissionControllerServiceImpl: Updating user sensitive for uid 10141
+12-29 19:10:54.240   533   562 W PackageManager: Failed registering loading progress callback. Package is fully loaded.
+12-29 19:10:54.241   533   562 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 19:10:54.243   533   629 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-29 19:10:54.248   533  2300 W ActivityTaskManager: callingPackage for (uid=2000, pid=2519) has no WPC
+12-29 19:10:54.254   533  2300 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=tr.com.febihub.cilekhanedani/tr.com.febihub.cilek.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-29 19:10:54.256   533   562 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-29 19:10:54.265   416   416 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 19:10:54.269   533   564 I ActivityManager: Start proc 2522:tr.com.febihub.cilekhanedani/u0a141 for next-top-activity {tr.com.febihub.cilekhanedani/tr.com.febihub.cilek.MainActivity}
+12-29 19:10:54.287   533   562 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-29 19:10:54.307   533   542 I system_server: Background concurrent copying GC freed 224768(10MB) AllocSpace objects, 16(320KB) LOS objects, 49% free, 16MB/33MB, paused 726us,80us total 128.509ms
+12-29 19:10:54.364  2522  2522 I b.cilekhanedani: Late-enabling -Xcheck:jni
+12-29 19:10:54.382  2522  2522 I b.cilekhanedani: Using CollectorTypeCC GC.
+12-29 19:10:54.382  2522  2522 W b.cilekhanedani: Unexpected CPU variant for x86: x86_64.
+12-29 19:10:54.382  2522  2522 W b.cilekhanedani: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:10:54.400   429   444 I adbd    : jdwp connection from 2522
+12-29 19:10:54.444  2522  2522 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:54.444  2522  2522 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:54.498   406   406 I android.hardware.power-service.example: Power isModeSupported: 15
+12-29 19:10:54.579   533  2291 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w818dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2274, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.138 fontWeightAdjustment=0}
+12-29 19:10:54.583   533  2291 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h818dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.138 fontWeightAdjustment=0} unchanged for IME proc com.android.inputmethod.latin
+12-29 19:10:54.584   533  2291 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w818dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2274, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.138 fontWeightAdjustment=0} for displayId=0
+12-29 19:10:54.590   533   553 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-29 19:10:54.592   533   629 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.592   533   629 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: No service published for: ethernet
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-29 19:10:54.611  1048  1070 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-29 19:10:54.613  1145  1145 W DisplayController: (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1080, 2400), cutout=Rect(0, 128 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 128 - 0, 126), availableSize=Point(1080, 2146), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(128, 63 - 126, 0), availableSize=Point(2146, 1017), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1080, 2400), insets=Rect(0, 128 - 0, 128), availableSize=Point(1080, 2144), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 2400, 1080), insets=Rect(126, 74 - 128, 0), availableSize=Point(2146, 1006), rotationHint=3}]
+12-29 19:10:54.652   533   617 I RoleService: Granting default roles...
+12-29 19:10:54.665   416   416 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-29 19:10:54.665  1145  1637 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-29 19:10:54.735   533  2291 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2522
+12-29 19:10:54.777  1145  1637 E FrameEvents: updateAcquireFence: Did not find frame.
+12-29 19:10:54.804  1145  1186 I ImeTracker: com.android.launcher3:4420e4bd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-29 19:10:54.805   533  2291 I ImeTracker: com.android.launcher3:4420e4bd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 19:10:54.812  2522  2522 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-29 19:10:54.812  2522  2522 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-29 19:10:54.869  2522  2553 I GeckoThread: preparing to run Gecko
+12-29 19:10:54.874   533   564 I ActivityManager: Start proc 2555:tr.com.febihub.cilekhanedani:crashhelper_disable_art_image_/u0a141 for service {tr.com.febihub.cilekhanedani/org.mozilla.gecko.crashhelper.CrashHelper}
+12-29 19:10:54.888   871   871 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w818dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2274, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.177 fontWeightAdjustment=0} mTaskbarDelegate initialized=false willApplyConfigToNavbars=false navBarCount=1
+12-29 19:10:54.889   871   871 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w818dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2274, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.177 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h818dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.4 s.133 fontWeightAdjustment=0}
+12-29 19:10:54.898   871   871 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w818dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2274, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.177 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w818dp h387dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2274, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.4 s.177 fontWeightAdjustment=0}
+12-29 19:10:54.909  2555  2555 I able_art_image_: Late-enabling -Xcheck:jni
+12-29 19:10:54.929  2522  2553 W Settings: Setting animator_duration_scale has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only global URI.
+12-29 19:10:54.934  2555  2555 I able_art_image_: Using CollectorTypeCC GC.
+12-29 19:10:54.934  2555  2555 W able_art_image_: Unexpected CPU variant for x86: x86_64.
+12-29 19:10:54.934  2555  2555 W able_art_image_: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:10:54.937  2522  2553 E GeckoLibLoad: Load sqlite start
+12-29 19:10:54.937  2522  2522 W OpenGLRenderer: Unknown dataspace 0
+12-29 19:10:54.938  2522  2553 E GeckoLibLoad: Load sqlite done
+12-29 19:10:54.938  2522  2553 E GeckoLibLoad: Load nss start
+12-29 19:10:54.938  2522  2553 E GeckoLibLoad: Load nss done
+12-29 19:10:54.946  2522  2553 E GeckoLibLoad: Loaded libs in 7.893654ms total, 0ms(1ms) user, 7ms(7ms) system, 0(0) faults
+12-29 19:10:54.946  2522  2553 W GeckoThread: zerdatime 31479 - runGecko
+12-29 19:10:54.948   429   444 I adbd    : jdwp connection from 2555
+12-29 19:10:55.055   871   914 W Looper  : Slow dispatch took 52ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@36e0529 m=0
+12-29 19:10:55.076   350  2574 I resolv  : GetHostByNameHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:55.100  2522  2553 I Gecko:DumpUtils: Fifo watcher disabled via pref.
+12-29 19:10:55.100   416   625 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=0
+12-29 19:10:55.100   416   625 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=0
+12-29 19:10:55.100   416   625 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10141 pid=0
+12-29 19:10:55.101   416   433 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=2522
+12-29 19:10:55.103   533  1721 W ActivityManager: Slow operation: 84ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-29 19:10:55.103   533  1721 W ActivityManager: Slow operation: 84ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-29 19:10:55.103   533  1721 W ActivityManager: Slow operation: 84ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-29 19:10:55.114   533   593 I WindowManager: finishDrawing of orientation change: Window{3dfe630 u0 ScreenDecorOverlayBottom} 520ms
+12-29 19:10:55.115   533   593 I WindowManager: finishDrawing of orientation change: Window{5981ff5 u0 ScreenDecorOverlay} 520ms
+12-29 19:10:55.115   533   593 I WindowManager: finishDrawing of orientation change: Window{2cda63f u0 NavigationBar0} 521ms
+12-29 19:10:55.097  2522  2522 W tr.com.febihub.cilekhanedani: type=1400 audit(0.0:15): avc:  denied  { bind } for  comm=4E65746C696E6B204D6F6E69746F72 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tclass=netlink_route_socket permissive=0 bug=b/155595000 app=tr.com.febihub.cilekhanedani
+12-29 19:10:55.155  2522  2553 W b.cilekhanedani: Accessing hidden field Ljava/lang/Boolean;->value:Z (max-target-p, JNI, denied)
+12-29 19:10:55.156  2522  2553 W b.cilekhanedani: Accessing hidden field Ljava/lang/Integer;->value:I (max-target-p, JNI, denied)
+12-29 19:10:55.156  2522  2553 W b.cilekhanedani: Accessing hidden field Ljava/lang/Long;->value:J (max-target-p, JNI, denied)
+12-29 19:10:55.156  2522  2553 W b.cilekhanedani: Accessing hidden field Ljava/lang/Double;->value:D (max-target-p, JNI, denied)
+12-29 19:10:55.174   533  2291 I WindowManager: finishDrawing of orientation change: Window{85b0352 u0 StatusBar} 580ms
+12-29 19:10:55.183  2555  2555 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:55.184  2555  2555 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:55.249  2522  2548 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 19:10:55.320   153   153 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 19:10:55.321  2522  2548 I Gralloc4: mapper 4.x is not supported
+12-29 19:10:55.379  2522  2553 I GeckoConsole: No chrome package registered for chrome://browser/content/built_in_addons.json
+12-29 19:10:55.432   533  1928 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2555
+12-29 19:10:55.648   533  1928 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10141 pid=0
+12-29 19:10:55.650   533  1928 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10141 pid=0
+12-29 19:10:55.650   533  1928 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10141 pid=0
+12-29 19:10:55.660   533   550 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:55.667   533   550 I ActivityTaskManager: Displayed tr.com.febihub.cilekhanedani/tr.com.febihub.cilek.MainActivity for user 0: +1s408ms
+12-29 19:10:55.670  2522  2536 I OpenGLRenderer: Davey! duration=911ms; Flags=1, FrameTimelineVsyncId=3779, IntendedVsync=31247860186, Vsync=31497860176, InputEventId=0, HandleInputStart=31508767487, AnimationStart=31508771717, PerformTraversalsStart=31508857828, DrawStart=31911180433, FrameDeadline=31264526852, FrameInterval=31508566444, FrameStartTime=16666666, SyncQueued=31916468152, SyncStart=31947310760, IssueDrawCommandsStart=31964783402, SwapBuffers=32100623472, FrameCompleted=32189908617, DequeueBufferDuration=2200574, QueueBufferDuration=341545, GpuCompleted=32189908617, SwapBuffersCompleted=32180411314, DisplayPresentTime=0, CommandSubmissionCompleted=32100623472, 
+12-29 19:10:55.676  2522  2522 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+12-29 19:10:55.714   871   953 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7b46756
+12-29 19:10:55.714   533  1928 I ImeTracker: tr.com.febihub.cilekhanedani:41e5c95f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-29 19:10:55.714   533  1928 I ImeTracker: tr.com.febihub.cilekhanedani:41e5c95f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 19:10:55.718   533  2291 W InputManager-JNI: Input channel object '56408bc Splash Screen tr.com.febihub.cilekhanedani (client)' was disposed without first being removed with the input manager!
+12-29 19:10:55.746  1145  1186 I ImeTracker: com.android.launcher3:a68e84a0: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-29 19:10:55.746  1145  1186 I ImeTracker: com.android.launcher3:a68e84a0: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-29 19:10:55.805  1072  1072 I AvrcpBrowsablePlayerConnector: Successfully connected to 0 browsable players.
+12-29 19:10:55.805  1072  1072 I MediaPlayerList: init: Browsable Player list size is 0
+12-29 19:10:55.962   533   564 I ActivityManager: Start proc 2619:tr.com.febihub.cilekhanedani:gpu_disable_art_image_/u0a141 for service {tr.com.febihub.cilekhanedani/org.mozilla.gecko.process.GeckoChildProcessServices$gpu}
+12-29 19:10:55.976   533   593 W ActivityManager: Receiver with filter android.content.IntentFilter@d79b9d0 already registered for pid 2522, callerPackage is tr.com.febihub.cilekhanedani
+12-29 19:10:55.973  2522  2522 W Gecko   : type=1400 audit(0.0:16): avc:  denied  { read } for  name="product_name" dev="sysfs" ino=973 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:55.973  2522  2522 W Gecko   : type=1400 audit(0.0:17): avc:  denied  { read } for  name="product_sku" dev="sysfs" ino=977 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:55.984  2619  2619 I able_art_image_: Late-enabling -Xcheck:jni
+12-29 19:10:55.997  2619  2619 I able_art_image_: Using CollectorTypeCC GC.
+12-29 19:10:55.998  2619  2619 W able_art_image_: Unexpected CPU variant for x86: x86_64.
+12-29 19:10:55.998  2619  2619 W able_art_image_: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:10:56.001   429   444 I adbd    : jdwp connection from 2619
+12-29 19:10:56.046   533   564 I ActivityManager: Start proc 2639:tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_32/u0a141 for service {tr.com.febihub.cilekhanedani/org.mozilla.gecko.process.GeckoChildProcessServices$tab32}
+12-29 19:10:56.049  2639  2639 I le_art_image_32: Late-enabling -Xcheck:jni
+12-29 19:10:56.056  2619  2619 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:56.056  2619  2619 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:56.061  2639  2639 I le_art_image_32: Using CollectorTypeCC GC.
+12-29 19:10:56.061  2639  2639 W le_art_image_32: Unexpected CPU variant for x86: x86_64.
+12-29 19:10:56.061  2639  2639 W le_art_image_32: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:10:56.064   429   444 I adbd    : jdwp connection from 2639
+12-29 19:10:56.094  2639  2639 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:56.094  2639  2639 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:56.178   533   593 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2619
+12-29 19:10:56.179  2619  2619 I ServiceChildProcess: onCreate, process name: tr.com.febihub.cilekhanedani:gpu_disable_art_image_
+12-29 19:10:56.183  2619  2659 I GeckoThread: preparing to run Gecko
+12-29 19:10:56.190  2619  2659 E GeckoLibLoad: Load sqlite start
+12-29 19:10:56.190  2619  2659 E GeckoLibLoad: Load sqlite done
+12-29 19:10:56.190  2619  2659 E GeckoLibLoad: Load nss start
+12-29 19:10:56.190  2619  2659 E GeckoLibLoad: Load nss done
+12-29 19:10:56.200  2619  2659 E GeckoLibLoad: Loaded libs in 9.183328ms total, 3ms(4ms) user, 4ms(4ms) system, 0(0) faults
+12-29 19:10:56.200  2619  2659 W GeckoThread: zerdatime 32733 - runGecko
+12-29 19:10:56.217   533   593 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2639
+12-29 19:10:56.218  2639  2639 I ServiceChildProcess: onCreate, process name: tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_32
+12-29 19:10:56.221  2639  2667 I GeckoThread: preparing to run Gecko
+12-29 19:10:56.228  2639  2667 E GeckoLibLoad: Load sqlite start
+12-29 19:10:56.229  2639  2667 E GeckoLibLoad: Load sqlite done
+12-29 19:10:56.229  2639  2667 E GeckoLibLoad: Load nss start
+12-29 19:10:56.229  2639  2667 E GeckoLibLoad: Load nss done
+12-29 19:10:56.236  2639  2667 E GeckoLibLoad: Loaded libs in 6.715662ms total, 0ms(0ms) user, 4ms(6ms) system, 0(0) faults
+12-29 19:10:56.236  2639  2667 W GeckoThread: zerdatime 32769 - runGecko
+12-29 19:10:56.244  2522  2692 I DrmHalHidl: No hidl drm factories found
+12-29 19:10:56.244   153   153 I hwservicemanager: getTransport: Cannot find entry android.hardware.drm@1.0::IDrmFactory/default in either framework or device VINTF manifest.
+12-29 19:10:56.244  2522  2692 E DrmHalHidl: Failed to find passthrough drm factories
+12-29 19:10:56.283  2522  2553 I GeckoSession: zerdatime 32816 - chrome startup finished
+12-29 19:10:56.288   153   153 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-29 19:10:56.288  2619  2668 I Gralloc4: mapper 4.x is not supported
+12-29 19:10:56.306  2694  2694 I AidlLazyServiceRegistrar: Registering service android.hardware.drm.IDrmFactory/clearkey
+12-29 19:10:56.309  2522  2692 I DrmUtils: found IDrmFactory. Instance name:[android.hardware.drm.IDrmFactory/clearkey]
+12-29 19:10:56.321   350  2713 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10141 0}
+12-29 19:10:56.321   350  2713 I resolv  : _dnsPacket_checkQR: unsupported TYPE
+12-29 19:10:56.321   350  2713 I resolv  : resolv_cache_lookup: unsupported query
+12-29 19:10:56.332   350  2715 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.333   350  2717 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.333   350  2716 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:10:56.357   350  2716 I resolv  : res_nsend: used send_dg 119 terrno: 0
+12-29 19:10:56.357   350  2716 I resolv  : doQuery: rcode=0, ancount=2, return value=119
+12-29 19:10:56.363   350  2713 I resolv  : res_nsend: used send_dg 149 terrno: 0
+12-29 19:10:56.363   350  2717 I resolv  : res_nsend: used send_dg 107 terrno: 0
+12-29 19:10:56.363   350  2717 I resolv  : doQuery: rcode=0, ancount=2, return value=107
+12-29 19:10:56.373   533   564 I ActivityManager: Start proc 2721:tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_21/u0a141 for service {tr.com.febihub.cilekhanedani/org.mozilla.gecko.process.GeckoChildProcessServices$tab21}
+12-29 19:10:56.381  2639  2639 W tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_32: type=1400 audit(0.0:18): avc:  denied  { read } for  comm=57656220436F6E74656E74 name="product_name" dev="sysfs" ino=973 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:56.381  2639  2639 W tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_32: type=1400 audit(0.0:19): avc:  denied  { read } for  comm=57656220436F6E74656E74 name="product_sku" dev="sysfs" ino=977 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:56.398  2721  2721 I le_art_image_21: Late-enabling -Xcheck:jni
+12-29 19:10:56.403   350  2726 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.405   350  2725 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.409   350  2733 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.409   350  2732 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:10:56.413   350  2734 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.413   350  2734 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-29 19:10:56.414  2721  2721 I le_art_image_21: Using CollectorTypeCC GC.
+12-29 19:10:56.415  2721  2721 W le_art_image_21: Unexpected CPU variant for x86: x86_64.
+12-29 19:10:56.415  2721  2721 W le_art_image_21: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:10:56.418   350  2744 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10141 0}
+12-29 19:10:56.418   350  2744 I resolv  : _dnsPacket_checkQR: unsupported TYPE
+12-29 19:10:56.418   350  2744 I resolv  : resolv_cache_lookup: unsupported query
+12-29 19:10:56.418   350  2743 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.419   350  2742 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10141 0}
+12-29 19:10:56.419   350  2742 I resolv  : _dnsPacket_checkQR: unsupported TYPE
+12-29 19:10:56.419   350  2742 I resolv  : resolv_cache_lookup: unsupported query
+12-29 19:10:56.419   350  2747 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:10:56.421   350  2746 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.422   429   444 I adbd    : jdwp connection from 2721
+12-29 19:10:56.424   350  2733 I resolv  : res_nsend: used send_dg 61 terrno: 0
+12-29 19:10:56.424   350  2733 I resolv  : doQuery: rcode=0, ancount=2, return value=61
+12-29 19:10:56.424   350  2734 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x758cf183db10
+12-29 19:10:56.424   350  2734 I resolv  : doQuery: rcode=0, ancount=2, return value=61
+12-29 19:10:56.424   350  2745 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.425   350  2748 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.425   350  2755 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.427   350  2747 I resolv  : res_nsend: used send_dg 88 terrno: 0
+12-29 19:10:56.428   350  2742 I resolv  : res_nsend: used send_dg 109 terrno: 0
+12-29 19:10:56.430   350  2747 I resolv  : doQuery: rcode=0, ancount=0, return value=88
+12-29 19:10:56.430   350  2757 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:10:56.433   350  2744 I resolv  : res_nsend: used send_dg 136 terrno: 0
+12-29 19:10:56.434   350  2732 I resolv  : res_nsend: used send_dg 85 terrno: 0
+12-29 19:10:56.434   350  2732 I resolv  : doQuery: rcode=0, ancount=2, return value=85
+12-29 19:10:56.438   350  2758 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.438   350  2758 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-29 19:10:56.439   350  2748 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-29 19:10:56.439   350  2748 I resolv  : doQuery: rcode=0, ancount=2, return value=63
+12-29 19:10:56.445   350  2755 I resolv  : res_nsend: used send_dg 110 terrno: 0
+12-29 19:10:56.445   350  2755 I resolv  : doQuery: rcode=0, ancount=4, return value=110
+12-29 19:10:56.452   350  2761 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10141 0}
+12-29 19:10:56.453   350  2761 I resolv  : _dnsPacket_checkQR: unsupported TYPE
+12-29 19:10:56.453   350  2761 I resolv  : resolv_cache_lookup: unsupported query
+12-29 19:10:56.453   350  2762 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.456   350  2764 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.460   350  2763 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:10:56.469   350  2757 I resolv  : res_nsend: used send_dg 158 terrno: 0
+12-29 19:10:56.469   350  2757 I resolv  : doQuery: rcode=0, ancount=4, return value=158
+12-29 19:10:56.481   350  2763 I resolv  : res_nsend: used send_dg 123 terrno: 0
+12-29 19:10:56.481   350  2763 I resolv  : doQuery: rcode=0, ancount=2, return value=123
+12-29 19:10:56.482   350  2761 I resolv  : res_nsend: used send_dg 156 terrno: 0
+12-29 19:10:56.494   350  2764 I resolv  : res_nsend: used send_dg 111 terrno: 0
+12-29 19:10:56.494   350  2764 I resolv  : doQuery: rcode=0, ancount=2, return value=111
+12-29 19:10:56.521   350  2758 I resolv  : res_nsend: used send_dg 110 terrno: 0
+12-29 19:10:56.521   350  2758 I resolv  : doQuery: rcode=0, ancount=4, return value=110
+12-29 19:10:56.558  2721  2721 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:56.558  2721  2721 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:56.559   533  2766 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 19:10:56.723   533   551 W Looper  : Slow dispatch took 237ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@3e5b690 m=0
+12-29 19:10:56.723   533   551 W Looper  : Slow delivery took 247ms android.ui h=android.view.ViewRootImpl$ViewRootHandler c=null m=17
+12-29 19:10:56.779   533  1928 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2721
+12-29 19:10:56.789  2721  2721 I ServiceChildProcess: onCreate, process name: tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_21
+12-29 19:10:56.801  2721  2774 I GeckoThread: preparing to run Gecko
+12-29 19:10:56.830  2721  2774 E GeckoLibLoad: Load sqlite start
+12-29 19:10:56.834  2721  2774 E GeckoLibLoad: Load sqlite done
+12-29 19:10:56.834  2721  2774 E GeckoLibLoad: Load nss start
+12-29 19:10:56.834  2721  2774 E GeckoLibLoad: Load nss done
+12-29 19:10:56.843  2721  2774 E GeckoLibLoad: Loaded libs in 9.042145ms total, 2ms(1ms) user, 1ms(4ms) system, 0(0) faults
+12-29 19:10:56.844  2721  2774 W GeckoThread: zerdatime 33376 - runGecko
+12-29 19:10:56.859   350  2779 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10141 0}
+12-29 19:10:56.859   350  2779 I resolv  : _dnsPacket_checkQR: unsupported TYPE
+12-29 19:10:56.859   350  2779 I resolv  : resolv_cache_lookup: unsupported query
+12-29 19:10:56.862   350  2780 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:10:56.862   350  2782 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:10:56.865   350  2781 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:10:56.870   350  2779 I resolv  : res_nsend: used send_dg 123 terrno: 0
+12-29 19:10:56.871   350  2781 I resolv  : res_nsend: used send_dg 81 terrno: 0
+12-29 19:10:56.871   350  2781 I resolv  : doQuery: rcode=0, ancount=1, return value=81
+12-29 19:10:56.876   350  2782 I resolv  : res_nsend: used send_dg 69 terrno: 0
+12-29 19:10:56.876   350  2782 I resolv  : doQuery: rcode=0, ancount=1, return value=69
+12-29 19:10:56.940   533  2766 W OpenGLRenderer: Incorrectly called buildLayer on View: RelativeLayout, destroying layer...
+12-29 19:10:56.942   533   551 W Looper  : Slow dispatch took 219ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@3e5b690 m=0
+12-29 19:10:56.943   533   551 I ImeTracker: android:7bd95c7f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-29 19:10:56.943   533   551 I ImeTracker: android:7bd95c7f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 19:10:56.945   533   551 W Looper  : Drained
+12-29 19:10:56.953  2721  2721 W tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_21: type=1400 audit(0.0:20): avc:  denied  { read } for  comm=49736F6C617465642057656220436F name="product_name" dev="sysfs" ino=973 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:56.953  2721  2721 W tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_21: type=1400 audit(0.0:21): avc:  denied  { read } for  comm=49736F6C617465642057656220436F name="product_sku" dev="sysfs" ino=977 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:57.085  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-29 19:10:57.158   533   551 W Looper  : Slow dispatch took 209ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@3e5b690 m=0
+12-29 19:10:57.158   533   551 W Looper  : Slow delivery took 215ms android.ui h=android.view.ViewRootImpl$ViewRootHandler c=null m=13
+12-29 19:10:57.312   533  2018 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-29 19:10:57.494  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 19:10:57.506  2721  2774 W Isolated Web Content: [JavaScript Warning: "An AudioContext was prevented from starting automatically. It must be created or resumed after a user gesture on the page." {file: "http://127.0.0.1:38955/19c3d184abdf9be1bf47d5cd72576e618eb4/oyun.js" line: 230}]
+12-29 19:10:57.563  2619  2687 E libEGL  : eglCreateContextImpl:926 error 3004 (EGL_BAD_ATTRIBUTE)
+12-29 19:10:57.563  2619  2687 E libEGL  : eglCreateContextImpl:926 error 3004 (EGL_BAD_ATTRIBUTE)
+12-29 19:10:58.025   533   564 I ActivityManager: Start proc 2829:tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_30/u0a141 for service {tr.com.febihub.cilekhanedani/org.mozilla.gecko.process.GeckoChildProcessServices$tab30}
+12-29 19:10:58.048  2829  2829 I le_art_image_30: Late-enabling -Xcheck:jni
+12-29 19:10:58.065  2829  2829 I le_art_image_30: Using CollectorTypeCC GC.
+12-29 19:10:58.066  2829  2829 W le_art_image_30: Unexpected CPU variant for x86: x86_64.
+12-29 19:10:58.066  2829  2829 W le_art_image_30: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 19:10:58.079   429   444 I adbd    : jdwp connection from 2829
+12-29 19:10:58.140  2829  2829 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:58.140  2829  2829 W ziparchive: Unable to open '/data/app/~~DsiPQCHjQi_K3e39u3jF8g==/tr.com.febihub.cilekhanedani-Em_7w_hP3P0PX85Hm5hxog==/base.dm': No such file or directory
+12-29 19:10:58.230   350   350 I netd    : tetherGetStats() -> {[]} <0.96ms>
+12-29 19:10:58.234   350   350 I netd    : bandwidthSetGlobalAlert(2097152) <0.13ms>
+12-29 19:10:58.264  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 19:10:58.306   533  2284 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 2829
+12-29 19:10:58.307  2829  2829 I ServiceChildProcess: onCreate, process name: tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_30
+12-29 19:10:58.317  2829  2853 I GeckoThread: preparing to run Gecko
+12-29 19:10:58.319   533   551 W Looper  : Drained
+12-29 19:10:58.354  2829  2853 E GeckoLibLoad: Load sqlite start
+12-29 19:10:58.354  2829  2853 E GeckoLibLoad: Load sqlite done
+12-29 19:10:58.354  2829  2853 E GeckoLibLoad: Load nss start
+12-29 19:10:58.354  2829  2853 E GeckoLibLoad: Load nss done
+12-29 19:10:58.363  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 19:10:58.368  2829  2853 E GeckoLibLoad: Loaded libs in 13.165726ms total, 5ms(5ms) user, 3ms(3ms) system, 0(0) faults
+12-29 19:10:58.368  2829  2853 W GeckoThread: zerdatime 34901 - runGecko
+12-29 19:10:58.409  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 19:10:58.450  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 19:10:58.467  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.externalstorage.documents
+12-29 19:10:58.445  2829  2829 W tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_30: type=1400 audit(0.0:22): avc:  denied  { read } for  comm=57656220436F6E74656E74 name="product_name" dev="sysfs" ino=973 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:58.453  2829  2829 W tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_30: type=1400 audit(0.0:23): avc:  denied  { read } for  comm=57656220436F6E74656E74 name="product_sku" dev="sysfs" ino=977 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=tr.com.febihub.cilekhanedani
+12-29 19:10:59.016  2694  2694 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification android.hardware.drm.IDrmFactory/clearkey has clients: 1
+12-29 19:10:59.019  2694  2694 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.hardware.drm.IDrmFactory/clearkey has clients: 0
+12-29 19:10:59.019  2694  2694 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-29 19:10:59.023  2694  2694 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-29 19:10:59.204  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-29 19:10:59.883   350   350 I netd    : tetherGetStats() -> {[]} <0.86ms>
+12-29 19:10:59.897   350   350 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-29 19:11:01.633   350   350 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.08ms>
+12-29 19:11:01.633   350   350 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-29 19:11:01.633   350   350 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.03ms>
+12-29 19:11:01.634   350   350 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-29 19:11:01.767  2894  2894 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-29 19:11:01.767  2894  2894 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 19:11:02.845   533  2284 W OverlayManager: service 'idmap' died
+12-29 19:11:03.103   413   422 W GpuWork : Failed to attach bpf program to power/gpu_work_period tracepoint [2(No such file or directory)]
+12-29 19:11:03.161   533   552 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-29 19:11:03.586  1596  1596 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-29 19:11:04.699   177  1009 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-29 19:11:04.944  1106  1133 W ndroid.settings: Cleared Reference was only reachable from finalizer (only reported once)
+12-29 19:11:05.217  1499  1513 W putmethod.latin: Cleared Reference was only reachable from finalizer (only reported once)
+12-29 19:11:05.773   533   842 I SdkSandboxManager: Reconciling sdk data package directories for 0
+12-29 19:11:11.871   350   350 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-29 19:11:11.871   350   350 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-29 19:11:11.872   350   350 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-29 19:11:11.872   350   350 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-29 19:11:14.946  1106  1136 E System  : ReferenceQueueDaemon timed out while targeting android.graphics.HardwareRenderer$DestroyContextRunnable@54c054b. Total nanos: 10000699478
+12-29 19:11:27.477  1106  1136 E System  : ReferenceQueueDaemon timed out while targeting android.graphics.HardwareRenderer$DestroyContextRunnable@54c054b. Total nanos: 12531259079
+12-29 19:11:29.106   533   796 E WifiHealthMonitor:  Hit PackageManager exception
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.wifi
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1190)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.getWifiStackVersion(WifiHealthMonitor.java:367)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.extractCurrentSoftwareBuildInfo(WifiHealthMonitor.java:588)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootSwBuildCheck(WifiHealthMonitor.java:523)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.postBootDetectionHandler(WifiHealthMonitor.java:514)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor.-$$Nest$mpostBootDetectionHandler(WifiHealthMonitor.java:0)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.WifiHealthMonitor$2.onAlarm(WifiHealthMonitor.java:190)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.app.AlarmManager$ListenerWrapper.run(AlarmManager.java:375)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at com.android.server.wifi.RunnerHandler.dispatchMessage(RunnerHandler.java:122)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.os.Looper.loop(Looper.java:294)
+12-29 19:11:29.106   533   796 E WifiHealthMonitor: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-29 19:11:30.148   350   350 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-29 19:11:30.161   350   350 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-29 19:11:31.650   350   350 I netd    : tetherGetStats() -> {[]} <0.42ms>
+12-29 19:11:31.655   350   350 I netd    : bandwidthSetGlobalAlert(2097152) <0.07ms>
+12-29 19:11:42.452   873  2497 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-29 19:11:42.702   429   429 W adbd    : timeout expired while flushing socket, closing
+12-29 19:11:43.521   350  2926 I resolv  : ResNSendHandler::run: 0 / {100 100 100 983140 10141 0}
+12-29 19:11:43.521   350  2926 I resolv  : _dnsPacket_checkQR: unsupported TYPE
+12-29 19:11:43.522   350  2926 I resolv  : resolv_cache_lookup: unsupported query
+12-29 19:11:43.525   350  2927 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10141 0}
+12-29 19:11:43.529   350  2929 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-29 19:11:43.531   350  2926 I resolv  : res_nsend: used send_dg 102 terrno: 0
+12-29 19:11:43.537   350  2928 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-29 19:11:43.549   350  2929 I resolv  : res_nsend: used send_dg 61 terrno: 0
+12-29 19:11:43.549   350  2929 I resolv  : doQuery: rcode=0, ancount=1, return value=61
+12-29 19:11:43.549   350  2928 I resolv  : res_nsend: used send_dg 73 terrno: 0
+12-29 19:11:43.549   350  2928 I resolv  : doQuery: rcode=0, ancount=1, return value=73
+12-29 19:11:45.430   350   350 I netd    : tetherGetStats() -> {[]} <0.41ms>
+12-29 19:11:45.438   350   350 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-29 19:11:46.102   533  1894 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-29 19:12:07.627   350  2406 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-29 19:12:07.627   350  2406 W resolv  : TLS Handshake failed
+12-29 19:12:07.627   350  2406 W resolv  : query failed
+12-29 19:12:07.627   350  2406 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-29 19:12:07.627   350  2406 W resolv  : Validation failed
