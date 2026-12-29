@@ -17,8 +17,8 @@ interface Cizici {
     fun katman(saydam: Double, renkler: FloatArray?, tekRenk: Int?)
     fun kutu(x: Double, y: Double, w: Double, h: Double, r: DoubleArray?, f: Firca)
     fun halka(x: Double, y: Double, w: Double, h: Double, r: DoubleArray?, ix: Double, iy: Double, iw: Double, ih: Double, ir: DoubleArray?, renk: Int)
-    /** Kutunun dışına düşen gölge; kutunun içi boyanmaz. */
-    fun golge(x: Double, y: Double, w: Double, h: Double, r: DoubleArray?, g: Golge)
+    /** Kutunun dışına düşen gölge; kutunun içi boyanmaz. ortulu: kutunun zemini nasılsa üstünü örtecek. */
+    fun golge(x: Double, y: Double, w: Double, h: Double, r: DoubleArray?, g: Golge, ortulu: Boolean)
     fun icGolge(x: Double, y: Double, w: Double, h: Double, r: DoubleArray?, g: Golge)
     fun yol(y: Yol, dolgu: Firca?, cizgi: Firca?, kalin: Double, uc: Int, ek: Int, kesik: FloatArray?, kesikBas: Double, saydam: Double)
     fun yazi(s: String, x: Double, y: Double, kalin: Int, boy: Double, renk: Int, yatik: Boolean, ara: Double, bulanik: Double, cevre: Double)

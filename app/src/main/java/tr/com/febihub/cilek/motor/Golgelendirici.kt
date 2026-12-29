@@ -19,8 +19,8 @@ layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2)
 uniform mat4 uVP; uniform float uT, uR; out vec2 vU;
 vec3 yer(){ vec3 p=aP; float k=max(aP.y,0.)*uR; p.x+=sin(uT*1.6+i3.x*.45+i3.z*.3+aP.x*.8)*k; p.z+=cos(uT*1.3+i3.z*.5+aP.z*.8)*k*.7; return mat3(i0,i1,i2)*p+i3; }
 """
-    const val TEPE = ORTAK + """uniform mat4 uGVP; uniform vec3 uKay,uDK; out vec3 vW, vN, vC; out vec4 vG;
-void main(){ vec3 w=yer()+uKay; mat3 m=mat3(i0,i1,i2); vN=normalize(m*(aN/vec3(dot(i0,i0),dot(i1,i1),dot(i2,i2)))); vW=w; vC=aC*iC; vU=aU*(1.+uDK.z)+uDK.xy; vG=uGVP*vec4(w+vN*.045,1.); gl_Position=uVP*vec4(w,1.); }"""
+    const val TEPE = ORTAK + """uniform mat4 uGVP; uniform vec3 uKay,uDK; out vec3 vW, vN, vC; out vec4 vG; uniform float uKose;
+void main(){ vec3 w=yer()+uKay; mat3 m=mat3(i0,i1,i2); vN=normalize(m*(aN/vec3(dot(i0,i0),dot(i1,i1),dot(i2,i2)))); vW=w; vC=mix(vec3(1.),aC,uKose)*iC; vU=aU*(1.+uDK.z)+uDK.xy; vG=uGVP*vec4(w+vN*.045,1.); gl_Position=uVP*vec4(w,1.); }"""
     const val GOLGE_TEPE = ORTAK + "void main(){ vU=aU; gl_Position=uVP*vec4(yer(),1.); }"
     const val GOLGE_PIKSEL = """precision mediump float; in vec2 vU; uniform sampler2D uDoku; uniform float uEsik;
 void main(){
@@ -28,14 +28,14 @@ void main(){
  if(texture(uDoku,vU).a<uEsik) discard;
 #endif
 }"""
-    private const val TON = """vec3 ton(vec3 c){ c*=1.02/.6; c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c; vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.4329510)+.238081; c=clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b),0.,1.); return mix(c*12.92,1.055*pow(max(c,vec3(1e-6)),vec3(.41666))-.055,step(.0031308,c)); }
+    private const val TON = """uniform float uTon; vec3 ton(vec3 c){ if(uTon<.5){ c=clamp(c,0.,1.); return mix(c*12.92,1.055*pow(max(c,vec3(1e-6)),vec3(.41666))-.055,step(.0031308,c)); } c*=1.02/.6; c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c; vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.4329510)+.238081; c=clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/b),0.,1.); return mix(c*12.92,1.055*pow(max(c,vec3(1e-6)),vec3(.41666))-.055,step(.0031308,c)); }
 """
     const val PIKSEL = """precision highp float; precision highp sampler2DShadow; precision highp samplerCube;
 in vec2 vU; in vec3 vW,vN,vC; in vec4 vG; out vec4 oR;
 uniform sampler2D uDoku,uNormal,uAlfa; uniform sampler2DShadow uGolge; uniform samplerCube uGok;
 uniform vec3 uRenk,uIsima,uGoz,uGunes,uGunesR,uUst,uAlt,uSis,uMevR; uniform vec2 uSisM; uniform float uPuruz,uMetal,uEsik,uSaydam,uNG,uKar,uKarM,uMevK,uGokG,uGolgeB;
 """ + TON + """
-float golge(){ vec3 s=vG.xyz*.5+.5; s.z-=.0006; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.)))) return 1.; float f=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831853,t=0.; for(int i=0;i<5;i++){ float r=sqrt((float(i)+.5)/5.),a=float(i)*2.39996323+f; t+=texture(uGolge,vec3(s.xy+vec2(cos(a),sin(a))*r*2.5/uGolgeB,s.z)); } return t*.2; }
+float golge(){ if(uGolgeB<0.) return 1.; vec3 s=vG.xyz*.5+.5; s.z-=.0006; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.)))) return 1.; float f=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831853,t=0.; for(int i=0;i<5;i++){ float r=sqrt((float(i)+.5)/5.),a=float(i)*2.39996323+f; t+=texture(uGolge,vec3(s.xy+vec2(cos(a),sin(a))*r*2.5/uGolgeB,s.z)); } return t*.2; }
 void main(){ vec4 d=vec4(uRenk*vC,uSaydam);
 #ifdef DOKU
  vec4 t=texture(uDoku,vU); d*=t;
@@ -47,7 +47,7 @@ void main(){ vec4 d=vec4(uRenk*vC,uSaydam);
  if(d.a<uEsik) discard; d.a=1.;
 #endif
 #ifdef DUZ
- oR=vec4(ton(d.rgb),d.a); return;
+ oR=vec4(mix(ton(d.rgb),uSis,smoothstep(uSisM.x,uSisM.y,1./gl_FragCoord.w)),d.a); return;
 #endif
  float yuz=1.;
 #if defined(CIFT) && !defined(YAPRAK)
@@ -78,4 +78,14 @@ void main(){ vec4 d=vec4(uRenk*vC,uSaydam);
     const val GOK_TEPE = "#version 300 es\nprecision highp float; uniform mat4 uTers; out vec3 d; void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2))*2.-1.; vec4 a=uTers*vec4(p,1.,1.),b=uTers*vec4(p,-1.,1.); d=a.xyz/a.w-b.xyz/b.w; gl_Position=vec4(p,1.,1.); }"
     val GOK_PIKSEL = "#version 300 es\nprecision highp float; in vec3 d; out vec4 oR; uniform float uN,uD,uW;\n$TON" + """float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);} float fb(vec2 p){return n(p)*.5+n(p*2.1)*.27+n(p*4.3)*.15+n(p*8.7)*.08;}
 void main(){ vec3 v=normalize(d); float y=max(v.y,0.); vec3 c=mix(vec3(.72,.85,.93),vec3(.16,.42,.80),pow(y,.55)); if(v.y>.02){ vec2 p=v.xz/(v.y+.18)*1.6; float k=smoothstep(.48,.78,fb(p+3.)); c=mix(c,vec3(1.,.99,.97),k*.85*smoothstep(.02,.2,v.y)); } vec3 s=normalize(vec3(-34.,58.,26.)); float a=max(dot(v,s),0.); c+=vec3(1.,.85,.6)*(pow(a,60.)*.6+pow(a,900.)*6.); if(v.y<0.) c=mix(vec3(.72,.85,.93),vec3(.30,.36,.18),smoothstep(0.,.25,-v.y)); vec3 nc=mix(vec3(.10,.16,.32),vec3(.02,.04,.13),pow(y,.5)); vec2 sp=floor(v.xz/(v.y+.3)*90.); nc+=step(.9965,h(sp))*step(.05,v.y)*.8; c=mix(c,mix(vec3(1.,.62,.38),c*vec3(1.,.72,.68),smoothstep(0.,.5,y)),uD*.8); c=mix(c,nc,uN); c=mix(c,vec3(.50,.56,.61)*(1.-uN*.75),uW*.7); oR=vec4(ton(c),1.); }"""
+
+    const val YAGMUR_TEPE = "#version 300 es\nprecision highp float; layout(location=0) in vec3 aP; layout(location=1) in float e; uniform mat4 uVP; uniform float uT; void main(){ vec3 p=aP; p.y=mod(p.y-uT*24.,26.)+e*.9; p.x+=e*.12; gl_Position=uVP*vec4(p,1.); }"
+    const val YAGMUR_PIKSEL = "#version 300 es\nprecision mediump float; uniform float uA; out vec4 o; void main(){ o=vec4(.82,.9,1.,uA); }"
+    const val KAR_TEPE = "#version 300 es\nprecision highp float; layout(location=0) in vec3 aP; uniform mat4 uVP; uniform float uT,uP; void main(){ vec3 p=aP; p.y=mod(p.y-uT*(1.6+fract(p.x*7.)),24.); p.x+=sin(uT*.8+p.z)*.7; p.z+=cos(uT*.6+p.x)*.5; gl_Position=uVP*vec4(p,1.); gl_PointSize=clamp(uP*(70.+60.*fract(p.z*3.))/gl_Position.w,1.5,9.*uP); }"
+    const val KAR_PIKSEL = "#version 300 es\nprecision mediump float; uniform float uA; out vec4 o; void main(){ float d=length(gl_PointCoord-.5); o=vec4(1.,1.,1.,uA*smoothstep(.5,.15,d)); }"
+    /** Hep kameraya bakan yumuşak yuvarlak (duman). */
+    const val PUL_TEPE = "#version 300 es\nprecision highp float; uniform mat4 uVP; uniform vec3 uYer,uSag,uUst; uniform vec2 uBoy; out vec2 u; void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))-.5; u=q*2.; gl_Position=uVP*vec4(uYer+uSag*q.x*uBoy.x+uUst*q.y*uBoy.y,1.); }"
+    const val PUL_PIKSEL = "#version 300 es\nprecision mediump float; in vec2 u; uniform vec4 uRenk; out vec4 o; void main(){ float r=length(u); o=vec4(uRenk.rgb,uRenk.a*.75*clamp(1.-(r*32.-2.)/29.,0.,1.)); }"
+    const val BULUT_TEPE = "#version 300 es\nprecision highp float; uniform mat4 uVP; uniform vec3 uK; uniform vec2 uD; out vec2 u; void main(){ vec2 q=vec2(float(gl_VertexID&1),float(gl_VertexID>>1)); u=q*2.2+uD; gl_Position=uVP*vec4(uK.x+(q.x-.5)*260.,9.,uK.z-(q.y-.5)*260.,1.); }"
+    const val BULUT_PIKSEL = "#version 300 es\nprecision mediump float; in vec2 u; uniform sampler2D uDoku; uniform float uA; out vec4 o; void main(){ o=vec4(.0135,.0555,.1595,uA*texture(uDoku,u).r); }"
 }

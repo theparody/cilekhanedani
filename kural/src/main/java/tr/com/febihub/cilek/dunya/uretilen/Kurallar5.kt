@@ -935,6 +935,28 @@ return Yok
 }
 val repaint_f = Fn { a_ -> repaint(a_.al(0)) }
 
+fun paintShot(a0_: Any? = Yok): Any? {
+var t: Any? = a0_
+var k: Any? = yeni("Kit")
+painted("ev", 0.0, Fn f628@{ a_ -> 
+return@f628 cm(TOWN, "house", k)
+Yok }, t)
+var g: Any? = yeni("Group")
+cm(g, "add", cm(k, "build"))
+return shot("house", g, 150.0)
+}
+val paintShot_f = Fn { a_ -> paintShot(a_.al(0)) }
+
+fun faceShot(a0_: Any? = Yok): Any? {
+var id: Any? = a0_
+var g: Any? = (if (es(id, "ben")) ob(farmerModel(), "g") else folkModel(id))
+if ((!es(id, "ben"))) {
+cm(ob(g, "scale"), "setScalar", 1.0)
+}
+return snapshot(g, yeni("Vector3", 0.0, (1.36 * say((if (es(id, "ben")) ob(ob(g, "scale"), "y") else 1.0))), 0.0), 0.86, (if (es(id, "ben")) (-0.35) else 0.3))
+}
+val faceShot_f = Fn { a_ -> faceShot(a_.al(0)) }
+
 fun crowModel(): Any? {
 if (!dogru(crowP)) {
 var B: Any? = 2763830.0
@@ -942,15 +964,15 @@ var k: Any? = yeni("Kit")
 cm(k, "add", cm(G, "sph", 0.17, 18.0), ob(M, "paint"), B, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.85, 0.85, 1.5)
 cm(k, "add", cm(G, "sph", 0.115, 18.0), ob(M, "paint"), B, 0.0, 0.15, 0.23)
 cm(k, "add", yeni("ConeGeometry", 0.036, 0.17, 12.0), ob(M, "paint"), 5593183.0, 0.0, 0.135, 0.39, (Math.PI / 2.0))
-d628@ for (e628 in yinele(diz((-1.0), 1.0))) {
-var s: Any? = e628
+d629@ for (e629 in yinele(diz((-1.0), 1.0))) {
+var s: Any? = e629
 cm(k, "add", cm(G, "sph", 0.021, 8.0), ob(M, "paint"), 16777215.0, (say(s) * 0.075), 0.18, 0.3)
 cm(k, "add", cm(G, "sph", 0.012, 6.0), ob(M, "paint"), 0.0, (say(s) * 0.083), 0.18, 0.315)
 cm(k, "add", cm(G, "cyl", 0.01, 0.01, 0.16, 6.0), ob(M, "matte"), 5593183.0, (say(s) * 0.06), (-0.2), 0.02)
 }
 run {
 var i: Any? = (-1.0)
-d629@ while ((say(i) <= 1.0)) {
+d630@ while ((say(i) <= 1.0)) {
 cm(k, "add", leafBlade(0.34, 0.06, 0.05, 3.0, 2.0, 0.02), ob(M, "cloth"), B, 0.0, (-0.03), (-0.18), 0.0, (Math.PI + (say(i) * 0.25)))
 i = say(i) + 1.0
 }
@@ -958,7 +980,7 @@ i = say(i) + 1.0
 var w: Any? = yeni("Kit")
 run {
 var i: Any? = 0.0
-d630@ while ((say(i) < 5.0)) {
+d631@ while ((say(i) < 5.0)) {
 cm(w, "add", leafBlade((0.5 - (say(i) * 0.055)), 0.075, 0.08, 4.0, 2.0, 0.05), ob(M, "cloth"), (if (dogru((say(i) % 2.0))) 3422019.0 else B), 0.0, 0.0, (0.1 - (say(i) * 0.075)), 0.0, ((Math.PI / 2.0) + (say(i) * 0.16)))
 i = say(i) + 1.0
 }
@@ -987,12 +1009,12 @@ val korkOK_f = Fn { a_ -> korkOK(a_.al(0)) }
 
 fun crowTile(): Any? {
 var c: Any? = diz()
-cm(ob(GAME, "farm"), "forEach", Fn f631@{ a_ -> 
+cm(ob(GAME, "farm"), "forEach", Fn f632@{ a_ -> 
 var t: Any? = a_.al(0)
 var i: Any? = a_.al(1)
-if (((es(ob(t, "state"), 4.0) && dogru(korkOK(i))) && !dogru(cm(crowsA, "some", Fn f632@{ a_ -> 
+if (((es(ob(t, "state"), 4.0) && dogru(korkOK(i))) && !dogru(cm(crowsA, "some", Fn f633@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f632 es(ob(q, "tile"), i)
+return@f633 es(ob(q, "tile"), i)
 Yok })))) {
 cm(c, "push", i)
 }
@@ -1006,17 +1028,17 @@ var n: Any? = a0_
 var k: Any? = 0.0
 run {
 var i: Any? = 0.0
-d633@ while (kiyas("<", i, n)) {
-val i_d633: Any? = i
+d634@ while (kiyas("<", i, n)) {
+val i_d634: Any? = i
 var t: Any? = crowTile()
-if (((say(t) < 0.0) || (es(i_d633, 0.0) && (say(ob(cm(ob(GAME, "farm"), "filter", Fn f634@{ a_ -> 
+if (((say(t) < 0.0) || (es(i_d634, 0.0) && (say(ob(cm(ob(GAME, "farm"), "filter", Fn f635@{ a_ -> 
 var q: Any? = a_.al(0)
-return@f634 es(ob(q, "state"), 4.0)
+return@f635 es(ob(q, "state"), 4.0)
 Yok }), "length")) < 3.0)))) {
-break@d633
+break@d634
 }
 var a: Any? = (rastgele() * 6.28)
-cm(crowsA, "push", nes(Yay(crowModel()), null, "tile", t, "st", "in", "x", art(ob(cam, "x"), (kotlin.math.cos(say(a)) * 34.0)), "z", art(ob(cam, "z"), (kotlin.math.sin(say(a)) * 34.0)), "y", art(13.0, i_d633), "t", 0.0, "eaten", 0.0, "ry", 0.0))
+cm(crowsA, "push", nes(Yay(crowModel()), null, "tile", t, "st", "in", "x", art(ob(cam, "x"), (kotlin.math.cos(say(a)) * 34.0)), "z", art(ob(cam, "z"), (kotlin.math.sin(say(a)) * 34.0)), "y", art(13.0, i_d634), "t", 0.0, "eaten", 0.0, "ry", 0.0))
 k = say(k) + 1.0
 i = say(i) + 1.0
 }
@@ -1047,9 +1069,9 @@ val shoo_f = Fn { a_ -> shoo(a_.al(0), a_.al(1)) }
 fun cellRect(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
 var x: Any? = a0_
 var z: Any? = a1_
-return nes("getBoundingClientRect", Fn f635@{ a_ -> 
+return nes("getBoundingClientRect", Fn f636@{ a_ -> 
 var a: Any? = project(x, 1.2, z)
-return@f635 nes("left", (say(ob(a, "x")) - 26.0), "top", ob(a, "y"))
+return@f636 nes("left", (say(ob(a, "x")) - 26.0), "top", ob(a, "y"))
 Yok })
 }
 val cellRect_f = Fn { a_ -> cellRect(a_.al(0), a_.al(1)) }
@@ -1058,8 +1080,8 @@ fun stepCrows(a0_: Any? = Yok): Any? {
 var dt: Any? = a0_
 run {
 var i: Any? = (say(ob(crowsA, "length")) - 1.0)
-d636@ while ((say(i) >= 0.0)) {
-run gd636@{
+d637@ while ((say(i) >= 0.0)) {
+run gd637@{
 var c: Any? = ob(crowsA, i)
 var flap: Any? = 13.0
 var bob: Any? = 0.0
@@ -1078,9 +1100,9 @@ ata(c, "st", "in")
 }
 if (es(ob(c, "st"), "in")) {
 var t: Any? = ob(ob(GAME, "farm"), ob(c, "tile"))
-val p637: Any? = center(ob(t, "cx"), ob(t, "cz"), 1.0, 1.0)
-var x: Any? = sira(p637, 0)
-var z: Any? = sira(p637, 1)
+val p638: Any? = center(ob(t, "cx"), ob(t, "cz"), 1.0, 1.0)
+var x: Any? = sira(p638, 0)
+var z: Any? = sira(p638, 1)
 var dx: Any? = (say(x) - say(ob(c, "x")))
 var dz: Any? = (say(z) - say(ob(c, "z")))
 var d: Any? = kotlin.math.hypot(say(dx), say(dz))
@@ -1115,7 +1137,7 @@ ata(c, "ry", kotlin.math.atan2(say(ob(c, "vx")), say(ob(c, "vz"))))
 if ((say(ob(c, "y")) > 24.0)) {
 cm(scene, "remove", ob(c, "g"))
 cm(crowsA, "splice", i, 1.0)
-return@gd636
+return@gd637
 }
 }
 }
@@ -1128,13 +1150,13 @@ ata(ob(ob(c, "r"), "rotation"), "z", (-say(w)))
 i = say(i) + -1.0
 }
 }
-d638@ for (e638 in yinele(actors)) {
-var a: Any? = e638
+d639@ for (e639 in yinele(actors)) {
+var a: Any? = e639
 if ((es(cm(ob(a, "t"), "slice", 0.0, 3.0), "cat") && (dogru(isFed(ob(a, "it"))) || (say(catHeart(ob(a, "it"))) >= 5.0)))) {
 var b: Any? = null
 var bd: Any? = (if ((say(catHeart(ob(a, "it"))) >= 4.0)) 24.0 else 13.0)
-d639@ for (e639 in yinele(crowsA)) {
-var c: Any? = e639
+d640@ for (e640 in yinele(crowsA)) {
+var c: Any? = e640
 if (es(ob(c, "st"), "eat")) {
 var d: Any? = kotlin.math.hypot((say(ob(c, "x")) - say(ob(a, "x"))), (say(ob(c, "z")) - say(ob(a, "z"))))
 if (kiyas("<", d, bd)) {
@@ -1164,13 +1186,13 @@ val stepCrows_f = Fn { a_ -> stepCrows(a_.al(0)) }
 fun makeFest(): Any? {
 var k: Any? = yeni("Kit")
 var C5: Any? = diz(15022416.0, 16763196.0, 5219296.0, 9159498.0, 16748469.0)
-d640@ for (e640 in yinele(diz(diz((-5.1), 2.9), diz(5.1, 2.9), diz((-5.1), (-2.9)), diz(5.1, (-2.9))))) {
-val p641: Any? = e640
-var x: Any? = sira(p641, 0)
-var z: Any? = sira(p641, 1)
+d641@ for (e641 in yinele(diz(diz((-5.1), 2.9), diz(5.1, 2.9), diz((-5.1), (-2.9)), diz(5.1, (-2.9))))) {
+val p642: Any? = e641
+var x: Any? = sira(p642, 0)
+var z: Any? = sira(p642, 1)
 run {
 var i: Any? = 0.0
-d642@ while ((say(i) < 5.0)) {
+d643@ while ((say(i) < 5.0)) {
 var a: Any? = (say(i) * 1.257)
 var dx: Any? = (kotlin.math.cos(say(a)) * 0.42)
 var dz: Any? = (kotlin.math.sin(say(a)) * 0.42)
@@ -1183,22 +1205,22 @@ i = say(i) + 1.0
 }
 run {
 var i: Any? = 0.0
-d643@ while ((say(i) < 18.0)) {
+d644@ while ((say(i) < 18.0)) {
 var t: Any? = (say(i) / 17.0)
 var x: Any? = ((-5.0) + (say(t) * 10.0))
-d644@ for (e644 in yinele(diz(3.1, (-3.1)))) {
-var z: Any? = e644
+d645@ for (e645 in yinele(diz(3.1, (-3.1)))) {
+var z: Any? = e645
 cm(k, "add", cm(G, "sph", 0.13, 14.0), ob(M, "lamp"), ob(C5, (say(i) % 5.0)), x, (3.5 - (kotlin.math.sin((say(t) * Math.PI)) * 0.7)), z)
 }
 i = say(i) + 1.0
 }
 }
-d645@ for (e645 in yinele(diz(3.1, (-3.1)))) {
-var z: Any? = e645
+d646@ for (e646 in yinele(diz(3.1, (-3.1)))) {
+var z: Any? = e646
 var p: Any? = diz()
 run {
 var i: Any? = 0.0
-d646@ while ((say(i) <= 12.0)) {
+d647@ while ((say(i) <= 12.0)) {
 var t: Any? = (say(i) / 12.0)
 cm(p, "push", diz(((-5.0) + (say(t) * 10.0)), (3.62 - (kotlin.math.sin((say(t) * Math.PI)) * 0.7)), z))
 i = say(i) + 1.0
@@ -1213,7 +1235,7 @@ sparks = inst(paintGeo(cm(G, "sph", 0.12, 6.0), 16777215.0), yeni("MeshBasicMate
 ata(sparks, "visible", false)
 run {
 var i: Any? = 0.0
-d647@ while ((say(i) < 320.0)) {
+d648@ while ((say(i) < 320.0)) {
 cm(spD, "push", nes("l", 0.0))
 i = say(i) + 1.0
 }
@@ -1232,11 +1254,11 @@ var c: Any? = ob(diz(16734830.0, 16766287.0, 7259903.0, 10870890.0, 16751312.0, 
 var k: Any? = 0.0
 run {
 var i: Any? = 0.0
-d648@ while (((say(i) < 320.0) && kiyas("<", k, n))) {
-run gd648@{
+d649@ while (((say(i) < 320.0) && kiyas("<", k, n))) {
+run gd649@{
 var p: Any? = ob(spD, i)
 if ((say(ob(p, "l")) > 0.0)) {
-return@gd648
+return@gd649
 }
 k = say(k) + 1.0
 var u: Any? = ((rastgele() * 2.0) - 1.0)
@@ -1255,62 +1277,3 @@ ata(ob(sparks, "instanceColor"), "needsUpdate", true)
 return Yok
 }
 val firework_f = Fn { a_ -> firework(a_.al(0), a_.al(1), a_.al(2), a_.al(3), a_.al(4)) }
-
-fun stepFest(a0_: Any? = Yok): Any? {
-var dt: Any? = a0_
-var m: Any? = ob(objs, "market")
-ata(festG, "visible", veya(festOn()) { fin })
-if (dogru(ob(festG, "visible"))) {
-cm(ob(festG, "position"), "copy", ob(ob(m, "g"), "position"))
-ata(ob(festG, "rotation"), "y", ob(ob(ob(m, "g"), "rotation"), "y"))
-}
-if (dogru(fin)) {
-ata(cam, "tyaw", art(ob(ob(ob(m, "g"), "rotation"), "y"), (kotlin.math.sin((say(ob(uT, "value")) * 0.16)) * 0.55)))
-fwT = say(fwT) - (say(dt))
-if ((say(fwT) <= 0.0)) {
-fwT = (0.3 + (rastgele() * 0.35))
-run {
-var q: Any? = (if (kiyas("<", W, H)) 5.0 else 15.0)
-firework(art(ob(m, "x"), rr((-say(q)), q)), rr(8.0, 14.0), art((say(ob(m, "z")) - 5.0), rr((-8.0), 3.0)), 58.0, 6.5)
-}
-}
-var i: Any? = 0.0
-d649@ for (e649 in yinele(diz(Yay(genel("Object.keys", FRIENDS_DB)), "kerem"))) {
-var id: Any? = e649
-var f: Any? = getFolk(id)
-ata(ob(f, "g"), "visible", true)
-var a: Any? = art(((say(i) - 2.5) * 0.42), ob(ob(ob(m, "g"), "rotation"), "y"))
-cm(ob(ob(f, "g"), "position"), "set", art(ob(m, "x"), (kotlin.math.sin(say(a)) * 5.4)), (0.06 + (kotlin.math.abs(kotlin.math.sin(say(art((say(ob(uT, "value")) * 3.0), i)))) * (if (es(id, "kerem")) 0.0 else 0.13))), (say(art(ob(m, "z"), (kotlin.math.cos(say(a)) * 5.4))) - 0.4))
-ata(ob(ob(f, "g"), "rotation"), "y", art(a, (if (dogru((say(i) % 2.0))) 0.3 else (-0.3))))
-i = say(i) + 1.0
-}
-}
-var any: Any? = false
-cm(spD, "forEach", Fn f650@{ a_ -> 
-var p: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-if ((say(ob(p, "l")) <= 0.0)) {
-return@f650 Yok
-}
-any = true
-ata(p, "l", say(ob(p, "l")) - (say(dt)))
-var d: Any? = kotlin.math.exp(((-say(dt)) * 1.3))
-ata(p, "vx", say(ob(p, "vx")) * (say(d)))
-ata(p, "vz", say(ob(p, "vz")) * (say(d)))
-ata(p, "vy", ((say(ob(p, "vy")) * say(d)) - (2.6 * say(dt))))
-ata(p, "x", art(ob(p, "x"), (say(ob(p, "vx")) * say(dt))))
-ata(p, "y", art(ob(p, "y"), (say(ob(p, "vy")) * say(dt))))
-ata(p, "z", art(ob(p, "z"), (say(ob(p, "vz")) * say(dt))))
-if ((say(ob(p, "l")) <= 0.0)) {
-cm(sparks, "setMatrixAt", i, ZERO)
-} else {
-setM(sparks, i, ob(p, "x"), ob(p, "y"), ob(p, "z"), 0.0, enk(1.3, (say(ob(p, "l")) * 1.4)))
-}
-Yok })
-ata(sparks, "visible", any)
-if (dogru(any)) {
-ata(ob(sparks, "instanceMatrix"), "needsUpdate", true)
-}
-return Yok
-}
-val stepFest_f = Fn { a_ -> stepFest(a_.al(0)) }

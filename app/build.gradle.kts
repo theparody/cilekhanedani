@@ -17,5 +17,10 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     lint { checkReleaseBuilds = false }
 }
+// Sayfa ve biçim dosyası HTML oyunundan olduğu gibi alınır; iki sürüm hep aynı kalır.
+val sayfa = tasks.register<Copy>("sayfaAl") { from("../3D") { include("index.html", "stil.css", "kapak-*.webp"); rename("index.html", "oyun.html") }; into(layout.buildDirectory.dir("sayfa")) }
+android.sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("sayfa"))
+tasks.named("preBuild") { dependsOn(sayfa) }
+
 dependencies { implementation(project(":kural")) }
 kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
