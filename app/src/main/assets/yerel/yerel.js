@@ -15,7 +15,7 @@
     // ---- geri tuşu: en üstteki pencereyi kapat ----
     const acik = id => { const e = document.getElementById(id); return !!e && e.classList.contains('open'); };
     function geri() {
-        const M = document.querySelector('#custom-modal.open #modal-btns button:last-child'); if (M) return M.click(); if (acik('dlg')) return;
+        const M = document.querySelector('#custom-modal.open #modal-btns button:last-child'); if (M) return M.click();
         if (MK.on) return MK.cb ? yolla('cik') : mkDone(); if (CT.on) return CT.play ? catPlayEnd() : closeCat(); if (acik('fish')) return closeFish(); if (acik('bag')) return toggleBag(false); if (acik('seed-pop')) return toggleSeedPop();
         const d = document.querySelector('.header-dropdown.visible'); if (d) return d.classList.remove('visible'); if (World.placing) return World.cancelPlace(); if (document.body.classList.contains('sheet-open')) return World.closeSheet(); saveGame(); yolla('cik');
     }
