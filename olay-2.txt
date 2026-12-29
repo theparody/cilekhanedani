@@ -1,0 +1,15 @@
+12-29 19:52:37.246   584  4952 I am_anr  : [0,1406,com.google.android.inputmethod.latin,550157893,Input dispatching timed out (2c9ed4d InputMethod (server) is not responding. Waited 5002ms for TouchModeEvent(inTouchMode=false)).]
+12-29 19:52:38.248   584  4952 I am_kill : [0,1406,com.google.android.inputmethod.latin,100,bg anr,283956]
+12-29 19:52:49.437   584  5068 I am_anr  : [0,4965,com.google.android.inputmethod.latin,550157893,No response to onStopJob]
+12-29 19:52:50.577   584  5068 I am_kill : [0,4965,com.google.android.inputmethod.latin,0,bg anr,287592]
+12-29 19:53:05.165   584  5254 I am_anr  : [0,5085,com.google.android.inputmethod.latin,550157893,No response to onStartJob]
+12-29 19:53:06.194   584  5254 I am_kill : [0,5085,com.google.android.inputmethod.latin,0,bg anr,281344]
+12-29 19:54:38.332   584   887 I am_proc_died: [0,3993,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_29,0,10]
+12-29 19:54:52.597   584   887 I am_kill : [0,3904,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_16,900,stop tr.com.febihub.cilekhanedani due to from pid 5777,394184]
+12-29 19:54:52.598   584   887 I am_kill : [0,3776,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_39,920,stop tr.com.febihub.cilekhanedani due to from pid 5777,226388]
+12-29 19:54:52.598   584   887 I am_kill : [0,3660,tr.com.febihub.cilekhanedani:crashhelper_disable_art_image_,200,stop tr.com.febihub.cilekhanedani due to from pid 5777,133672]
+12-29 19:54:52.599   584   887 I am_kill : [0,3582,tr.com.febihub.cilekhanedani,200,stop tr.com.febihub.cilekhanedani due to from pid 5777,438528]
+12-29 19:54:52.630   584   887 I am_kill : [0,3770,tr.com.febihub.cilekhanedani:gpu_disable_art_image_,0,stop tr.com.febihub.cilekhanedani due to from pid 5777,258172]
+12-29 19:55:15.424  5854  5854 I Cilek   : OYUN HAZIR 920x414 Mozilla/5.0 (Android 15; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0
+12-29 19:56:07.328   584  1734 I ActivityManager: Process tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_25 (pid 6149) has died: fg  SVC 
+12-29 19:56:07.328   584  1734 I am_proc_died: [0,6149,tr.com.febihub.cilekhanedani:sandboxed_tab_disable_art_image_25,0,10]

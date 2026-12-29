@@ -1,0 +1,4 @@
+--------- beginning of main
+12-29 19:55:03.330  5854  5873 I GeckoConsole: No chrome package registered for chrome://browser/content/built_in_addons.json
+12-29 19:55:03.333  5854  5873 I GeckoConsole: 1798574103333	addons.xpi	WARN	Force scan SCOPE_ALL locations on empty XPIStates locations data
+12-29 19:55:15.424  5854  5854 I Cilek   : OYUN HAZIR 920x414 Mozilla/5.0 (Android 15; Mobile; rv:162.0) Gecko/162.0 Firefox/162.0
