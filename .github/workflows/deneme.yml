@@ -4,6 +4,7 @@ on:
   push: { branches: [3d-android] }
   workflow_dispatch:
 permissions: { contents: write }
+concurrency: { group: deneme, cancel-in-progress: true }
 jobs:
   dene:
     runs-on: ubuntu-latest
@@ -21,8 +22,9 @@ jobs:
           gradle --no-daemon :app:assembleSanalDebug -PsurumKodu=$((K+1)) && cp app/build/outputs/apk/sanal/debug/*.apk cikti/yeni.apk
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 22
         with:
-          api-level: 34
+          api-level: 33
           arch: x86_64
           target: google_apis
           profile: pixel_6

@@ -1,13 +1,14 @@
 #!/bin/bash
 # Sanal telefonda deneme; .github/workflows/deneme.yml çağırır. Sonuçlar cikti/ içine yazılır.
 P=tr.com.febihub.cilekhanedani; O=cikti; R=$O/sonuc.txt; : > $R
-yaz() { echo "$1" | tee -a $R; echo "::notice title=deneme::$1"; }
+adb() { timeout 90 /usr/bin/env adb "$@"; } # hiçbir komut denemeyi kilitlemesin
+BAS=$SECONDS
+yaz() { echo "$1" | tee -a $R; echo "::notice title=deneme $((SECONDS-BAS))s::$1"; }
 cek() { adb exec-out screencap -p > $O/$1.png; }
-bekle() { for _ in $(seq 1 60); do adb logcat -d -s Cilek | grep -q "OYUN HAZIR" && return 0; sleep 3; done; return 1; }
+bekle() { for _ in $(seq 1 50); do adb logcat -d -s Cilek | grep -q "OYUN HAZIR" && return 0; sleep 3; done; return 1; }
 ac() { adb logcat -c; adb shell am start -W -n $P/tr.com.febihub.cilek.MainActivity >/dev/null; }
 kayit() { adb shell run-as $P cat files/kayit/kayit.json 2>/dev/null; }
-adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
-adb install -r $O/eski.apk; ac; sleep 6; cek 1-acilis
+yaz "telefon hazır"; adb install -r $O/eski.apk 2>&1 | tail -1 | while read -r l; do yaz "kurulum: $l"; done; ac; sleep 6; cek 1-acilis
 bekle && yaz "açıldı: $(adb logcat -d -s Cilek | grep -m1 'OYUN HAZIR' | sed 's/.*HAZIR //')" || yaz "AÇILMADI"
 sleep 8; cek 2-oyun; for i in 1 2 3; do adb shell input tap 1200 540; sleep 3; done; cek 3-dokunus
 sleep 12; adb shell input keyevent KEYCODE_HOME; sleep 4; A=$(kayit); yaz "kayıt: ${#A} karakter"
