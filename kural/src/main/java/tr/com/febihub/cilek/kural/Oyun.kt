@@ -2,6 +2,9 @@ package tr.com.febihub.cilek.kural
 
 /** HTML oyunundaki açılış sırasının (init) ekransız karşılığı. */
 object Oyun {
+    var kasa: Any? = Yok
+    /** Kaydın saklandığı yer. */
+    fun depo(oku: (String) -> String?, yaz: (String, String) -> Unit, sil: (String) -> Unit) { kasa = nes("getItem", Fn { a -> oku(yaz(a[0])) }, "setItem", Fn { a -> yaz(yaz(a[0]), yaz(a[1])); Yok }, "removeItem", Fn { a -> sil(yaz(a[0])); Yok }) }
     /** Tabloları kurar. oku/yaz/sil: kaydın telefonda saklandığı yer. */
     fun kur(oku: (String) -> String?, yaz: (String, String) -> Unit, sil: (String) -> Unit) {
         kurallariKur(); store = nes("getItem", Fn { a -> oku(yaz(a[0])) }, "setItem", Fn { a -> yaz(yaz(a[0]), yaz(a[1])); Yok }, "removeItem", Fn { a -> sil(yaz(a[0])); Yok })

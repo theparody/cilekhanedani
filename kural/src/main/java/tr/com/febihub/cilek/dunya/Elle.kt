@@ -44,6 +44,8 @@ fun writeTile(ii: Any?, now0: Any?): Any? { val i = say(ii).toInt(); val now = s
 val writeTile_f = Fn { a -> writeTile(a[0], a[1]) }
 
 /** Resim gerektiren yerler (yüzler, mağaza resimleri) çizerden istenir. */
+/** Sahnenin ekrana çizildiği yer. */
+var sahneCiz: (Nesne, Kamera3) -> Unit = { _, _ -> }
 var resimci: (String, Array<out Any?>) -> String = { _, _ -> "" }
 fun shot(t: Any? = Yok, g: Any? = Yok, s: Any? = Yok): Any? = resimci("shot", arrayOf(t, g, s)); val shot_f = Fn { a -> shot(a.al(0), a.al(1), a.al(2)) }
 fun snapshot(g: Any? = Yok, c: Any? = Yok, r: Any? = Yok, y: Any? = Yok, n: Any? = Yok): Any? = resimci("snapshot", arrayOf(g, c, r, y, n))
@@ -55,12 +57,12 @@ val catRoom: Any? = nes("on", false, "st", nes("eat", 0.0, "act", "", "turned", 
 /** Dokunmaların verildiği yüzey. */
 val dinleyen = HashMap<String, ArrayList<Any?>>(); val Tuval: Nes = Nes().apply { put("addEventListener", Fn { a -> dinleyen.getOrPut(yaz(a[0])) { ArrayList() }.add(a[1]); Yok }); eksik = { Fn { Yok } } }
 
-fun resize(): Any? { val k = camera as Kamera3; k.oran = say(W) / say(H); k.izdusumGuncelle(); return Yok }; val resize_f = Fn { resize() }
+fun resize(): Any? { W = G_innerWidth; H = G_innerHeight; val k = camera as Kamera3; k.oran = say(W) / say(H); k.izdusumGuncelle(); return Yok }; val resize_f = Fn { resize() }
 /** Oyun yüzeyinin boyu (CSS pikseli). */
-fun boyut(w: Double, h: Double) { W = w; H = h; if (camera is Kamera3) resize() }
+fun boyut(w: Double, h: Double) { G_innerWidth = w; G_innerHeight = h; W = w; H = h; if (camera is Kamera3) resize() }
 fun setQuality(v: Any? = Yok, o: Any? = Yok): Any? { val k = if (v is String && dogru(ob(Q, v))) v else "high"; qn = k; q = ob(Q, k); (tufts as Ornekli).adet = say(ob(q, "gr")).toInt(); ata(ob(F, "berry"), "castShadow", true); ata(ob(F, "weed"), "castShadow", true); if (dogru(ready)) refreshGrass(); return Yok }; val setQuality_f = Fn { a -> setQuality(a.al(0), a.al(1)) }
 fun create(): Any? {
     val s = Sahne3(); scene = s; s.koy("fog", Sis(0xbfd8e6.toDouble(), 60.0, 220.0)); s.koy("environmentIntensity", .62); val k = Kamera3(38.0, 1.0, 1.0, 700.0); camera = k; hemi = Isik("HemisphereLight", 0xcfe6ff.toDouble(), Renk.hex(0x7a8a4a), .55); s.ekle(hemi as Nesne); val g = Isik("DirectionalLight", 0xffe6bd.toDouble(), Renk(), 3.3); sun = g; ata(ob(g.golge, "camera"), "right", 0.0); (ob(g.golge, "mapSize") as V2).x = 2048.0; s.ekle(g); s.ekle(g.hedef)
-    renderer = nes("getPixelRatio", Fn { 2.0 }, "render", Fn { Yok }); val gk = makeSky() as Nesne; s.ekle(gk); Kit.renkSec = { tintOf(it) }; makeMaterials(); makeTerrain(); makeForest(); makeGrass(); makeFields(); makeWorkers(); makeObstacles(); makeFx(); makeGhost(); makeStop(); cart = makeCart(); truck = makeTruck(); makeFest(); makeWeather(); bindInput(Tuval); if (say(W) < say(H)) { ata(cam, "dist", 54.0); ata(cam, "tdist", 54.0) }; return Yok }
-val create_f = Fn { create() }; fun start(g: Any? = Yok): Any? { stepSeason(0.0, true); setQuality(g); return Yok }; val start_f = Fn { a -> start(a.al(0)) }
+    renderer = nes("getPixelRatio", Fn { 2.0 }, "render", Fn { a -> (a[0] as Nesne).dunyaGuncelle(false); (a[1] as Kamera3).dunyaGuncelle(false); sahneCiz(a[0] as Nesne, a[1] as Kamera3); Yok }); val gk = makeSky() as Nesne; s.ekle(gk); Kit.renkSec = { tintOf(it) }; makeMaterials(); makeTerrain(); makeForest(); makeGrass(); makeFields(); makeWorkers(); makeObstacles(); makeFx(); makeGhost(); makeStop(); cart = makeCart(); truck = makeTruck(); makeFest(); makeWeather(); bindInput(Tuval); resize(); if (say(W) < say(H)) { ata(cam, "dist", 54.0); ata(cam, "tdist", 54.0) }; return Yok }
+val create_f = Fn { create() }; @JvmField var basladi = false; fun start(g: Any? = Yok): Any? { basladi = true; stepSeason(0.0, true); setQuality(g); return Yok }; val start_f = Fn { a -> start(a.al(0)) }
 fun loop(t: Any? = Yok): Any? = Yok; val stepClouds_f = Fn { Yok }; val refreshGrass_f = Fn { refreshGrass() }

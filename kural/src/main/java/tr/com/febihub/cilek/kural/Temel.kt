@@ -40,7 +40,8 @@ fun duz(a: Array<out Any?>): Array<out Any?> { if (a.none { it is Yay }) return 
 fun Array<out Any?>.al(i: Int): Any? = if (i < size) this[i] else Yok
 fun kalan(a: Array<out Any?>, i: Int): Any? = Dizi(a.drop(i))
 fun diz(vararg a: Any?): Any? = Dizi(duz(a).asList())
-fun nes(vararg a: Any?): Any? { val o = Nes(); var i = 0; while (i < a.size) { val k = a[i]; if (k is Yay) { if (k.d is Nes) for (q in k.d.adlar()) o[q] = k.d.al(q) else if (k.d is Dizi) k.d.forEachIndexed { j, x -> o[j.toString()] = x } } else o[k as String] = a[i + 1]; i += 2 }; return o }
+fun nes(vararg a: Any?): Any? = Nes().also { it.doldur(*a) }
+fun Nes.doldur(vararg a: Any?): Any? { val o = this; var i = 0; while (i < a.size) { val k = a[i]; if (k is Yay) { if (k.d is Nes) for (q in k.d.adlar()) o[q] = k.d.al(q) else if (k.d is Dizi) k.d.forEachIndexed { j, x -> o[j.toString()] = x } } else o[k as String] = a[i + 1]; i += 2 }; return o }
 
 // ---- dönüşümler ----
 fun say(x: Any?): Double = when (x) { is Double -> x; is Boolean -> if (x) 1.0 else 0.0; null -> 0.0; is String -> x.trim().let { if (it.isEmpty()) 0.0 else it.toDoubleOrNull() ?: Double.NaN }; is Tarih -> x.ms; is Number -> x.toDouble(); is Dizi -> say(yaz(x)); else -> Double.NaN }

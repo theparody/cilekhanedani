@@ -18,8 +18,8 @@ return 1.0
 var k: Any? = ob(GAME, "sk")
 var s: Any? = 0.0
 if (dogru(k)) {
-d1@ for (e1 in yinele(SK12)) {
-var n: Any? = e1
+d6@ for (e6 in yinele(SK12)) {
+var n: Any? = e6
 var c: Any? = ob(k, ob(n, "id"))
 if ((!es(c, Yok))) {
 s = art(s, veya(ob(ob(ob(ob(n, "o"), c), "fx"), id)) { 0.0 })
@@ -107,23 +107,23 @@ if (!dogru(c)) {
 return Yok
 }
 if (es(ob(c, "t"), "land")) {
-ata(q, "checkFn", Fn f2@{ a_ -> 
-return@f2 kiyas(">=", ob(GAME, "totalCells"), ob(q, "target"))
+ata(q, "checkFn", Fn f7@{ a_ -> 
+return@f7 kiyas(">=", ob(GAME, "totalCells"), ob(q, "target"))
 Yok })
 } else {
 if (es(ob(c, "t"), "build")) {
-ata(q, "checkFn", Fn f3@{ a_ -> 
-return@f3 !!dogru(ob(ob(GAME, "producers"), ob(c, "id")))
+ata(q, "checkFn", Fn f8@{ a_ -> 
+return@f8 !!dogru(ob(ob(GAME, "producers"), ob(c, "id")))
 Yok })
 } else {
 if (es(ob(c, "t"), "level")) {
-ata(q, "checkFn", Fn f4@{ a_ -> 
-return@f4 (!!dogru(ob(ob(GAME, "producers"), ob(c, "id"))) && kiyas(">=", ob(ob(ob(GAME, "producers"), ob(c, "id")), "level"), ob(q, "target")))
+ata(q, "checkFn", Fn f9@{ a_ -> 
+return@f9 (!!dogru(ob(ob(GAME, "producers"), ob(c, "id"))) && kiyas(">=", ob(ob(ob(GAME, "producers"), ob(c, "id")), "level"), ob(q, "target")))
 Yok })
 } else {
 if (es(ob(c, "t"), "hold")) {
-ata(q, "checkFn", Fn f5@{ a_ -> 
-return@f5 kiyas(">=", veya(ob(ob(GAME, "inventory"), ob(c, "id"))) { 0.0 }, ob(q, "target"))
+ata(q, "checkFn", Fn f10@{ a_ -> 
+return@f10 kiyas(">=", veya(ob(ob(GAME, "inventory"), ob(c, "id"))) { 0.0 }, ob(q, "target"))
 Yok })
 }
 }
@@ -161,7 +161,17 @@ return Yok
 }
 val syncQuest_f = Fn { a_ -> syncQuest(a_.al(0)) }
 
-fun rerollHtml(a0_: Any? = Yok): Any? = Ekran.cagir("rerollHtml", a0_)
+fun rerollHtml(a0_: Any? = Yok): Any? {
+var isReady: Any? = a0_
+if (((dogru(isReady) || ((!es(ob(GAME, "tutorialStep"), 0.0)) && (say(ob(GAME, "tutorialStep")) < 10.0))) || (say(ob(GAME, "fixedQuestIndex")) < 6.0))) {
+return ""
+}
+var left: Any? = kotlin.math.ceil(((say(veya(ob(GAME, "questRerollAt")) { 0.0 }) - simdi()) / 1000.0))
+if ((say(left) > 0.0)) {
+return ("<div class=\"reroll-note\">Görev değiştirme: " + yaz(kotlin.math.floor((say(left) / 60.0))) + ":" + yaz(cm(("0" + yaz((say(left) % 60.0))), "slice", (-2.0))) + "</div>")
+}
+return ("<button class=\"btn-reroll\" onclick=\"rerollQuest()\">Görevi Değiştir</button>")
+}
 val rerollHtml_f = Fn { a_ -> rerollHtml(a_.al(0)) }
 
 fun rerollQuest(): Any? {
@@ -201,16 +211,361 @@ return null
 }
 val getNextQuest_f = Fn { a_ -> getNextQuest(a_.al(0)) }
 
-fun startMusicOnInteraction(): Any? = Ekran.cagir("startMusicOnInteraction")
+fun startMusicOnInteraction(): Any? {
+if (es(ob(audioCtx, "state"), "suspended")) {
+cm(audioCtx, "resume")
+}
+if (((dogru(cm(G_document, "getElementById", "fin")) && (say(ob(ob(GAME, "settings"), "musicVol")) > 0.0)) && !dogru(isMusicPlaying))) {
+startMusicLoop()
+}
+return Yok
+}
 val startMusicOnInteraction_f = Fn { a_ -> startMusicOnInteraction() }
 
-fun init(): Any? = Ekran.cagir("init")
+fun init(): Any? {
+loadGame()
+extrasInit()
+melInit()
+paintInit()
+raceInit()
+seferInit()
+chefInit()
+jobsInit()
+ata(GAME, "till", genel("Object.assign", nes("t", veya(ob(GAME, "lastSave")) { simdi() }, "l", 1.0), ob(GAME, "till")))
+stallInit()
+ata(GAME, "catWear", veya(ob(GAME, "catWear")) { diz() })
+d11@ for (e11 in yinele(ob(GAME, "items"))) {
+var i: Any? = e11
+if (((es(ob(i, "t"), "kedievi") && dogru(ob(i, "acc"))) && !dogru(cm(ob(GAME, "catWear"), "includes", ob(i, "acc"))))) {
+cm(ob(GAME, "catWear"), "push", ob(i, "acc"))
+}
+}
+ata(GAME, "till", genel("Object.assign", nes("t", veya(ob(GAME, "lastSave")) { simdi() }, "l", 1.0), ob(GAME, "till")))
+v8Init()
+v9Init()
+v10Init()
+v14Init()
+if (dogru(ob(GAME, "activeQuest"))) {
+rehydrateQuest(ob(GAME, "activeQuest"))
+}
+d12@ for (e12 in anahtarlar(ob(GAME, "producers"))) {
+var id: Any? = e12
+var pp: Any? = ob(ob(GAME, "producers"), id)
+ata(pp, "level", enk(10.0, say(ob(pp, "level"))))
+ata(pp, "maxStorage", enb(say(veya(ob(pp, "maxStorage")) { 5.0 }), say(depoAt(ob(pp, "level")))))
+ata(pp, "storage", enk(say(veya(ob(pp, "storage")) { 0.0 }), say(veya(ob(pp, "maxStorage")) { 5.0 })))
+if ((say(ob(pp, "level")) < 10.0)) {
+ata(pp, "auto", false)
+}
+if ((say(ob(pp, "level")) < 5.0)) {
+ata(pp, "autoCollect", false)
+}
+}
+if (!dogru(ob(GAME, "startedAt"))) {
+ata(GAME, "startedAt", simdi())
+}
+sonra(Fn f13@{ a_ -> 
+var screen: Any? = cm(G_document, "getElementById", "loading-screen")
+if (dogru(screen)) {
+cm(ob(screen, "classList"), "add", "fade-out")
+sonra(Fn f14@{ a_ -> 
+ata(ob(screen, "style"), "display", "none")
+Yok }, 500.0)
+}
+Yok }, 2000.0)
+if (((dogru(ob(G_window, "Capacitor")) && dogru(ob(G_Capacitor, "Plugins"))) && dogru(ob(ob(G_Capacitor, "Plugins"), "SplashScreen")))) {
+cm(ob(ob(G_Capacitor, "Plugins"), "SplashScreen"), "hide")
+}
+var progress: Any? = 0.0
+var spT: Any? = cm(G_performance, "now")
+var bar: Any? = cm(G_document, "getElementById", "splash-bar")
+var txt: Any? = cm(G_document, "getElementById", "loading-pct")
+var screen: Any? = cm(G_document, "getElementById", "splash-screen")
+run {
+var T: Any? = diz("Tesisin üstündeki sol balon toplar, sağ balon üretir", "Tezgâhtar tutarsan raflar sen yokken de dolar", "Tesisin yanına tarla kurarsan daha hızlı üretir", "Kedini okşa, kargaları kovalasın", "Uzağa atılan oltaya nadir balık gelir", "Art arda hasat yaparsan seri altın kazandırır")
+ata(cm(G_document, "getElementById", "sp-tip"), "textContent", ob(T, kotlin.math.floor((rastgele() * say(ob(T, "length"))))))
+}
+var interval: Any? = Yok
+interval = surekli(Fn f15@{ a_ -> 
+run {
+var t: Any? = enk(1.0, ((say(cm(G_performance, "now")) - say(spT)) / 1900.0))
+progress = yuvarla((100.0 * (1.0 - us((1.0 - say(t)), 1.6))))
+}
+if ((say(progress) > 100.0)) {
+progress = 100.0
+}
+if (dogru(bar)) {
+ata(ob(bar, "style"), "width", (yaz(progress) + "%"))
+}
+if (dogru(txt)) {
+ata(txt, "textContent", progress)
+}
+if ((say(progress) >= 100.0)) {
+iptal(interval)
+sonra(Fn f16@{ a_ -> 
+if (dogru(screen)) {
+cm(ob(screen, "classList"), "add", "fade-out")
+cm(G_World, "intro")
+sonra(Fn f17@{ a_ -> 
+ata(ob(screen, "style"), "display", "none")
+Yok }, 600.0)
+}
+Yok }, 500.0)
+}
+Yok }, 30.0)
+createInventoryUI()
+if (es(say(ob(ob(GAME, "farm"), "length")), 0.0)) {
+ata(ob(GAME, "farm"), 0.0, nes("state", 1.0, "timestamp", simdi(), "hazard", "weed"))
+ata(GAME, "totalCells", 1.0)
+ata(GAME, "tutorialStep", 0.0)
+}
+if (es(cm(store, "getItem", "SKIP_TUTORIAL"), "true")) {
+ata(GAME, "tutorialStep", 10.0)
+ata(GAME, "fixedQuestIndex", 6.0)
+if ((say(ob(ob(GAME, "inventory"), "seed")) < 5.0)) {
+ata(ob(GAME, "inventory"), "seed", 5.0)
+}
+cm(store, "removeItem", "SKIP_TUTORIAL")
+}
+guideInit()
+cm(G_World, "load")
+var now: Any? = simdi()
+processOfflineProduction()
+var hazardLimit: Any? = 20000.0
+var autoCleanLvl: Any? = getSkillLevel("auto_clean")
+if ((say(autoCleanLvl) > 0.0)) {
+hazardLimit = art(hazardLimit, (say(autoCleanLvl) * 25000.0))
+}
+run {
+var i: Any? = 0.0
+d18@ while (kiyas("<", i, ob(GAME, "totalCells"))) {
+run gd18@{
+val i_d18: Any? = i
+if (!dogru(ob(ob(GAME, "farm"), i_d18))) {
+ata(ob(GAME, "farm"), i_d18, nes("state", 1.0, "timestamp", simdi(), "hazard", "weed"))
+}
+if (es(ob(ob(ob(GAME, "farm"), i_d18), "state"), 3.0)) {
+var time: Any? = veya(ob(ob(ob(GAME, "farm"), i_d18), "grow")) { growMs(i_d18) }
+var passed: Any? = (say(now) - say(ob(ob(ob(GAME, "farm"), i_d18), "timestamp")))
+if (kiyas(">=", passed, time)) {
+ata(ob(ob(GAME, "farm"), i_d18), "state", 4.0)
+} else {
+sonra(Fn f19@{ a_ -> 
+if (es(ob(ob(ob(GAME, "farm"), i_d18), "state"), 3.0)) {
+setTileState(i_d18, 4.0)
+}
+Yok }, (say(time) - say(passed)))
+}
+} else {
+if (es(ob(ob(ob(GAME, "farm"), i_d18), "state"), 5.0)) {
+createCell(i_d18)
+manualClean(i_d18, true)
+return@gd18
+} else {
+if (es(ob(ob(ob(GAME, "farm"), i_d18), "state"), 2.0)) {
+var passed: Any? = (say(now) - say(ob(ob(ob(GAME, "farm"), i_d18), "timestamp")))
+if (kiyas(">", passed, hazardLimit)) {
+if ((rastgele() < 0.6)) {
+var hazards: Any? = diz("weed", "lizard", "snake", "mosquito")
+ata(ob(ob(GAME, "farm"), i_d18), "state", 1.0)
+ata(ob(ob(GAME, "farm"), i_d18), "hazard", ob(hazards, kotlin.math.floor((rastgele() * say(ob(hazards, "length"))))))
+ata(ob(ob(GAME, "farm"), i_d18), "timestamp", now)
+}
+}
+}
+}
+}
+createCell(i_d18)
+}
+i = say(i) + 1.0
+}
+}
+if (!dogru(ob(GAME, "activeQuest"))) {
+if ((say(ob(GAME, "tutorialStep")) >= 10.0)) {
+generateNewQuest()
+} else {
+if (((es(ob(GAME, "tutorialStep"), 0.0) || es(ob(GAME, "tutorialStep"), 1.0)) || es(ob(GAME, "tutorialStep"), 2.0))) {
+generateNewQuest()
+}
+}
+}
+if (!dogru(ob(GAME, "settings"))) {
+ata(GAME, "settings", nes("musicVol", 50.0, "sfxVol", 50.0))
+}
+ata(cm(G_document, "getElementById", "range-music"), "value", ob(ob(GAME, "settings"), "musicVol"))
+ata(cm(G_document, "getElementById", "disp-music"), "textContent", (yaz(ob(ob(GAME, "settings"), "musicVol")) + "%"))
+ata(cm(G_document, "getElementById", "range-amb"), "value", ob(ob(GAME, "settings"), "ambVol"))
+ata(cm(G_document, "getElementById", "disp-amb"), "textContent", (yaz(ob(ob(GAME, "settings"), "ambVol")) + "%"))
+ata(cm(G_document, "getElementById", "range-sfx"), "value", ob(ob(GAME, "settings"), "sfxVol"))
+ata(cm(G_document, "getElementById", "disp-sfx"), "textContent", (yaz(ob(ob(GAME, "settings"), "sfxVol")) + "%"))
+run {
+var hc: Any? = cm(G_document, "getElementById", "chk-haptic")
+if (dogru(hc)) {
+ata(hc, "checked", !es(ob(ob(GAME, "settings"), "haptic"), false))
+if (!dogru(hapticSupported())) {
+ata(hc, "disabled", true)
+ata(hc, "checked", false)
+ata(ob(cm(G_document, "getElementById", "haptic-note"), "style"), "display", "block")
+}
+}
+}
+surekli(updateMerchantTimer_f, 1000.0)
+surekli(checkWeeds_f, 5000.0)
+surekli(autoLoop_f, 100.0)
+surekli(updateOrderTimer_f, 1000.0)
+surekli(updateUpgradeTimers_f, 100.0)
+surekli(autoSave_f, 500.0)
+surekli(updateTutorial_f, 500.0)
+cm(G_window, "addEventListener", "click", Fn f20@{ a_ -> 
+var e: Any? = a_.al(0)
+if ((es(ob(GAME, "tutorialStep"), 3.0) && dogru(cm(ob(cm(G_document, "getElementById", "quest-dropdown"), "classList"), "contains", "visible")))) {
+cm(e, "stopPropagation")
+cm(e, "preventDefault")
+return@f20 Yok
+}
+if ((es(ob(GAME, "tutorialStep"), 4.0) && dogru(cm(ob(cm(G_document, "getElementById", "money-dropdown"), "classList"), "contains", "visible")))) {
+cm(e, "stopPropagation")
+cm(e, "preventDefault")
+return@f20 Yok
+}
+if (!dogru(cm(cm(G_document, "getElementById", "xp-wrapper"), "contains", ob(e, "target")))) {
+cm(ob(cm(G_document, "getElementById", "quest-dropdown"), "classList"), "remove", "visible")
+}
+if (!dogru(cm(cm(G_document, "getElementById", "money-wrapper"), "contains", ob(e, "target")))) {
+cm(ob(cm(G_document, "getElementById", "money-dropdown"), "classList"), "remove", "visible")
+}
+checkFarmLock()
+Yok })
+if (false) {
+showModal("Hoşgeldin Çiftçi! ", "<p>Sana küçük bir çiftlik miras kaldı.</p><p>Kendi çilek imparatorluğunu kurmak için büyük fırsat.</p><p>Hadi işe koyulalım, parmağı (<svg class=ic><use href=#i-handdown></use></svg>) takip et!</p>", diz(nes("text", "Başlayalım", "bg", "#4caf50", "fn", Fn f21@{ a_ -> 
+ata(GAME, "tutorialStep", 1.0)
+updateTutorial()
+Yok })))
+}
+ata(cm(G_document, "getElementById", "chk-night"), "checked", !es(ob(ob(GAME, "settings"), "night"), false))
+ata(cm(G_document, "getElementById", "sel-gfx"), "value", veya(ob(ob(GAME, "settings"), "gfx")) { "auto" })
+cm(G_World, "setQuality", veya(ob(ob(GAME, "settings"), "gfx")) { "auto" })
+flushUI()
+checkAndBuyLandRight()
+if (es(ob(GAME, "buyMode"), "max")) {
+ata(GAME, "buyMode", 100.0)
+}
+var btnMode: Any? = cm(G_document, "getElementById", "btn-buy-mode")
+if (dogru(btnMode)) {
+ata(btnMode, "textContent", (if (es(ob(GAME, "buyMode"), "max")) "MAX" else (yaz(ob(GAME, "buyMode")) + "x")))
+if ((!es(ob(GAME, "buyMode"), 1.0))) {
+cm(ob(btnMode, "classList"), "add", "active")
+}
+}
+return Yok
+}
 val init_f = Fn { a_ -> init() }
 
-fun updateTutorial(): Any? = Ekran.cagir("updateTutorial")
+fun updateTutorial(): Any? {
+var ptr: Any? = cm(G_document, "getElementById", "tutorial-pointer")
+var blocker: Any? = cm(G_document, "getElementById", "tutorial-blocker")
+cm(cm(G_document, "querySelectorAll", ".tutorial-focus"), "forEach", Fn f22@{ a_ -> 
+var el: Any? = a_.al(0)
+return@f22 cm(ob(el, "classList"), "remove", "tutorial-focus")
+Yok })
+cm(ob(ob(G_document, "body"), "classList"), "remove", "tutorial-active")
+ata(ob(ptr, "style"), "display", "none")
+ata(ob(blocker, "style"), "display", "none")
+if (es(ob(GAME, "tutorialStep"), 0.0)) {
+return Yok
+}
+if (es(ob(GAME, "tutorialStep"), 1.0)) {
+if (es(ob(ob(ob(GAME, "farm"), 0.0), "state"), 1.0)) {
+pointToElement(cm(G_World, "cell", 0.0), "Tarlayı Temizle")
+}
+} else {
+if (es(ob(GAME, "tutorialStep"), 2.0)) {
+var questDrop: Any? = cm(G_document, "getElementById", "quest-dropdown")
+if (!dogru(cm(ob(questDrop, "classList"), "contains", "visible"))) {
+pointToElement(cm(G_document, "getElementById", "xp-container"), "Görevi Aç")
+}
+} else {
+if (es(ob(GAME, "tutorialStep"), 3.0)) {
+var claimBtn: Any? = cm(G_document, "querySelector", ".btn-claim.ready")
+if (dogru(claimBtn)) {
+pointToElement(claimBtn, "Ödülü Al!")
+} else {
+var questDrop: Any? = cm(G_document, "getElementById", "quest-dropdown")
+if (!dogru(cm(ob(questDrop, "classList"), "contains", "visible"))) {
+ata(GAME, "tutorialStep", 2.0)
+}
+}
+} else {
+if (es(ob(GAME, "tutorialStep"), 4.0)) {
+cm(ob(cm(G_document, "getElementById", "quest-dropdown"), "classList"), "remove", "visible")
+var moneyDrop: Any? = cm(G_document, "getElementById", "money-dropdown")
+if (!dogru(cm(ob(moneyDrop, "classList"), "contains", "visible"))) {
+pointToElement(cm(G_document, "getElementById", "money-container"), "Rütbeni Gör")
+} else {
+var wrapper: Any? = cm(G_document, "getElementById", "money-wrapper")
+cm(ob(wrapper, "classList"), "add", "tutorial-focus")
+cm(ob(ob(G_document, "body"), "classList"), "add", "tutorial-active")
+}
+} else {
+if (es(ob(GAME, "tutorialStep"), 5.0)) {
+cm(ob(cm(G_document, "getElementById", "money-dropdown"), "classList"), "remove", "visible")
+if (es(ob(ob(ob(GAME, "farm"), 0.0), "state"), 2.0)) {
+pointToElement(cm(G_World, "cell", 0.0), "Tohum Ek")
+}
+} else {
+if (es(ob(GAME, "tutorialStep"), 6.0)) {
+if (es(ob(ob(ob(GAME, "farm"), 0.0), "state"), 4.0)) {
+ata(GAME, "tutorialStep", 7.0)
+updateTutorial()
+return Yok
+}
+ata(ob(blocker, "style"), "display", "flex")
+} else {
+if (es(ob(GAME, "tutorialStep"), 7.0)) {
+if (es(ob(ob(ob(GAME, "farm"), 0.0), "state"), 4.0)) {
+pointToElement(cm(G_World, "cell", 0.0), "Hasat Et!")
+}
+}
+}
+}
+}
+}
+}
+}
+return Yok
+}
 val updateTutorial_f = Fn { a_ -> updateTutorial() }
 
-fun pointToElement(a0_: Any? = Yok, a1_: Any? = Yok): Any? = Ekran.cagir("pointToElement", a0_, a1_)
+fun pointToElement(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
+var el: Any? = a0_
+var text: Any? = a1_
+if (!dogru(el)) {
+return Yok
+}
+cm(G_World, "setTutTile", !!dogru(ob(el, "isTile")))
+if (dogru(ob(el, "isTile"))) {
+cm(G_World, "focusTile", 0.0)
+}
+var ptr: Any? = cm(G_document, "getElementById", "tutorial-pointer")
+var msg: Any? = cm(G_document, "getElementById", "tutorial-msg")
+var rect: Any? = cm(el, "getBoundingClientRect")
+if (dogru(text)) {
+ata(msg, "textContent", text)
+}
+ata(ob(ptr, "style"), "display", "flex")
+var leftPos: Any? = art(ob(rect, "left"), (say(ob(rect, "width")) / 2.0))
+ata(ob(ptr, "style"), "left", (yaz(leftPos) + "px"))
+if ((say(ob(rect, "top")) < 150.0)) {
+ata(ptr, "innerHTML", (("<div class=\"tutorial-emoji\"><svg class=ic><use href=#i-handup></use></svg></div><div class=\"tutorial-text\" id=\"tutorial-msg\">" + yaz(veya(text) { "" })) + "</div>"))
+ata(ob(ptr, "style"), "top", (yaz(art(ob(rect, "bottom"), 10.0)) + "px"))
+} else {
+ata(ptr, "innerHTML", (("<div class=\"tutorial-text\" id=\"tutorial-msg\">" + yaz(veya(text) { "" })) + "</div><div class=\"tutorial-emoji\"><svg class=ic><use href=#i-handdown></use></svg></div>"))
+ata(ob(ptr, "style"), "top", (yaz((say(ob(rect, "top")) - 80.0)) + "px"))
+}
+cm(ob(el, "classList"), "add", "tutorial-focus")
+cm(ob(ob(G_document, "body"), "classList"), "add", "tutorial-active")
+return Yok
+}
 val pointToElement_f = Fn { a_ -> pointToElement(a_.al(0), a_.al(1)) }
 
 fun saveGame(a0_: Any? = Yok): Any? {
@@ -227,8 +582,8 @@ if (dogru(manual)) {
 showModal("Kaydedildi", "Oyun başarıyla kaydedildi.", diz(nes("text", "Tamam", "bg", "#4caf50")))
 playSystemBeep("high")
 }
-} catch (h6: Exception) {
-val e: Any? = hata(h6)
+} catch (h23: Exception) {
+val e: Any? = hata(h23)
 if (dogru(manual)) {
 showModal("Hata", "Kayıt yapılamadı!", diz(nes("text", "Kapat", "bg", "#f44336")))
 }
@@ -253,7 +608,7 @@ var allItems: Any? = diz("seed", "strawberry", "jam", "strawberry_milk", "pie", 
 if (!dogru(ob(GAME, "inventory"))) {
 ata(GAME, "inventory", nes())
 }
-cm(allItems, "forEach", Fn f7@{ a_ -> 
+cm(allItems, "forEach", Fn f24@{ a_ -> 
 var item: Any? = a_.al(0)
 if (es(turu(ob(ob(GAME, "inventory"), item)), "undefined")) {
 ata(ob(GAME, "inventory"), item, 0.0)
@@ -288,8 +643,8 @@ ata(GAME, "totalCells", 1.0)
 }
 landCost = (100.0 * us(1.08, enb(0.0, (say(ob(GAME, "totalCells")) - 1.0))))
 landCost = kotlin.math.floor(say(landCost))
-} catch (h8: Exception) {
-val e: Any? = hata(h8)
+} catch (h25: Exception) {
+val e: Any? = hata(h25)
 Yok
 }
 }
@@ -309,25 +664,155 @@ return Yok
 }
 val confirmReset_f = Fn { a_ -> confirmReset() }
 
-fun resetGame(): Any? = Ekran.cagir("resetGame")
+fun resetGame(): Any? {
+resetting = true
+cm(store, "removeItem", SAVE_KEY)
+cm(G_location, "reload")
+return Yok
+}
 val resetGame_f = Fn { a_ -> resetGame() }
 
-fun nativeHaptics(): Any? = Ekran.cagir("nativeHaptics")
+fun nativeHaptics(): Any? {
+var C: Any? = ve(!es(turu(G_window), "undefined")) { ob(G_window, "Capacitor") }
+return veya(ve(ve(C) { ob(C, "Plugins") }) { ob(ob(C, "Plugins"), "Haptics") }) { null }
+}
 val nativeHaptics_f = Fn { a_ -> nativeHaptics() }
 
-fun hapticSupported(): Any? = Ekran.cagir("hapticSupported")
+fun hapticSupported(): Any? {
+return (!!dogru(nativeHaptics()) || ((!es(turu(G_navigator), "undefined")) && !!dogru(ob(G_navigator, "vibrate"))))
+}
 val hapticSupported_f = Fn { a_ -> hapticSupported() }
 
-fun haptic(a0_: Any? = Yok): Any? = Ekran.cagir("haptic", a0_)
+fun haptic(a0_: Any? = Yok): Any? {
+var type: Any? = a0_
+if ((dogru(ob(GAME, "settings")) && es(ob(ob(GAME, "settings"), "haptic"), false))) {
+return Yok
+}
+var H: Any? = nativeHaptics()
+if (dogru(H)) {
+try {
+val p26: Any? = veya(ob(NATIVE_H, type)) { ob(NATIVE_H, "normal") }
+var k: Any? = sira(p26, 0)
+var v: Any? = sira(p26, 1)
+cm(genel("Promise.resolve", (if (es(k, "impact")) cm(H, "impact", nes("style", v)) else cm(H, "notification", nes("type", v)))), "catch", Fn f27@{ a_ -> Yok })
+} catch (h28: Exception) {
+val alt1: Any? = hata(h28)
+}
+return Yok
+}
+if ((es(turu(G_navigator), "undefined") || !dogru(ob(G_navigator, "vibrate")))) {
+return Yok
+}
+try {
+cm(G_navigator, "vibrate", veya(ob(HAPTIC, type)) { 10.0 })
+} catch (h29: Exception) {
+val alt1: Any? = hata(h29)
+}
+return Yok
+}
 val haptic_f = Fn { a_ -> haptic(a_.al(0)) }
 
-fun playSystemBeep(a0_: Any? = Yok): Any? = Ekran.cagir("playSystemBeep", a0_)
+fun playSystemBeep(a0_: Any? = Yok): Any? {
+var type: Any? = a0_
+try {
+beepNow(type)
+} catch (h30: Exception) {
+val alt1: Any? = hata(h30)
+}
+return Yok
+}
 val playSystemBeep_f = Fn { a_ -> playSystemBeep(a_.al(0)) }
 
-fun beepNow(a0_: Any? = Yok): Any? = Ekran.cagir("beepNow", a0_)
+fun beepNow(a0_: Any? = Yok): Any? {
+var type: Any? = (if (a0_ === Yok) "normal" else a0_)
+if (dogru(helperMode)) {
+return Yok
+}
+var nowMs: Any? = simdi()
+if (((say(nowMs) - say(veya(ob(lastBeep, type)) { 0.0 })) < 45.0)) {
+return Yok
+}
+ata(lastBeep, type, nowMs)
+haptic(type)
+if ((say(ob(ob(GAME, "settings"), "sfxVol")) <= 0.0)) {
+return Yok
+}
+if (es(ob(audioCtx, "state"), "suspended")) {
+cm(audioCtx, "resume")
+}
+var t0: Any? = ob(audioCtx, "currentTime")
+var v: Any? = ((say(ob(ob(GAME, "settings"), "sfxVol")) / 100.0) * 0.14)
+d31@ for (e31 in yinele(veya(ob(SFX, type)) { ob(SFX, "normal") })) {
+val p32: Any? = e31
+var f: Any? = sira(p32, 0)
+var d: Any? = sira(p32, 1)
+var len: Any? = sira(p32, 2)
+var w: Any? = sira(p32, 3)
+var k: Any? = sira(p32, 4)
+var o: Any? = cm(audioCtx, "createOscillator")
+var g: Any? = cm(audioCtx, "createGain")
+ata(o, "type", w)
+ata(ob(o, "frequency"), "value", (say(f) * (if (es(type, "normal")) (0.96 + (rastgele() * 0.08)) else 1.0)))
+cm(ob(g, "gain"), "setValueAtTime", 0.0, art(t0, d))
+cm(ob(g, "gain"), "linearRampToValueAtTime", (say(v) * say(k)), art(art(t0, d), 0.008))
+cm(ob(g, "gain"), "exponentialRampToValueAtTime", 0.0008, art(art(t0, d), len))
+cm(o, "connect", g)
+cm(g, "connect", ob(audioCtx, "destination"))
+cm(o, "start", art(t0, d))
+cm(o, "stop", art(art(art(t0, d), len), 0.02))
+}
+return Yok
+}
 val beepNow_f = Fn { a_ -> beepNow(a_.al(0)) }
 
-fun updateSetting(a0_: Any? = Yok, a1_: Any? = Yok): Any? = Ekran.cagir("updateSetting", a0_, a1_)
+fun updateSetting(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
+var type: Any? = a0_
+var val_: Any? = a1_
+if (es(type, "night")) {
+ata(ob(GAME, "settings"), "night", !!dogru(val_))
+return Yok
+}
+if (es(type, "gfx")) {
+ata(ob(GAME, "settings"), "gfx", val_)
+cm(G_World, "setQuality", val_)
+return Yok
+}
+if (es(type, "haptic")) {
+ata(ob(GAME, "settings"), "haptic", !!dogru(val_))
+if (dogru(val_)) {
+haptic("high")
+}
+return Yok
+}
+val_ = tamSayi(val_)
+if (es(type, "amb")) {
+ata(ob(GAME, "settings"), "ambVol", val_)
+ata(cm(G_document, "getElementById", "disp-amb"), "textContent", (yaz(val_) + "%"))
+return Yok
+}
+if (es(type, "music")) {
+ata(ob(GAME, "settings"), "musicVol", val_)
+ata(cm(G_document, "getElementById", "disp-music"), "textContent", (yaz(val_) + "%"))
+if (((say(val_) > 0.0) && !dogru(isMusicPlaying))) {
+startMusicLoop()
+}
+if (es(val_, 0.0)) {
+stopMusicLoop()
+}
+} else {
+if (es(type, "sfx")) {
+ata(ob(GAME, "settings"), "sfxVol", val_)
+ata(cm(G_document, "getElementById", "disp-sfx"), "textContent", (yaz(val_) + "%"))
+run {
+var r: Any? = cm(G_document, "querySelector", "input[type=range][oninput*=\"sfx\"]")
+if ((dogru(r) && (!es(say(ob(r, "value")), val_)))) {
+ata(r, "value", val_)
+}
+}
+}
+}
+return Yok
+}
 val updateSetting_f = Fn { a_ -> updateSetting(a_.al(0), a_.al(1)) }
 
 fun generateNewQuest(): Any? {
@@ -393,20 +878,20 @@ return Yok
 }
 var sq: Any? = ob(ob(GAME, "activeQuest"), "supply")
 if (dogru(sq)) {
-d9@ for (e9 in anahtarlar(sq)) {
-var k: Any? = e9
+d33@ for (e33 in anahtarlar(sq)) {
+var k: Any? = e33
 if (kiyas("<", veya(ob(ob(GAME, "inventory"), k)) { 0.0 }, ob(sq, k))) {
 playSystemBeep("error")
 return showModal("Eksik Ürün", "Teslim için stoğun yetersiz.", diz(nes("text", "Tamam", "bg", "#f44336")))
 }
 }
-d10@ for (e10 in anahtarlar(sq)) {
-var k: Any? = e10
+d34@ for (e34 in anahtarlar(sq)) {
+var k: Any? = e34
 ata(ob(GAME, "inventory"), k, say(ob(ob(GAME, "inventory"), k)) - (say(ob(sq, k))))
 }
 }
-d11@ for (e11 in anahtarlar(ob(ob(GAME, "activeQuest"), "reward"))) {
-var key: Any? = e11
+d35@ for (e35 in anahtarlar(ob(ob(GAME, "activeQuest"), "reward"))) {
+var key: Any? = e35
 if (es(key, "money")) {
 addMoney(ob(ob(ob(GAME, "activeQuest"), "reward"), key))
 } else {
@@ -444,16 +929,144 @@ return Yok
 }
 val claimQuestReward_f = Fn { a_ -> claimQuestReward() }
 
-fun tapQuestLine(a0_: Any? = Yok): Any? = Ekran.cagir("tapQuestLine", a0_)
+fun tapQuestLine(a0_: Any? = Yok): Any? {
+var ev: Any? = a0_
+if ((dogru(ob(GAME, "jobs")) && dogru(jobsOn()))) {
+cm(ev, "stopPropagation")
+var i: Any? = lineJob()
+var j: Any? = ob(ob(ob(GAME, "jobs"), "L"), i)
+if (((simdi() - say(claimedAt)) < 700.0)) {
+return Yok
+}
+if ((say(i) < 0.0)) {
+return openBox()
+}
+if ((dogru(j) && dogru(jobDone(j)))) {
+claimedAt = simdi()
+return claimJob(i, cm(G_document, "getElementById", "quest-line"))
+}
+return openJobs()
+}
+if (((simdi() - say(claimedAt)) < 700.0)) {
+return cm(ev, "stopPropagation")
+}
+var q: Any? = ob(GAME, "activeQuest")
+if (((!dogru(q) || kiyas("<", ob(q, "current"), ob(q, "target"))) || ((say(ob(GAME, "tutorialStep")) >= 1.0) && (say(ob(GAME, "tutorialStep")) <= 7.0)))) {
+return toggleQuestDropdown(ev)
+}
+cm(ev, "stopPropagation")
+var r: Any? = Yok
+r = cm(cm(genel("Object.keys", ob(q, "reward")), "map", Fn f36@{ a_ -> 
+var k: Any? = a_.al(0)
+return@f36 ((("+" + yaz(fmtN(ob(ob(q, "reward"), k)))) + " ") + yaz((if (es(k, "money")) "altın" else (if (es(k, "xp")) "XP" else (if (dogru(ob(ITEMS_INFO, k))) ob(ob(ITEMS_INFO, k), "name") else k)))))
+Yok }), "join", ", ")
+var i: Any? = ob(GAME, "fixedQuestIndex")
+claimQuestReward()
+if ((!es(ob(GAME, "fixedQuestIndex"), i))) {
+claimedAt = simdi()
+renderQuestLine()
+cm(ob(cm(G_document, "getElementById", "quest-dropdown"), "classList"), "remove", "visible")
+toast(("<b>Görev tamam</b>" + yaz(r)))
+}
+return Yok
+}
 val tapQuestLine_f = Fn { a_ -> tapQuestLine(a_.al(0)) }
 
-fun toggleQuestDropdown(a0_: Any? = Yok): Any? = Ekran.cagir("toggleQuestDropdown", a0_)
+fun toggleQuestDropdown(a0_: Any? = Yok): Any? {
+var event: Any? = a0_
+cm(event, "stopPropagation")
+if ((dogru(ob(GAME, "jobs")) && dogru(jobsOn()))) {
+return openJobs()
+}
+playSystemBeep("click")
+var drop: Any? = cm(G_document, "getElementById", "quest-dropdown")
+if ((es(ob(GAME, "tutorialStep"), 3.0) && dogru(cm(ob(drop, "classList"), "contains", "visible")))) {
+return Yok
+}
+cm(ob(drop, "classList"), "toggle", "visible")
+cm(ob(cm(G_document, "getElementById", "money-dropdown"), "classList"), "remove", "visible")
+updateQuestUI()
+checkFarmLock()
+if ((es(ob(GAME, "tutorialStep"), 2.0) && dogru(cm(ob(drop, "classList"), "contains", "visible")))) {
+ata(GAME, "tutorialStep", 3.0)
+updateTutorial()
+}
+return Yok
+}
 val toggleQuestDropdown_f = Fn { a_ -> toggleQuestDropdown(a_.al(0)) }
 
-fun toggleMoneyDropdown(a0_: Any? = Yok): Any? = Ekran.cagir("toggleMoneyDropdown", a0_)
+fun toggleMoneyDropdown(a0_: Any? = Yok): Any? {
+var event: Any? = a0_
+cm(event, "stopPropagation")
+playSystemBeep("click")
+var drop: Any? = cm(G_document, "getElementById", "money-dropdown")
+cm(ob(drop, "classList"), "toggle", "visible")
+cm(ob(cm(G_document, "getElementById", "quest-dropdown"), "classList"), "remove", "visible")
+updateRankUI()
+checkFarmLock()
+if ((es(ob(GAME, "tutorialStep"), 4.0) && dogru(cm(ob(drop, "classList"), "contains", "visible")))) {
+updateTutorial()
+sonra(Fn f37@{ a_ -> 
+if (es(ob(GAME, "tutorialStep"), 4.0)) {
+ata(GAME, "tutorialStep", 5.0)
+cm(ob(drop, "classList"), "remove", "visible")
+checkFarmLock()
+updateTutorial()
+}
+Yok }, 2000.0)
+}
+return Yok
+}
 val toggleMoneyDropdown_f = Fn { a_ -> toggleMoneyDropdown(a_.al(0)) }
 
-fun updateQuestUI(): Any? = Ekran.cagir("updateQuestUI")
+fun updateQuestUI(): Any? {
+if (((say(ob(GAME, "tutorialStep")) >= 3.0) && (say(ob(GAME, "tutorialStep")) <= 6.0))) {
+var container: Any? = cm(G_document, "getElementById", "quest-dropdown")
+var badge: Any? = cm(G_document, "getElementById", "xp-container")
+ata(container, "innerHTML", "<div style=\"padding:15px; text-align:center; color:#999; font-style:italic;\">Yeni görev bekleniyor...<br><span style=\"font-size:0.8em\">Öğreticiyi tamamla!</span></div>")
+cm(ob(badge, "classList"), "remove", "notify")
+return Yok
+}
+var q: Any? = ob(GAME, "activeQuest")
+var container: Any? = cm(G_document, "getElementById", "quest-dropdown")
+var badge: Any? = cm(G_document, "getElementById", "xp-container")
+if ((dogru(ob(GAME, "jobs")) && dogru(jobsOn()))) {
+cm(ob(container, "classList"), "remove", "visible")
+cm(ob(badge, "classList"), "remove", "notify")
+return Yok
+}
+if (!dogru(q)) {
+var emptyMsg: Any? = "Yeni görev bekleniyor..."
+if ((say(ob(GAME, "tutorialStep")) < 10.0)) {
+emptyMsg = art(emptyMsg, "<br><span style=\"font-size:0.8em\">Öğreticiyi tamamla!</span>")
+} else {
+emptyMsg = art(emptyMsg, "<br><button onclick=\"generateNewQuest()\" style=\"margin-top:5px; font-size:0.8em; padding:5px 10px; cursor:pointer;\">Görev Al</button>")
+}
+ata(container, "innerHTML", ("<div style=\"padding:15px; text-align:center; color:#999; font-style:italic;\">" + yaz(emptyMsg) + "</div>"))
+cm(ob(badge, "classList"), "remove", "notify")
+return Yok
+}
+syncQuest(q)
+if ((dogru(ob(q, "checkFn")) && dogru(cm(q, "checkFn")))) {
+ata(q, "current", ob(q, "target"))
+}
+var pct: Any? = enk(100.0, ((say(ob(q, "current")) / say(ob(q, "target"))) * 100.0))
+var isReady: Any? = kiyas(">=", ob(q, "current"), ob(q, "target"))
+if (dogru(isReady)) {
+cm(ob(badge, "classList"), "add", "notify")
+} else {
+cm(ob(badge, "classList"), "remove", "notify")
+}
+var rewardHtml: Any? = ""
+d38@ for (e38 in anahtarlar(ob(q, "reward"))) {
+var key: Any? = e38
+var icon: Any? = (if (dogru(ob(ITEMS_INFO, key))) ob(ob(ITEMS_INFO, key), "icon") else (if (es(key, "money")) "<svg class=ic><use href=#i-coin></use></svg>" else (if (es(key, "xp")) "<svg class=ic><use href=#i-star></use></svg>" else "")))
+rewardHtml = art(rewardHtml, ("" + yaz(icon) + yaz(ob(ob(q, "reward"), key)) + " "))
+}
+ata(container, "innerHTML", ("<div class=\"quest-header-text\">" + yaz(veya(ob(q, "title")) { "GÖREV" }) + " #" + yaz(art(ob(GAME, "fixedQuestIndex"), 1.0)) + "</div><div class=\"quest-item\"><div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;\"><span class=\"quest-title\">" + yaz(ob(q, "text")) + "</span><span style=\"font-size:0.8em; font-weight:800; color:" + (if (dogru(isReady)) "#4caf50" else "#666") + "\">" + yaz(ob(q, "current")) + "/" + yaz(ob(q, "target")) + "</span></div><div style=\"font-size:0.8em; color:#666; margin-bottom:5px;\">" + yaz(veya(ob(q, "desc")) { "" }) + "</div><div class=\"quest-progress-bar\"><div class=\"quest-progress-fill\" style=\"width:" + yaz(pct) + "%; background:" + (if (dogru(isReady)) "#4caf50" else "#8e24aa") + "\"></div></div><div class=\"quest-reward-box\"><span class=\"reward-tag\">Ödül: " + yaz(rewardHtml) + "</span>" + (if (dogru(isReady)) ("<button class=\"btn-claim ready\" onclick=\"claimQuestReward()\">ÖDÜLÜ AL</button>") else ("<span style=\"font-size:0.8em; opacity:0.5\">Devam Et...</span>")) + "</div></div>"))
+cm(container, "insertAdjacentHTML", "beforeend", rerollHtml(isReady))
+return Yok
+}
 val updateQuestUI_f = Fn { a_ -> updateQuestUI() }
 
 fun rankMissingReq(a0_: Any? = Yok): Any? {
@@ -475,10 +1088,55 @@ return (((!!dogru(n) && kiyas(">=", ob(GAME, "money"), ob(n, "cost"))) && kiyas(
 }
 val rankUpReady_f = Fn { a_ -> rankUpReady() }
 
-fun updateRankUI(): Any? = Ekran.cagir("updateRankUI")
+fun updateRankUI(): Any? {
+var container: Any? = cm(G_document, "getElementById", "rank-info-container")
+var currentRank: Any? = ob(RANKS_DB, ob(GAME, "rank"))
+var nextRank: Any? = ob(RANKS_DB, art(ob(GAME, "rank"), 1.0))
+var html: Any? = ("<div class=\"rank-card\">\n                <span class=\"rank-title\">" + yaz(ob(currentRank, "name")) + "</span>\n                <span class=\"rank-bonus\">+%" + yaz((say(ob(currentRank, "bonus")) * 100.0)) + " Kazanç</span>\n                <p style=\"font-size:0.8em; color:#666;\">" + yaz(ob(currentRank, "desc")) + "</p>\n            </div>")
+if (dogru(nextRank)) {
+var missing: Any? = rankMissingReq(nextRank)
+var canBuy: Any? = ((kiyas(">=", ob(GAME, "money"), ob(nextRank, "cost")) && kiyas(">=", ob(GAME, "xp"), ob(nextRank, "xp"))) && !dogru(missing))
+html = art(html, ("<div style=\"margin-top:10px; border-top:1px dashed #ddd; padding-top:10px;\">\n                    <div style=\"font-weight:800; font-size:0.9em; margin-bottom:5px;\">Sıradaki: " + yaz(ob(nextRank, "name")) + "</div>\n                    <div style=\"font-size:0.85em; color:#555; margin-bottom:5px;\">Gereken: " + yaz(cm(ob(nextRank, "cost"), "toLocaleString", "tr-TR")) + "<svg class=ic><use href=#i-coin></use></svg> / " + yaz(cm(ob(nextRank, "xp"), "toLocaleString", "tr-TR")) + "<svg class=ic><use href=#i-star></use></svg></div>\n                    " + (if (dogru(missing)) ("<div style=\"font-size:0.8em; color:#d32f2f; font-weight:800; margin-bottom:6px;\">Eksik: " + yaz(missing) + "</div>") else "") + "\n                    <button class=\"btn-rankup\" onclick=\"buyRank()\" " + (if (dogru(canBuy)) "" else "disabled") + ">\n                        Rütbe Atla (" + yaz(cm(ob(nextRank, "cost"), "toLocaleString", "tr-TR")) + "<svg class=ic><use href=#i-coin></use></svg>)\n                    </button>\n                </div>"))
+} else {
+html = art(html, ("<div style=\"margin-top:10px; color:#4caf50; font-weight:800;\">Maksimum Rütbe! <svg class=ic><use href=#i-crown></use></svg></div>"))
+}
+ata(container, "innerHTML", html)
+return Yok
+}
 val updateRankUI_f = Fn { a_ -> updateRankUI() }
 
-fun showRankUp(a0_: Any? = Yok): Any? = Ekran.cagir("showRankUp", a0_)
+fun showRankUp(a0_: Any? = Yok): Any? {
+var r: Any? = a0_
+var nb: Any? = Yok
+nb = cm(BUILDINGS_DB, "filter", Fn f39@{ a_ -> 
+var b: Any? = a_.al(0)
+return@f39 (es(ob(b, "rank"), ob(r, "id")) && !dogru(ob(ob(GAME, "producers"), ob(b, "id"))))
+Yok })
+var nx: Any? = ob(RANKS_DB, art(ob(r, "id"), 1.0))
+cm(G_World, "confetti")
+showModal(("<span class=\"rk-b\"><svg class=\"sh\" viewBox=\"0 0 112 104\"><path d=\"M56 3l20 9 22-2 3 21 10 19-13 17-5 21-21 1-16 12-16-12-21-1-5-21L1 50l10-19 3-21 22 2z\" fill=\"#8c46bd\" stroke=\"#ecdcf7\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg>" + yaz(svgI("crown")) + "</span>" + yaz(ob(r, "name")) + " oldun"), ("<div class=\"rk\"><p>Köyde adın artık böyle anılıyor.</p><div class=\"rk-g\">" + yaz(COIN) + "<div><small>Tezgâhta her satış</small><b>%" + yaz(yuvarla((say(ob(r, "bonus")) * 100.0))) + " daha kazançlı</b></div></div>" + (if (dogru(say(ob(nb, "length")))) ("<h4>Artık kurabilirsin</h4><div class=\"lv-n\">" + yaz(cm(cm(nb, "map", Fn f40@{ a_ -> 
+var b: Any? = a_.al(0)
+return@f40 ("<div><span>" + yaz(bimg(ob(b, "id"))) + "</span><b>" + yaz(ob(b, "name")) + "</b></div>")
+Yok }), "join", "")) + "</div>") else "") + "<div class=\"rk-s\">" + yaz(cm(cm(RANKS_DB, "map", Fn f41@{ a_ -> 
+var q: Any? = a_.al(0)
+return@f41 ("<div class=\"" + (if (kiyas("<", ob(q, "id"), ob(r, "id"))) "ok" else (if (es(ob(q, "id"), ob(r, "id"))) "on" else "")) + "\"><i>" + (if (kiyas("<=", ob(q, "id"), ob(r, "id"))) "<svg viewBox=\"0 0 24 24\"><path d=\"M5 13l5 5 9-11\"/></svg>" else "") + "</i>" + yaz(ob(q, "name")) + "</div>")
+Yok }), "join", "")) + "</div>" + (if (dogru(nx)) ("<p class=\"rk-n\">Sıradaki: <b>" + yaz(ob(nx, "name")) + "</b>, " + yaz(fmtN(ob(nx, "cost"))) + yaz(COIN) + " " + yaz(fmtN(ob(nx, "xp"))) + yaz(svgI("star")) + "</p>") else "") + "</div>"), diz(nes("text", "Devam et", "bg", "#35a04c")))
+var fill: Any? = Yok
+fill = Fn f42@{ a_ -> 
+var e: Any? = cm(G_document, "querySelector", "#modal-msg img[data-b]")
+if (!dogru(e)) {
+return@f42 Yok
+}
+val p43: Any? = cm(ob(ob(e, "dataset"), "b"), "split", "|")
+var id: Any? = sira(p43, 0)
+var k: Any? = sira(p43, 1)
+ata(e, "src", veya(ob(BIMG, k)) { ata(BIMG, k, cm(G_World, "buildShot", id)) })
+cm(e, "removeAttribute", "data-b")
+sonra(fill, 40.0)
+Yok }
+sonra(fill, 60.0)
+return Yok
+}
 val showRankUp_f = Fn { a_ -> showRankUp(a_.al(0)) }
 
 fun buyRank(): Any? {
@@ -516,944 +1174,39 @@ return Yok
 }
 val buyRank_f = Fn { a_ -> buyRank() }
 
-fun createInventoryUI(): Any? = Ekran.cagir("createInventoryUI")
+fun createInventoryUI(): Any? {
+var track: Any? = cm(G_document, "getElementById", "inventory-track")
+ata(track, "innerHTML", "")
+var ORD: Any? = diz("seed", "strawberry", "dag", "beyaz", "altin", "balik", "tavuk")
+val d44l = yinele(diz(Yay(ORD), Yay(cm(genel("Object.keys", ob(GAME, "inventory")), "filter", Fn f45@{ a_ -> 
+var k: Any? = a_.al(0)
+return@f45 !dogru(cm(ORD, "includes", k))
+Yok }))))
+d44@ for (e44 in d44l) {
+var key: Any? = e44
+if (es(key, "tool")) {
+continue@d44
+}
+var info: Any? = ob(ITEMS_INFO, key)
+if (!dogru(info)) {
+continue@d44
+}
+var div: Any? = cm(G_document, "createElement", "div")
+ata(div, "className", "inv-item")
+ata(div, "innerHTML", ("<span class=\"inv-icon\">" + yaz(ob(info, "icon")) + "</span><b class=\"inv-count\" id=\"inv-" + yaz(key) + "\">0</b><small>" + yaz(ob(info, "name")) + "</small>"))
+ata(ob(div, "style"), "display", "none")
+cm(track, "appendChild", div)
+}
+return Yok
+}
 val createInventoryUI_f = Fn { a_ -> createInventoryUI() }
 
-fun toggleBag(a0_: Any? = Yok): Any? = Ekran.cagir("toggleBag", a0_)
+fun toggleBag(a0_: Any? = Yok): Any? {
+var on: Any? = a0_
+var e: Any? = cm(G_document, "getElementById", "bag")
+var o: Any? = cm(ob(e, "classList"), "toggle", "open", on)
+cm(ob(cm(G_document, "getElementById", "seed-pop"), "classList"), "remove", "open")
+playSystemBeep("click")
+return o
+}
 val toggleBag_f = Fn { a_ -> toggleBag(a_.al(0)) }
-
-fun bagTo(a0_: Any? = Yok): Any? = Ekran.cagir("bagTo", a0_)
-val bagTo_f = Fn { a_ -> bagTo(a_.al(0)) }
-
-fun scrollInv(a0_: Any? = Yok): Any? = Ekran.cagir("scrollInv", a0_)
-val scrollInv_f = Fn { a_ -> scrollInv(a_.al(0)) }
-
-fun showGlobalTooltip(a0_: Any? = Yok, a1_: Any? = Yok): Any? = Ekran.cagir("showGlobalTooltip", a0_, a1_)
-val showGlobalTooltip_f = Fn { a_ -> showGlobalTooltip(a_.al(0), a_.al(1)) }
-
-fun updateUI(): Any? = Ekran.cagir("updateUI")
-val updateUI_f = Fn { a_ -> updateUI() }
-
-fun renderPanels(): Any? = Ekran.cagir("renderPanels")
-val renderPanels_f = Fn { a_ -> renderPanels() }
-
-fun flushUI(): Any? = Ekran.cagir("flushUI")
-val flushUI_f = Fn { a_ -> flushUI() }
-
-fun getMaxLand(): Any? {
-if (es(turu(ob(GAME, "landRights")), "undefined")) {
-return 1.0
-}
-return ob(GAME, "landRights")
-}
-val getMaxLand_f = Fn { a_ -> getMaxLand() }
-
-fun checkAndBuyLandRight(): Any? {
-var minLand: Any? = 5.0
-var maxLand: Any? = 100.0
-var targetXP: Any? = 420000.0
-var calculatedLimit: Any? = 5.0
-run {
-var lands: Any? = 10.0
-d12@ while (kiyas("<=", lands, maxLand)) {
-var xpRequired: Any? = kotlin.math.floor((say(targetXP) * us(((say(lands) - 5.0) / 95.0), 2.0)))
-if (kiyas(">=", ob(GAME, "xp"), xpRequired)) {
-calculatedLimit = lands
-} else {
-break@d12
-}
-lands = art(lands, 5.0)
-}
-}
-if (es(turu(ob(GAME, "landRights")), "undefined")) {
-ata(GAME, "landRights", 5.0)
-}
-if (kiyas(">", calculatedLimit, ob(GAME, "landRights"))) {
-ata(GAME, "landRights", calculatedLimit)
-}
-updateUI()
-return Yok
-}
-val checkAndBuyLandRight_f = Fn { a_ -> checkAndBuyLandRight() }
-
-fun toggleBuyMenu(): Any? = Ekran.cagir("toggleBuyMenu")
-val toggleBuyMenu_f = Fn { a_ -> toggleBuyMenu() }
-
-fun setBuyMode(a0_: Any? = Yok): Any? = Ekran.cagir("setBuyMode", a0_)
-val setBuyMode_f = Fn { a_ -> setBuyMode(a_.al(0)) }
-
-fun actBtn(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var l: Any? = a0_
-var p: Any? = a1_
-return ("<span class=bl>" + yaz(l) + "</span><span class=bp>" + yaz(p) + "</span>")
-}
-val actBtn_f = Fn { a_ -> actBtn(a_.al(0), a_.al(1)) }
-
-fun fmtN(a0_: Any? = Yok): Any? {
-var n: Any? = a0_
-n = yuvarla(say(n))
-if ((say(n) >= 1000000.0)) {
-return (yaz(cm(cm((say(n) / 1000000.0), "toFixed", 1.0), "replace", ".0", "")) + "M")
-}
-if ((say(n) >= 10000.0)) {
-return (yaz(cm(cm((say(n) / 1000.0), "toFixed", 1.0), "replace", ".0", "")) + "K")
-}
-return yaz(n)
-}
-val fmtN_f = Fn { a_ -> fmtN(a_.al(0)) }
-
-fun updateButtonStates(): Any? = Ekran.cagir("updateButtonStates")
-val updateButtonStates_f = Fn { a_ -> updateButtonStates() }
-
-fun checkNotifications(): Any? {
-var canDeliver: Any? = stallNote()
-toggleNotify("nav-orders", canDeliver)
-toggleNotify("nav-skills", ve(!!dogru(ob(GAME, "sk"))) { cm(SK12, "some", Fn f13@{ a_ -> 
-var n: Any? = a_.al(0)
-return@f13 es(skState(n), "can")
-Yok }) })
-var canBuild: Any? = false
-cm(BUILDINGS_DB, "forEach", Fn f14@{ a_ -> 
-var b: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-var locked: Any? = ((say(i) > 0.0) && (!dogru(ob(ob(GAME, "producers"), ob(ob(BUILDINGS_DB, (say(i) - 1.0)), "id"))) || (say(ob(ob(ob(GAME, "producers"), ob(ob(BUILDINGS_DB, (say(i) - 1.0)), "id")), "level")) < 5.0)))
-if ((((!dogru(ob(ob(GAME, "producers"), ob(b, "id"))) && !dogru(locked)) && kiyas(">=", ob(GAME, "money"), ob(b, "cost"))) && kiyas(">=", ob(GAME, "xp"), ob(b, "xp")))) {
-canBuild = true
-}
-Yok })
-toggleNotify("money-container", rankUpReady())
-toggleNotify("nav-prod", veya(canBuild) { cm(genel("Object.values", ob(GAME, "producers")), "some", Fn f15@{ a_ -> 
-var d: Any? = a_.al(0)
-return@f15 (say(ob(d, "storage")) > 0.0)
-Yok }) })
-return Yok
-}
-val checkNotifications_f = Fn { a_ -> checkNotifications() }
-
-fun toggleNotify(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var id: Any? = a0_
-var active: Any? = a1_
-cm(G_World, "notify", id, !!dogru(active))
-var el: Any? = cm(G_document, "getElementById", id)
-if (dogru(el)) {
-cm(ob(el, "classList"), "toggle", "notify", !!dogru(active))
-}
-return Yok
-}
-val toggleNotify_f = Fn { a_ -> toggleNotify(a_.al(0), a_.al(1)) }
-
-fun buyLand(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var cx: Any? = a0_
-var cz: Any? = a1_
-var maxLand: Any? = getMaxLand()
-if ((kiyas("<", ob(GAME, "totalCells"), maxLand) && kiyas(">=", ob(GAME, "money"), landCost))) {
-playSystemBeep("coin")
-addMoney((-say(landCost)))
-landCost = kotlin.math.floor((say(landCost) * 1.08))
-var idx: Any? = ob(GAME, "totalCells")
-ata(ob(GAME, "farm"), idx, nes("state", 1.0, "timestamp", simdi(), "hazard", "weed", "cx", cx, "cz", cz))
-arttir(GAME, "totalCells", 1.0, false)
-cm(G_World, "addTile", idx)
-trackQuest("own_land", 1.0)
-if (!dogru(ob(ob(GAME, "flags"), "shownLandWarning"))) {
-cm(G_World, "cancelPlace")
-showModal("Yeni Arazi", "Temizlemeyi unutma!", diz(nes("text", "Tamam", "bg", "#4caf50")))
-ata(ob(GAME, "flags"), "shownLandWarning", true)
-}
-updateUI()
-saveGame()
-} else {
-playSystemBeep("error")
-if (kiyas(">=", ob(GAME, "totalCells"), maxLand)) {
-showLandLimitInfo()
-}
-}
-return Yok
-}
-val buyLand_f = Fn { a_ -> buyLand(a_.al(0), a_.al(1)) }
-
-fun landYield(): Any? {
-return art((1.0 + say(ob(cm(diz(4.0, 6.0, 8.0), "filter", Fn f16@{ a_ -> 
-var l: Any? = a_.al(0)
-return@f16 kiyas(">=", ob(GAME, "areaLvl"), l)
-Yok }), "length"))), getSkillLevel("harvest_boost"))
-}
-val landYield_f = Fn { a_ -> landYield() }
-
-fun seedCap(): Any? {
-return enb(40.0, (say(ob(GAME, "totalCells")) * 3.0))
-}
-val seedCap_f = Fn { a_ -> seedCap() }
-
-fun sikOn(): Any? {
-return (say(ob(ob(GAME, "inventory"), "seed")) >= enb(20.0, (say(ob(GAME, "totalCells")) * 1.5)))
-}
-val sikOn_f = Fn { a_ -> sikOn() }
-
-fun seedBack(): Any? {
-return kotlin.math.floor((((say(ob(ob(GAME, "inventory"), "seed")) - say(seedCap())) * say(getSeedCost(1.0))) / 2.0))
-}
-val seedBack_f = Fn { a_ -> seedBack() }
-
-fun sellSeeds(): Any? {
-if (kiyas("<=", ob(ob(GAME, "inventory"), "seed"), seedCap())) {
-return Yok
-}
-var m: Any? = seedBack()
-ata(ob(GAME, "inventory"), "seed", seedCap())
-addMoney(m)
-playSystemBeep("coin")
-toast(("<b>Fazla tohum satıldı</b>+" + yaz(fmtN(m)) + " altın"))
-updateUI()
-saveGame()
-return Yok
-}
-val sellSeeds_f = Fn { a_ -> sellSeeds() }
-
-fun buySeed(a0_: Any? = Yok): Any? {
-var forceOne: Any? = (if (a0_ === Yok) false else a0_)
-var singleCost: Any? = getSeedCost(1.0)
-var amount: Any? = 0.0
-if (dogru(forceOne)) {
-amount = 1.0
-} else {
-if (es(ob(GAME, "buyMode"), "max")) {
-amount = kotlin.math.floor((say(ob(GAME, "money")) / say(singleCost)))
-} else {
-amount = tamSayi(ob(GAME, "buyMode"))
-}
-}
-if (!dogru(forceOne)) {
-amount = enk(say(amount), (say(seedCap()) - say(veya(ob(ob(GAME, "inventory"), "seed")) { 0.0 })))
-}
-if ((say(amount) <= 0.0)) {
-if (!dogru(forceOne)) {
-playSystemBeep("error")
-}
-return Yok
-}
-var totalCost: Any? = (say(singleCost) * say(amount))
-if (kiyas(">=", ob(GAME, "money"), totalCost)) {
-playSystemBeep("coin")
-addMoney((-say(totalCost)))
-if (!dogru(ob(ob(GAME, "inventory"), "seed"))) {
-ata(ob(GAME, "inventory"), "seed", 0.0)
-}
-ata(ob(GAME, "inventory"), "seed", art(ob(ob(GAME, "inventory"), "seed"), amount))
-trackQuest("spend", totalCost)
-updateUI()
-} else {
-playSystemBeep("error")
-}
-return Yok
-}
-val buySeed_f = Fn { a_ -> buySeed(a_.al(0)) }
-
-fun addMoney(a0_: Any? = Yok): Any? {
-var v: Any? = a0_
-ata(GAME, "money", art(ob(GAME, "money"), v))
-if ((say(v) > 0.0)) {
-trackQuest("money_gained", v)
-}
-updateUI()
-return Yok
-}
-val addMoney_f = Fn { a_ -> addMoney(a_.al(0)) }
-
-fun addXP(a0_: Any? = Yok): Any? {
-var v: Any? = a0_
-if ((say(getSkillLevel("xp1")) > 0.0)) {
-v = art(v, 1.0)
-}
-run {
-var xl: Any? = getSkillLevel("xp_boost")
-if (((say(xl) > 0.0) && (say(v) > 0.0))) {
-v = kotlin.math.ceil((say(v) * (1.0 + (0.015 * say(xl)))))
-}
-if ((dogru(seferOn("konya")) && (say(v) > 0.0))) {
-v = kotlin.math.ceil((say(v) * 1.1))
-}
-if ((dogru(perkOn("aylin")) && (say(v) > 0.0))) {
-v = kotlin.math.ceil((say(v) * 1.03))
-}
-}
-ata(GAME, "xp", art(ob(GAME, "xp"), v))
-trackQuest("xp_gained", v)
-checkAndBuyLandRight()
-updateUI()
-return Yok
-}
-val addXP_f = Fn { a_ -> addXP(a_.al(0)) }
-
-fun plantAll(): Any? {
-playSystemBeep("click")
-run {
-var kd: Any? = checkKind()
-if (dogru(kd)) {
-var n: Any? = 0.0
-cm(ob(GAME, "farm"), "forEach", Fn f17@{ a_ -> 
-var t: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-if ((es(ob(t, "state"), 2.0) && (say(ob(ob(GAME, "seeds"), kd)) > 0.0))) {
-arttir(ob(GAME, "seeds"), kd, -1.0, false)
-plantSeed(i, kd)
-n = say(n) + 1.0
-}
-Yok })
-updateUI()
-if (dogru(n)) {
-return Yok
-}
-}
-}
-var emptyCount: Any? = 0.0
-cm(ob(GAME, "farm"), "forEach", Fn f18@{ a_ -> 
-var t: Any? = a_.al(0)
-if (es(ob(t, "state"), 2.0)) {
-emptyCount = say(emptyCount) + 1.0
-}
-Yok })
-if (es(emptyCount, 0.0)) {
-return showModal("Boş Yok", "Ekilecek alan yok.")
-}
-if (kiyas(">=", ob(ob(GAME, "inventory"), "seed"), emptyCount)) {
-run {
-var used: Any? = 0.0
-var sv: Any? = (0.02 * say(getSkillLevel("seed_saver")))
-run {
-var k: Any? = 0.0
-d19@ while (kiyas("<", k, emptyCount)) {
-if ((rastgele() >= say(sv))) {
-used = say(used) + 1.0
-}
-k = say(k) + 1.0
-}
-}
-ata(ob(GAME, "inventory"), "seed", say(ob(ob(GAME, "inventory"), "seed")) - (say(used)))
-}
-cm(ob(GAME, "farm"), "forEach", Fn f20@{ a_ -> 
-var t: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-if (es(ob(t, "state"), 2.0)) {
-plantSeed(i)
-}
-Yok })
-updateUI()
-} else {
-var needed: Any? = (say(emptyCount) - say(ob(ob(GAME, "inventory"), "seed")))
-var cost: Any? = getSeedCost(needed)
-if (kiyas(">=", ob(GAME, "money"), cost)) {
-showModal("Tohum Yetersiz", ("Hepsini ekmek için " + yaz(needed) + " tohum eksik.<br>Eksikleri güncel fiyattan (<b>" + yaz(cost) + "<svg class=ic><use href=#i-coin></use></svg></b>) alıp ekelim mi?"), diz(nes("text", ("Al ve Ek (-" + yaz(cost) + "<svg class=ic><use href=#i-coin></use></svg>)"), "bg", "#4caf50", "fn", Fn f21@{ a_ -> 
-addMoney((-say(cost)))
-ata(ob(GAME, "inventory"), "seed", art(ob(ob(GAME, "inventory"), "seed"), needed))
-trackQuest("spend", cost)
-plantAll()
-Yok }), nes("text", "İptal", "bg", "#f44336")))
-} else {
-showModal("Yetersiz", ("Hepsini ekmek için " + yaz(needed) + " tohum eksik ve paran yetmiyor. (Gereken: " + yaz(cost) + "<svg class=ic><use href=#i-coin></use></svg>)"))
-}
-}
-return Yok
-}
-val plantAll_f = Fn { a_ -> plantAll() }
-
-fun harvestAll(): Any? {
-playSystemBeep("click")
-var count: Any? = 0.0
-cm(ob(GAME, "farm"), "forEach", Fn f22@{ a_ -> 
-var t: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-if (es(ob(t, "state"), 4.0)) {
-handleCellClick(i, cm(G_World, "cell", i))
-count = say(count) + 1.0
-}
-Yok })
-if (es(count, 0.0)) {
-showModal("Hasat Yok", "Toplanacak çilek yok.")
-}
-return Yok
-}
-val harvestAll_f = Fn { a_ -> harvestAll() }
-
-fun cleanAll(): Any? {
-playSystemBeep("click")
-var weeds: Any? = diz()
-cm(ob(GAME, "farm"), "forEach", Fn f23@{ a_ -> 
-var t: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-if (es(ob(t, "state"), 1.0)) {
-cm(weeds, "push", i)
-}
-Yok })
-if (es(say(ob(weeds, "length")), 0.0)) {
-return showModal("Tertemiz", "Temizlenecek ot yok.")
-}
-var instant: Any? = say(ob(weeds, "length"))
-var manual: Any? = (say(ob(weeds, "length")) - say(instant))
-if ((say(instant) > 0.0)) {
-run {
-var i: Any? = 0.0
-d24@ while (kiyas("<", i, instant)) {
-var idx: Any? = ob(weeds, i)
-var reward: Any? = nes("money", 5.0, "xp", 2.0)
-if (es(turu(getCleanReward_f), "function")) {
-reward = getCleanReward()
-}
-addXP(ob(reward, "xp"))
-addMoney(ob(reward, "money"))
-trackQuest("clean_land", 1.0)
-setTileState(idx, 2.0)
-i = say(i) + 1.0
-}
-}
-}
-if ((say(manual) > 0.0)) {
-run {
-var i: Any? = instant
-d25@ while ((say(i) < say(ob(weeds, "length")))) {
-manualClean(ob(weeds, i))
-i = say(i) + 1.0
-}
-}
-if (!dogru(ob(ob(GAME, "flags"), "cleanWarned"))) {
-showModal("Bilgi", ("" + yaz(instant) + " yer aletle temizlendi, kalan " + yaz(manual) + " yer için işçiler çalışıyor (elle temizlik)."), diz(nes("text", "Tamam", "bg", "#4caf50")))
-ata(ob(GAME, "flags"), "cleanWarned", true)
-}
-}
-updateUI()
-return Yok
-}
-val cleanAll_f = Fn { a_ -> cleanAll() }
-
-fun setupNative(): Any? = Ekran.cagir("setupNative")
-val setupNative_f = Fn { a_ -> setupNative() }
-
-fun holdRepeat(a0_: Any? = Yok, a1_: Any? = Yok, a2_: Any? = Yok, a3_: Any? = Yok): Any? = Ekran.cagir("holdRepeat", a0_, a1_, a2_, a3_)
-val holdRepeat_f = Fn { a_ -> holdRepeat(a_.al(0), a_.al(1), a_.al(2), a_.al(3)) }
-
-fun setupMerchantHold(): Any? = Ekran.cagir("setupMerchantHold")
-val setupMerchantHold_f = Fn { a_ -> setupMerchantHold() }
-
-fun setupHoldControls(): Any? = Ekran.cagir("setupHoldControls")
-val setupHoldControls_f = Fn { a_ -> setupHoldControls() }
-
-fun createCell(a0_: Any? = Yok): Any? {
-var index: Any? = a0_
-cm(G_World, "tile", index)
-return Yok
-}
-val createCell_f = Fn { a_ -> createCell(a_.al(0)) }
-
-fun updateCellVisual(a0_: Any? = Yok): Any? {
-var cell: Any? = a0_
-cm(G_World, "tile", say(ob(ob(cell, "dataset"), "index")))
-return Yok
-}
-val updateCellVisual_f = Fn { a_ -> updateCellVisual(a_.al(0)) }
-
-fun handleCellClick(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var index: Any? = a0_
-var div: Any? = a1_
-if (es(ob(GAME, "tutorialStep"), 6.0)) {
-return Yok
-}
-if ((!dogru(helperMode) && (dogru(cm(ob(cm(G_document, "getElementById", "money-dropdown"), "classList"), "contains", "visible")) || dogru(cm(ob(cm(G_document, "getElementById", "quest-dropdown"), "classList"), "contains", "visible"))))) {
-return Yok
-}
-if ((!dogru(helperMode) && dogru(cm(G_document, "querySelector", ".header-dropdown.visible")))) {
-return Yok
-}
-var tile: Any? = ob(ob(GAME, "farm"), index)
-if (es(ob(tile, "state"), 1.0)) {
-run {
-playSystemBeep("normal")
-var reward: Any? = nes("money", 5.0, "xp", 2.0)
-if (es(turu(getCleanReward_f), "function")) {
-reward = getCleanReward()
-}
-addXP(ob(reward, "xp"))
-addMoney(ob(reward, "money"))
-trackQuest("clean_land", 1.0)
-setTileState(index, 2.0)
-if (es(ob(GAME, "tutorialStep"), 1.0)) {
-ata(GAME, "tutorialStep", 2.0)
-updateTutorial()
-}
-}
-} else {
-if (es(ob(tile, "state"), 2.0)) {
-if ((!dogru(ob(GAME, "tutorialStep")) || (say(ob(GAME, "tutorialStep")) > 7.0))) {
-var kd: Any? = checkKind()
-if (dogru(kd)) {
-playSystemBeep("normal")
-arttir(ob(GAME, "seeds"), kd, -1.0, false)
-plantSeed(index, kd)
-updateUI()
-return Yok
-}
-}
-if ((say(ob(ob(GAME, "inventory"), "seed")) > 0.0)) {
-playSystemBeep("normal")
-if ((rastgele() < say(art((0.02 * say(getSkillLevel("seed_saver"))), (if (dogru(curHelper)) eff(curHelper, "tohum") else 0.0))))) {
-floatAt(div, "Tohum kurtarıldı")
-} else {
-arttir(ob(GAME, "inventory"), "seed", -1.0, false)
-}
-run {
-var sk: Any? = ve(sikOn()) { !((say(ob(GAME, "tutorialStep")) >= 1.0) && (say(ob(GAME, "tutorialStep")) <= 7.0)) }
-plantSeed(index)
-if (dogru(sk)) {
-arttir(ob(GAME, "inventory"), "seed", -1.0, false)
-ata(tile, "sik", 1.0)
-}
-}
-if ((es(ob(GAME, "tutorialStep"), 0.0) || es(ob(GAME, "tutorialStep"), 5.0))) {
-trackQuest("plant_seed", 1.0)
-}
-updateUI()
-if (es(ob(GAME, "tutorialStep"), 5.0)) {
-ata(GAME, "tutorialStep", 6.0)
-updateTutorial()
-}
-} else {
-var c: Any? = getSeedCost(1.0)
-if (dogru(helperMode)) {
-if (((!es(curHelper, "ekici")) || (say(ob(GAME, "money")) < (say(c) * 5.0)))) {
-return Yok
-}
-addMoney((-say(c)))
-plantSeed(index)
-updateUI()
-return Yok
-}
-if (kiyas("<", ob(GAME, "money"), c)) {
-playSystemBeep("error")
-floatAt(div, "Tohum için altın yetmiyor")
-} else {
-buySeed(true)
-arttir(ob(GAME, "inventory"), "seed", -1.0, false)
-floatAt(div, ("-" + yaz(c) + " altın"))
-plantSeed(index)
-updateUI()
-if (es(ob(GAME, "tutorialStep"), 5.0)) {
-ata(GAME, "tutorialStep", 6.0)
-updateTutorial()
-}
-}
-}
-} else {
-if (es(ob(tile, "state"), 4.0)) {
-if (es(ob(GAME, "tutorialStep"), 4.0)) {
-return showModal("Ödül", "Önce görev ödülünü al!")
-}
-var bonus: Any? = 0.0
-var hLvl: Any? = getSkillLevel("harvest_boost")
-bonus = (say(landYield()) - 1.0)
-comboHit(div)
-var got: Any? = art(1.0, bonus)
-if ((!dogru(helperMode) && dogru(getSkillLevel("el2")))) {
-got = art(got, 2.0)
-bonus = art(bonus, 2.0)
-}
-if (dogru(ob(tile, "sik"))) {
-got = say(got) + 1.0
-bonus = say(bonus) + 1.0
-sil(tile, "sik")
-}
-if ((dogru(curHelper) && dogru(roll(curHelper, "bereket")))) {
-got = say(got) + 1.0
-}
-if ((rastgele() < (0.015 * say(getSkillLevel("lucky_harvest"))))) {
-got = say(got) * (2.0)
-floatAt(div, "Şanslı! x2")
-}
-if ((dogru(cm(G_World, "nearItem", "kovan", index)) && (rastgele() < 0.15))) {
-got = art(got, 1.0)
-floatAt(div, "Arılar: +1")
-}
-run {
-var kd: Any? = ob(tile, "kind")
-festWeigh(kd, div)
-if (dogru(kd)) {
-var fav: Any? = es(ob(ob(KINDS, kd), "mevsim"), seasonIdx())
-var n: Any? = art(art((1.0 + (if (dogru(fav)) 1.0 else 0.0)), getSkillLevel("kind2")), (if ((rastgele() < (0.015 * say(getSkillLevel("lucky_harvest"))))) 1.0 else 0.0))
-ata(ob(GAME, "inventory"), kd, art(ob(ob(GAME, "inventory"), kd), n))
-run { val o26 = ob(GAME, "stats"); val o26k: Any? = ("k_" + yaz(kd)); ata(o26, o26k, art(ob(o26, o26k), n)) }
-flyBerry(div, kd)
-if ((say(n) > 1.0)) {
-floatAt(div, ("+" + yaz(n)))
-}
-bonus = 0.0
-ata(tile, "kind", null)
-} else {
-ata(ob(GAME, "inventory"), "strawberry", art(ob(ob(GAME, "inventory"), "strawberry"), got))
-flyBerry(div)
-}
-}
-run {
-var hg: Any? = getSkillLevel("harvest_gold")
-if ((say(hg) > 0.0)) {
-addMoney(enb(1.0, yuvarla(((say(marketBase()) * 0.015) * say(hg)))))
-}
-}
-addXP((if (dogru(curHelper)) yuvarla(((5.0 * say(art(1.0, eff(curHelper, "merak")))) + (rastgele() * 0.49))) else 5.0))
-arttir(GAME, "harvestCount", 1.0, false)
-if (!dogru(helperMode)) {
-jobHit("el")
-raceHit("el")
-}
-trackQuest("harvest_strawberry", 1.0)
-setTileState(index, 2.0)
-if (es(ob(GAME, "tutorialStep"), 7.0)) {
-ata(GAME, "tutorialStep", 0.0)
-ata(GAME, "activeQuest", null)
-ata(GAME, "fixedQuestIndex", enb(1.0, say(ob(GAME, "fixedQuestIndex"))))
-generateNewQuest()
-renderQuestLine()
-saveGame()
-showModal("Harika! ", "Temelleri öğrendin. Artık görevleri takip ederek çiftliğini büyütebilirsin! <p>Unutma ekilmeyen arazilerde <b>zararlılar</b> oluşur.</p>", diz(nes("text", "Tamam", "bg", "#2196f3", "timer", 3.0, "fn", Fn f27@{ a_ -> 
-showWorldTips()
-Yok })))
-updateTutorial()
-}
-if ((say(bonus) > 0.0)) {
-var floatTxt: Any? = cm(G_document, "createElement", "div")
-ata(floatTxt, "className", "float-harvest-text")
-ata(floatTxt, "innerHTML", ("+" + yaz(art(1.0, bonus)) + "<svg class=ic><use href=#i-strawberry></use></svg>"))
-ata(ob(floatTxt, "style"), "left", (yaz(ob(cm(div, "getBoundingClientRect"), "left")) + "px"))
-ata(ob(floatTxt, "style"), "top", (yaz(ob(cm(div, "getBoundingClientRect"), "top")) + "px"))
-cm(ob(G_document, "body"), "appendChild", floatTxt)
-sonra(Fn f28@{ a_ -> 
-return@f28 cm(floatTxt, "remove")
-Yok }, 1500.0)
-}
-}
-}
-}
-return Yok
-}
-val handleCellClick_f = Fn { a_ -> handleCellClick(a_.al(0), a_.al(1)) }
-
-fun floatAt(a0_: Any? = Yok, a1_: Any? = Yok): Any? = Ekran.cagir("floatAt", a0_, a1_)
-val floatAt_f = Fn { a_ -> floatAt(a_.al(0), a_.al(1)) }
-
-fun setTileState(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var index: Any? = a0_
-var state: Any? = a1_
-ata(ob(ob(GAME, "farm"), index), "state", state)
-ata(ob(ob(GAME, "farm"), index), "timestamp", simdi())
-updateCellVisual(cm(G_World, "cell", index))
-return Yok
-}
-val setTileState_f = Fn { a_ -> setTileState(a_.al(0), a_.al(1)) }
-
-fun plantSeed(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var index: Any? = a0_
-var kind: Any? = a1_
-ata(ob(ob(GAME, "farm"), index), "kind", veya(kind) { null })
-setTileState(index, 3.0)
-var time: Any? = ata(ob(ob(GAME, "farm"), index), "grow", growMs(index))
-trackQuest("plant_seed", 1.0)
-sonra(Fn f29@{ a_ -> 
-if (es(ob(ob(ob(GAME, "farm"), index), "state"), 3.0)) {
-setTileState(index, 4.0)
-}
-Yok }, time)
-return Yok
-}
-val plantSeed_f = Fn { a_ -> plantSeed(a_.al(0), a_.al(1)) }
-
-fun checkAllBuildingsMaxed(): Any? {
-var allBuildingsMaxLevel: Any? = true
-var missingBuilding: Any? = null
-d30@ for (e30 in yinele(BUILDINGS_DB)) {
-var building: Any? = e30
-var data: Any? = ob(ob(GAME, "producers"), ob(building, "id"))
-if (!dogru(data)) {
-allBuildingsMaxLevel = false
-missingBuilding = ("" + yaz(ob(building, "name")) + " (Henüz İnşa Edilmemiş)")
-break@d30
-} else {
-if ((say(ob(data, "level")) < 10.0)) {
-allBuildingsMaxLevel = false
-missingBuilding = ("" + yaz(ob(building, "name")) + " (Sv. " + yaz(ob(data, "level")) + "/10)")
-break@d30
-}
-}
-}
-return nes("isMaxed", allBuildingsMaxLevel, "missingBuilding", missingBuilding)
-}
-val checkAllBuildingsMaxed_f = Fn { a_ -> checkAllBuildingsMaxed() }
-
-fun manualClean(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var index: Any? = a0_
-var isResume: Any? = (if (a1_ === Yok) false else a1_)
-var totalDuration: Any? = 12.0
-var lvl: Any? = getSkillLevel("clean")
-if ((say(lvl) > 0.0)) {
-totalDuration = enb(2.0, (12.0 - (say(lvl) * 2.0)))
-}
-if (!dogru(isResume)) {
-ata(ob(ob(GAME, "farm"), index), "state", 5.0)
-ata(ob(ob(GAME, "farm"), index), "cleanEnd", (simdi() + (say(totalDuration) * 1000.0)))
-createCell(index)
-saveGame()
-} else {
-if (!dogru(ob(ob(ob(GAME, "farm"), index), "cleanEnd"))) {
-ata(ob(ob(GAME, "farm"), index), "cleanEnd", (simdi() + (say(totalDuration) * 1000.0)))
-}
-}
-var now: Any? = simdi()
-var remainingMs: Any? = (say(ob(ob(ob(GAME, "farm"), index), "cleanEnd")) - say(now))
-var remainingSeconds: Any? = kotlin.math.ceil((say(remainingMs) / 1000.0))
-var timerEl: Any? = cm(G_document, "getElementById", ("timer-" + yaz(index)))
-if (dogru(timerEl)) {
-ata(timerEl, "textContent", (if ((say(remainingSeconds) > 0.0)) remainingSeconds else 0.0))
-}
-if ((say(remainingSeconds) <= 0.0)) {
-finishCleaning(index)
-return Yok
-}
-var intv: Any? = Yok
-intv = surekli(Fn f31@{ a_ -> 
-var currentNow: Any? = simdi()
-var leftMs: Any? = (say(ob(ob(ob(GAME, "farm"), index), "cleanEnd")) - say(currentNow))
-var leftSec: Any? = kotlin.math.ceil((say(leftMs) / 1000.0))
-var te: Any? = cm(G_document, "getElementById", ("timer-" + yaz(index)))
-if (dogru(te)) {
-ata(te, "textContent", leftSec)
-}
-if ((say(leftSec) <= 0.0)) {
-iptal(intv)
-finishCleaning(index)
-}
-Yok }, 1000.0)
-return Yok
-}
-val manualClean_f = Fn { a_ -> manualClean(a_.al(0), a_.al(1)) }
-
-fun finishCleaning(a0_: Any? = Yok): Any? {
-var index: Any? = a0_
-if (es(ob(ob(ob(GAME, "farm"), index), "state"), 5.0)) {
-var reward: Any? = (if (es(turu(getCleanReward_f), "function")) getCleanReward() else nes("money", 5.0, "xp", 2.0))
-addXP(ob(reward, "xp"))
-addMoney(ob(reward, "money"))
-trackQuest("clean_land", 1.0)
-setTileState(index, 2.0)
-sil(ob(ob(GAME, "farm"), index), "cleanEnd")
-if (es(ob(GAME, "tutorialStep"), 1.0)) {
-ata(GAME, "tutorialStep", 2.0)
-updateTutorial()
-}
-saveGame()
-updateUI()
-}
-return Yok
-}
-val finishCleaning_f = Fn { a_ -> finishCleaning(a_.al(0)) }
-
-fun checkWeeds(): Any? {
-if (es(seasonIdx(), 3.0)) {
-return Yok
-}
-var now: Any? = simdi()
-var limit: Any? = 20000.0
-var lvl: Any? = getSkillLevel("auto_clean")
-if ((say(lvl) > 0.0)) {
-limit = art(limit, (say(lvl) * 25000.0))
-}
-cm(ob(GAME, "farm"), "forEach", Fn f32@{ a_ -> 
-var t: Any? = a_.al(0)
-var i: Any? = a_.al(1)
-if ((es(ob(t, "state"), 2.0) && ((say(now) - say(ob(t, "timestamp"))) > say(limit)))) {
-if ((rastgele() < 0.6)) {
-var hazards: Any? = diz("weed", "lizard", "snake", "mosquito")
-ata(ob(ob(GAME, "farm"), i), "hazard", ob(hazards, kotlin.math.floor((rastgele() * say(ob(hazards, "length"))))))
-setTileState(i, 1.0)
-}
-}
-Yok })
-return Yok
-}
-val checkWeeds_f = Fn { a_ -> checkWeeds() }
-
-fun getSeedCost(a0_: Any? = Yok): Any? {
-var amount: Any? = (if (a0_ === Yok) 1.0 else a0_)
-var cells: Any? = veya(ob(GAME, "totalCells")) { 1.0 }
-return (enb(3.0, kotlin.math.floor((enk(120.0, (10.0 + kotlin.math.floor((say(cells) * 0.5)))) * (1.0 - (0.015 * say(getSkillLevel("cheap_seed"))))))) * say(amount))
-}
-val getSeedCost_f = Fn { a_ -> getSeedCost(a_.al(0)) }
-
-fun marketBase(): Any? {
-return (20.0 + (2.0 * enb(1.0, say(veya(ob(GAME, "totalCells")) { 1.0 }))))
-}
-val marketBase_f = Fn { a_ -> marketBase() }
-
-fun strawScale(): Any? {
-return (1.0 + ((2.75 * (enk(100.0, enb(5.0, say(veya(ob(GAME, "totalCells")) { 1.0 }))) - 5.0)) / 95.0))
-}
-val strawScale_f = Fn { a_ -> strawScale() }
-
-fun refreshValueMult(): Any? {
-d33@ for (e33 in yinele(BUILDINGS_DB)) {
-var b: Any? = e33
-var v: Any? = 0.0
-d34@ for (e34 in anahtarlar(ob(b, "baseRecipe"))) {
-var k: Any? = e34
-var amt: Any? = ob(ob(b, "baseRecipe"), k)
-if (es(k, "strawberry")) {
-amt = yuvarla((say(amt) * say(strawScale())))
-}
-v = art(v, (say(amt) * say(ob(VALUE_MULT, k))))
-}
-ata(VALUE_MULT, ob(b, "product"), ((1.35 * say(v)) / say(ob(b, "output"))))
-}
-d35@ for (e35 in anahtarlar(DISH)) {
-var k: Any? = e35
-var v: Any? = 0.0
-d36@ for (e36 in anahtarlar(ob(ob(DISH, k), "ing"))) {
-var q: Any? = e36
-v = art(v, (say(ob(ob(ob(DISH, k), "ing"), q)) * say(ob(VALUE_MULT, q))))
-}
-ata(VALUE_MULT, k, ((((1.2 * say(v)) * say(veya(ob(ob(DISH, k), "m")) { 1.0 })) * (if (dogru(seferOn("antep"))) 1.15 else 1.0)) * (1.0 + (0.15 * (say(dishLv(k)) - 1.0)))))
-}
-return Yok
-}
-val refreshValueMult_f = Fn { a_ -> refreshValueMult() }
-
-fun itemValue(a0_: Any? = Yok): Any? {
-var k: Any? = a0_
-refreshValueMult()
-return enb(1.0, yuvarla((say(marketBase()) * say(veya(ob(VALUE_MULT, k)) { 1.0 }))))
-}
-val itemValue_f = Fn { a_ -> itemValue(a_.al(0)) }
-
-fun getRecipeCost(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var bId: Any? = a0_
-var ingredient: Any? = a1_
-var b: Any? = Yok
-b = cm(BUILDINGS_DB, "find", Fn f37@{ a_ -> 
-var x: Any? = a_.al(0)
-return@f37 es(ob(x, "id"), bId)
-Yok })
-var data: Any? = ob(ob(GAME, "producers"), bId)
-var base: Any? = ob(ob(b, "baseRecipe"), ingredient)
-if (es(ingredient, "strawberry")) {
-base = yuvarla((say(base) * say(strawScale())))
-}
-if (!dogru(data)) {
-return base
-}
-var reduction: Any? = kotlin.math.floor((say(base) * ((0.03 * (say(ob(data, "level")) - 1.0)) + (0.01 * say(getSkillLevel("recipe_saver"))))))
-return enb(1.0, (say(base) - say(reduction)))
-}
-val getRecipeCost_f = Fn { a_ -> getRecipeCost(a_.al(0), a_.al(1)) }
-
-fun getUpgradeTime(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var id: Any? = a0_
-var level: Any? = a1_
-var base: Any? = 30000.0
-if (es(id, "jam_factory")) {
-base = 20000.0
-} else {
-if (es(id, "milk_factory")) {
-base = 30000.0
-} else {
-if (es(id, "juice_bar")) {
-base = 45000.0
-} else {
-if (es(id, "bakery")) {
-base = 75000.0
-} else {
-if (es(id, "icecream_shop")) {
-base = 120000.0
-} else {
-if (es(id, "candy_factory")) {
-base = 180000.0
-}
-}
-}
-}
-}
-}
-var time: Any? = (say(base) * us(say(level), 1.1))
-var buildLvl: Any? = getSkillLevel("builder")
-if ((say(buildLvl) > 0.0)) {
-time = say(time) * (us(0.95, say(buildLvl)))
-}
-return kotlin.math.floor(say(time))
-}
-val getUpgradeTime_f = Fn { a_ -> getUpgradeTime(a_.al(0), a_.al(1)) }
-
-fun formatTime(a0_: Any? = Yok): Any? {
-var ms: Any? = a0_
-var s: Any? = kotlin.math.floor((say(ms) / 1000.0))
-if ((say(s) < 60.0)) {
-return (yaz(s) + "s")
-}
-var m: Any? = kotlin.math.floor((say(s) / 60.0))
-return (yaz(m) + "dk")
-}
-val formatTime_f = Fn { a_ -> formatTime(a_.al(0)) }
-
-fun showBuildingInfo(a0_: Any? = Yok): Any? = Ekran.cagir("showBuildingInfo", a0_)
-val showBuildingInfo_f = Fn { a_ -> showBuildingInfo(a_.al(0)) }
-
-fun upMoney(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var b: Any? = a0_
-var L: Any? = a1_
-var v: Any? = (((say(ob(ob(b, "upgrade"), "money")) * say(L)) * us(1.28, (say(L) - 1.0))) * say(ob(UP_TIER, cm(BUILDINGS_DB, "indexOf", b))))
-var k: Any? = us(10.0, enb(1.0, (kotlin.math.floor(kotlin.math.log10(say(v))) - 1.0)))
-return (yuvarla((say(v) / say(k))) * say(k))
-}
-val upMoney_f = Fn { a_ -> upMoney(a_.al(0), a_.al(1)) }
-
-fun upDisc(a0_: Any? = Yok): Any? {
-var n: Any? = a0_
-return enb(1.0, kotlin.math.ceil((say(n) * (1.0 - (0.015 * say(getSkillLevel("upgrade_saver")))))))
-}
-val upDisc_f = Fn { a_ -> upDisc(a_.al(0)) }
-
-fun startUpgrade(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
-var id: Any? = a0_
-var type: Any? = a1_
-var data: Any? = ob(ob(GAME, "producers"), id)
-if (dogru(ob(data, "upgrading"))) {
-return Yok
-}
-var b: Any? = Yok
-b = cm(BUILDINGS_DB, "find", Fn f38@{ a_ -> 
-var x: Any? = a_.al(0)
-return@f38 es(ob(x, "id"), id)
-Yok })
-var time: Any? = getUpgradeTime(id, ob(data, "level"))
-var costMultiplier: Any? = 1.0
-if ((es(id, "jam_factory") && (say(ob(data, "level")) >= 15.0))) {
-costMultiplier = 2.0
-}
-if (es(type, "level")) {
-var cost: Any? = upDisc(upMoney(b, ob(data, "level")))
-var iAmt: Any? = upDisc(((say(ob(ob(b, "upgrade"), "itemAmt")) * say(ob(data, "level"))) * say(costMultiplier)))
-var rAmt: Any? = upDisc(((say(ob(ob(b, "upgrade"), "rawAmt")) * say(ob(data, "level"))) * say(costMultiplier)))
-if (((kiyas("<", ob(GAME, "money"), cost) || kiyas("<", ob(ob(GAME, "inventory"), ob(ob(b, "upgrade"), "item")), iAmt)) || kiyas("<", ob(ob(GAME, "inventory"), ob(ob(b, "upgrade"), "raw")), rAmt))) {
-return showModal("Yetersiz", "Kaynak yetmiyor.")
-}
-addMoney((-say(cost)))
-ata(ob(GAME, "inventory"), ob(ob(b, "upgrade"), "item"), say(ob(ob(GAME, "inventory"), ob(ob(b, "upgrade"), "item"))) - (say(iAmt)))
-ata(ob(GAME, "inventory"), ob(ob(b, "upgrade"), "raw"), say(ob(ob(GAME, "inventory"), ob(ob(b, "upgrade"), "raw"))) - (say(rAmt)))
-} else {
-var cost: Any? = (200.0 + (kotlin.math.floor((say(ob(data, "maxStorage")) / 5.0)) * 100.0))
-if (kiyas("<", ob(GAME, "money"), cost)) {
-return showModal("Yetersiz", "Para yetmiyor.")
-}
-addMoney((-say(cost)))
-}
-playSystemBeep("normal")
-ata(data, "upgrading", true)
-ata(data, "upgradeType", type)
-ata(data, "upgradeEnd", art(simdi(), time))
-ata(data, "upgradeTotal", time)
-updateUI()
-return Yok
-}
-val startUpgrade_f = Fn { a_ -> startUpgrade(a_.al(0), a_.al(1)) }

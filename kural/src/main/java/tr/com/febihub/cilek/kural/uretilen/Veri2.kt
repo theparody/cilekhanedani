@@ -5,11 +5,13 @@ package tr.com.febihub.cilek.kural
 import tr.com.febihub.cilek.uc.*
 
 internal fun veri2() {
+BUILDINGS_DB = diz(nes("id", "jam_factory", "name", "Reçel Fabrikası", "cost", 350.0, "xp", 300.0, "rank", 0.0, "icon", "<svg class=ic><use href=#i-factory></use></svg>", "product", "jam", "baseRecipe", nes("strawberry", 8.0), "output", 1.0, "baseTime", 8000.0, "desc", "Reçel (<svg class=ic><use href=#i-jam></use></svg>) üretimi sağlar.", "upgrade", nes("money", 300.0, "item", "jam", "raw", "strawberry", "itemAmt", 4.0, "rawAmt", 50.0)), nes("id", "milk_factory", "name", "Tarihi Çilekli Süt", "cost", 20000.0, "xp", 12000.0, "rank", 1.0, "buildItem", "jam", "buildAmt", 30.0, "icon", "<svg class=ic><use href=#i-milkshake></use></svg>", "product", "strawberry_milk", "baseRecipe", nes("strawberry", 7.0, "milk", 15.0), "output", 1.0, "baseTime", 7000.0, "desc", "Efsanevi Çilekli Süt (<svg class=ic><use href=#i-milkshake></use></svg>) üretir.", "upgrade", nes("money", 450.0, "item", "strawberry_milk", "raw", "milk", "itemAmt", 4.0, "rawAmt", 20.0)), nes("id", "juice_bar", "name", "Meyve Sıkacağı", "cost", 65000.0, "xp", 46000.0, "rank", 2.0, "buildItem", "strawberry_milk", "buildAmt", 30.0, "icon", "<svg class=ic><use href=#i-juice></use></svg>", "product", "juice", "baseRecipe", nes("strawberry", 11.0, "sugar", 12.0), "output", 1.0, "baseTime", 6000.0, "desc", "Meyve Suyu (<svg class=ic><use href=#i-juice></use></svg>) üretimi sağlar.", "upgrade", nes("money", 600.0, "item", "juice", "raw", "sugar", "itemAmt", 5.0, "rawAmt", 15.0)), nes("id", "bakery", "name", "Fırın", "cost", 280000.0, "xp", 95000.0, "rank", 2.0, "buildItem", "juice", "buildAmt", 30.0, "icon", "<svg class=ic><use href=#i-bakery></use></svg>", "product", "pie", "baseRecipe", nes("strawberry", 8.0, "jam", 2.0, "flour", 15.0, "milk", 8.0), "output", 1.0, "baseTime", 12000.0, "desc", "Turta (<svg class=ic><use href=#i-pie></use></svg>) üretimi sağlar. Reçele ihtiyaç duyar!", "upgrade", nes("money", 800.0, "item", "pie", "raw", "flour", "itemAmt", 4.0, "rawAmt", 25.0)), nes("id", "icecream_shop", "name", "Dondurmacı", "cost", 1100000.0, "xp", 170000.0, "rank", 3.0, "buildItem", "pie", "buildAmt", 25.0, "icon", "<svg class=ic><use href=#i-icecream></use></svg>", "product", "icecream", "baseRecipe", nes("strawberry_milk", 4.0, "ice", 15.0, "sugar", 8.0), "output", 1.0, "baseTime", 10000.0, "desc", "Dondurma (<svg class=ic><use href=#i-icecream></use></svg>) üretimi sağlar. Çilekli süte ihtiyaç duyar!", "upgrade", nes("money", 1200.0, "item", "icecream", "raw", "strawberry_milk", "itemAmt", 4.0, "rawAmt", 10.0)), nes("id", "candy_factory", "name", "Şekerci", "cost", 4600000.0, "xp", 330000.0, "rank", 4.0, "buildItem", "icecream", "buildAmt", 20.0, "icon", "<svg class=ic><use href=#i-candy></use></svg>", "product", "candy", "baseRecipe", nes("juice", 3.0, "sugar", 20.0), "output", 2.0, "baseTime", 15000.0, "desc", "Şeker (<svg class=ic><use href=#i-candy></use></svg>) üretimi sağlar. Meyve suyuna ihtiyaç duyar!", "upgrade", nes("money", 1500.0, "item", "candy", "raw", "juice", "itemAmt", 8.0, "rawAmt", 8.0)))
 RPG_TITLES = diz("Acemi Adımları", "İlk Hasat", "Toprakla Tanışma", "Çiftçinin Yolu", "Ticaretin Sırları", "Genişleme Vakti", "Bereketli Topraklar", "Sanayi Devrimi", "Ustalık Yolu", "Tatlı Hayat", "Büyük Hedefler", "Efsanevi Lezzetler", "Krallığa Doğru", "Zenginlik Rüyası", "Toprak Ağası")
 QTXT = nes("harvest", diz(diz("Büyük Hasat", "{n} kez çilek hasat et."), diz("Bereket Zamanı", "Tarlalardan {n} hasat yap."), diz("Sepetler Dolsun", "{n} çilek topla.")), "plant", diz(diz("Ekim Vakti", "{n} adet tohum ek."), diz("Yeşil Başlangıç", "Toprağa {n} tohum bırak.")), "clean", diz(diz("Zararlı Mücadelesi", "{n} kez ot veya zararlı temizle."), diz("Bahar Temizliği", "Tarlada {n} temizlik yap.")), "money", diz(diz("Ticari Hedef", "{n} altın kazan."), diz("Kasa Doldur", "Toplamda {n} altın gelir elde et.")), "spend", diz(diz("Yatırım Yap", "Tohum veya alet için {n} altın harca."), diz("Stok Yenile", "{n} altınlık tohum/alet al.")), "order", diz(diz("Tezgâh Bereketi", "{n} ürün sat."), diz("Müşteri Memnuniyeti", "Köylüye {n} ürün sat.")), "merch", diz(diz("Pazarlıkçı", "Gezgin Tüccardan {n} kez alışveriş yap."), diz("Tüccar Dostluğu", "Tüccardan {n} ürün kalemi satın al.")), "xp", diz(diz("Tecrübe Kazan", "{n} XP kazan."), diz("Usta Yolu", "Toplam {n} XP topla.")), "skill", diz(diz("Kişisel Gelişim", "Bilgi Ağacı'ndan 1 geliştirme satın al.")), "land", diz(diz("Toprak Ağası", "Yeni bir arazi satın al.")))
 merchantState = "away"
 nextMerchantTime = (simdi() + 20000.0)
 orderRefreshTime = 240.0
+audioCtx = G_ses()
 resetting = false
 HAPTIC = nes("click", 6.0, "normal", 10.0, "hold", 14.0, "coin", 14.0, "error", diz(35.0, 40.0, 35.0), "high", diz(25.0, 60.0, 25.0))
 NATIVE_H = nes("click", diz("impact", "LIGHT"), "normal", diz("impact", "LIGHT"), "hold", diz("impact", "MEDIUM"), "coin", diz("impact", "MEDIUM"), "error", diz("notification", "ERROR"), "high", diz("notification", "SUCCESS"))
@@ -27,20 +29,20 @@ QMAX = 10.0
 JSIZE = diz("Kısa iş", "Orta iş", "Büyük hedef")
 STAMPS = 5.0
 JCD = 120000.0
-JC = nes("hc", Fn f61@{ a_ -> 
-return@f61 ob(GAME, "harvestCount")
-Yok }, "land", Fn f62@{ a_ -> 
-return@f62 ob(GAME, "totalCells")
-Yok }, "rank", Fn f63@{ a_ -> 
-return@f63 ob(GAME, "rank")
-Yok }, "puan", Fn f64@{ a_ -> 
-return@f64 kotlin.math.floor(say(beautyPoints()))
-Yok }, "kalp", Fn f65@{ a_ -> 
-return@f65 heartSum()
-Yok }, "tur", Fn f66@{ a_ -> 
-return@f66 say(ob(cm(FISH, "filter", Fn f67@{ a_ -> 
+JC = nes("hc", Fn f140@{ a_ -> 
+return@f140 ob(GAME, "harvestCount")
+Yok }, "land", Fn f141@{ a_ -> 
+return@f141 ob(GAME, "totalCells")
+Yok }, "rank", Fn f142@{ a_ -> 
+return@f142 ob(GAME, "rank")
+Yok }, "puan", Fn f143@{ a_ -> 
+return@f143 kotlin.math.floor(say(beautyPoints()))
+Yok }, "kalp", Fn f144@{ a_ -> 
+return@f144 heartSum()
+Yok }, "tur", Fn f145@{ a_ -> 
+return@f145 say(ob(cm(FISH, "filter", Fn f146@{ a_ -> 
 var f: Any? = a_.al(0)
-return@f67 ve(ob(f, "kg")) { ob(ob(ob(GAME, "book"), "fish"), ob(f, "n")) }
+return@f146 ve(ob(f, "kg")) { ob(ob(ob(GAME, "book"), "fish"), ob(f, "n")) }
 Yok }), "length"))
 Yok })
 WANT = diz(diz("cemile", "Kızımın düğünü var", "Sofraya {x} lazım. Misafirler yola çıktı bile."), diz("cemile", "Komşuya ikram", "Yeni taşınan komşuya {x} götüreceğim."), diz("riza", "Ustaların molası", "Çatıda üç kişiyiz. Bize {x} iyi gelir."), diz("riza", "Köprü bitti", "Köprünün son çivisini çaktık. {x} ile kutlayalım."), diz("defne", "Gizli kulüp", "Kulüp toplantısı var, kimseye söyleme. {x} getirir misin?"), diz("defne", "Ağaç ev partisi", "Ağaç evde parti veriyorum. {x} olmadan olmaz."), diz("nuri", "Uzun gece", "Bu gece göldeyim. Yanıma {x} alayım."), diz("nuri", "Eski dostlar", "Balıkçı arkadaşlar gelecek. {x} hazırlar mısın?"), diz("aylin", "Okul gezisi", "Çocuklarla geziye çıkıyoruz. {x} lazım."), diz("aylin", "Yıl sonu gösterisi", "Gösteriden sonra ikram var. {x} yeter mi dersin?"))
@@ -61,33 +63,4 @@ YOL_SVG = "M11.1 40.5L16.2 16.9L27.4 9.7L44.5 10.1L47 20.3L62.4 27.7L83.8 28.6L1
 SF = nes("id", "")
 HOME = diz(185.0, 74.0)
 DISH = nes("tatli", nes("name", "Reçelli Tatlı", "ing", nes("jam", 2.0, "strawberry_milk", 2.0), "sn", 60.0, "learn", 0.0), "serbet", nes("name", "Dağ Şerbeti", "ing", nes("juice", 3.0, "dag", 3.0), "sn", 90.0, "learn", 80000.0, "m", 1.7), "dturta", nes("name", "Dondurmalı Turta", "ing", nes("pie", 2.0, "icecream", 1.0), "sn", 150.0, "learn", 600000.0), "kadeh", nes("name", "Şekerli Kadeh", "ing", nes("icecream", 2.0, "candy", 3.0), "sn", 180.0, "learn", 1500000.0), "bpasta", nes("name", "Beyaz Pasta", "ing", nes("pie", 2.0, "beyaz", 4.0, "strawberry_milk", 3.0), "sn", 210.0, "learn", 3000000.0, "m", 2.6), "hpasta", nes("name", "Hanedan Pastası", "ing", nes("pie", 3.0, "icecream", 3.0, "candy", 4.0, "altin", 1.0), "sn", 300.0, "learn", 8000000.0, "m", 1.4), "mtart", nes("name", "Mercan Tartı", "ing", nes("pie", 2.0, "mercan", 4.0), "sn", 160.0, "learn", 1200000.0, "m", 1.7), "gkadeh", nes("name", "Gece Kadehi", "ing", nes("icecream", 2.0, "gece", 4.0), "sn", 220.0, "learn", 5000000.0, "m", 1.5))
-DISH_IC = nes("tatli", "dtatli", "serbet", "dserbet", "dturta", "dturta", "kadeh", "dkadeh", "bpasta", "dbeyaz", "hpasta", "dhanedan", "mtart", "dmtart", "gkadeh", "dgkadeh")
-POT_COST = diz(0.0, 400000.0, 4000000.0)
-USTA_MAX = 5.0
-CK = nes("g", null, "raf", 0.0)
-d129@ for (e129 in anahtarlar(DISH)) {
-var k: Any? = e129
-ata(ITEMS_INFO, k, nes("icon", ("<svg class=ic><use href=#i-" + yaz(ob(DISH_IC, k)) + "></use></svg>"), "name", ob(ob(DISH, k), "name")))
-}
-PRICE = diz(diz("Ucuz", 0.8, 1.3), diz("Normal", 1.0, 1.0), diz("Pahalı", 1.3, 0.7))
-STALL_MAX = 10.0
-SHELF_LV = diz(1.0, 1.0, 3.0, 5.0, 7.0, 10.0)
-AUTO_COST = 5000.0
-HOT_MS = (12.0 * 60000.0)
-SV = nes("pick", (-1.0))
-OFF_MAX = (8.0 * 3600000.0)
-roll0 = nes()
-lastTap = nes("x", 0.0, "y", 0.0, "t", 0.0)
-combo = nes("n", 0.0, "t", 0.0)
-MRATIO = nes("flour", 0.8, "sugar", 0.5, "milk", 1.5, "ice", 0.3)
-mShot = ""
-merchHold = false
-FLOOD_REF = nes("dag", 60.0, "beyaz", 40.0, "altin", 20.0, "strawberry", 250.0, "jam", 40.0, "strawberry_milk", 30.0, "juice", 30.0, "pie", 20.0, "icecream", 15.0, "candy", 20.0)
-SKILL_COST_MULT = 3.0
-SKILL_COST_GROWTH = 1.8
-SHEET_TITLES = nes("shop", "Malzeme", "crew", "Ekip", "hayvan", "Hayvanlar", "decor", "Süsler", "ach", "Başarımlar", "dost", "Köy", "book", "Çiftlik Defteri", "race", "Köy", "sefer", "Çilek Yolu", "jobs", "İşler", "chef", "Usta Mutfağı", "fid", "Fidanlık", "wear", "Gardırop", "cat", "Kedi", "worker", "Çalışan", "truck", "Kamyon", "production", "Tesisler", "skills", "Bilgi Ağacı", "orders", "Tezgâhın", "merchant", "Gezgin Tüccar", "settings", "Çiftlik Evi")
-modalQ = diz()
-SK_CAT = nes("Çiftlik", diz("#2f9148", "#dff2df", "farm"), "Üretim", diz("#c8691a", "#fdebd3", "factory"), "Ticaret", diz("#2476b3", "#dcedf9", "coin"))
-SK = nes("img", "")
-FARM_AREAS = diz(nes("xp", 0.0, "alan", diz(9.0, 10.0, 23.0, 27.0)), nes("xp", 500.0, "alan", diz(8.0, 9.0, 24.0, 27.0)), nes("xp", 2000.0, "alan", diz(7.0, 8.0, 25.0, 27.0)), nes("xp", 6000.0, "alan", diz(6.0, 7.0, 26.0, 27.0)), nes("xp", 15000.0, "alan", diz(5.0, 6.0, 27.0, 28.0)), nes("xp", 32000.0, "alan", diz(4.0, 5.0, 28.0, 28.0)), nes("xp", 65000.0, "alan", diz(3.0, 4.0, 29.0, 29.0)), nes("xp", 120000.0, "alan", diz(2.0, 3.0, 30.0, 30.0)), nes("xp", 220000.0, "alan", diz(1.0, 1.0, 31.0, 31.0)), nes("xp", 400000.0, "alan", diz(0.0, 0.0, 32.0, 32.0)))
 }

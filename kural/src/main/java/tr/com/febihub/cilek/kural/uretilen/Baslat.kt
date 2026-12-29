@@ -6,5 +6,5 @@ import tr.com.febihub.cilek.uc.*
 
 /** Tabloları ve durumu HTML oyunundaki sırayla kurar. */
 fun kurallariKur() {
-veri1(); veri2(); veri3(); veri4(); veri5(); veri6()
+veri1(); veri2(); veri3(); veri4(); veri5(); veri6(); veri7(); veri8()
 }

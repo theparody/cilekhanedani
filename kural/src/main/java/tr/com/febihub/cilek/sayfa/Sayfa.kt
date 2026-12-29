@@ -7,7 +7,7 @@ fun interface Olcer { fun en(s: String, kalin: Int, boy: Double): Double }
 
 /** Ekranın tamamı: biçimleri hesaplar, yerleştirir, dokunmaları doğru öğeye iletir. */
 object Sayfa {
-    @JvmField var en = 844.0; @JvmField var boy = 390.0; @JvmField var govde = Oge("body"); @JvmField var hasVar = false; lateinit var olcer: Olcer; var resimBoy: (String) -> Pair<Double, Double>? = { null }; var adBul: (String) -> Any? = { Yok }; var klavye: (Oge?) -> Unit = {}; val pencereDinle = HashMap<String, ArrayList<Any?>>()
+    @JvmField var en = 844.0; @JvmField var boy = 390.0; @JvmField var govde = Oge("body"); @JvmField var hasVar = false; lateinit var olcer: Olcer; var resimBul: (String) -> Pair<Double, Double>? = { null }; fun resimBoy(ad: String): Pair<Double, Double>? = if (ad.startsWith("tuval:")) Tuval2D.hepsi[ad]?.let { it.en to it.boy } else if (ad.isEmpty()) null else resimBul(ad); var adBul: (String) -> Any? = { Yok }; var klavye: (Oge?) -> Unit = {}; val pencereDinle = HashMap<String, ArrayList<Any?>>()
     private val kirli = LinkedHashSet<Oge>(); private var yerKirli = true; @JvmField var boyaKirli = true; private var icinde = false; private val stilOn = HashMap<String, Stil>(); @JvmField var odak: Oge? = null
     fun degisti(o: Oge) { kirli.add(o); yerKirli = true; boyaKirli = true }; fun boyaIste() { boyaKirli = true }
     fun yalnizBoya(o: Oge, k: String) { val s = o.stil; if (s == null || o in kirli) { degisti(o); return }; if ((k == "left" || k == "top")) yerKirli = true; val m = HashMap(s.p); val v = o.satirici[k]; if (v == null) { degisti(o); return }; m[k] = v; o.stil = Stil(m, s.ust); boyaKirli = true }

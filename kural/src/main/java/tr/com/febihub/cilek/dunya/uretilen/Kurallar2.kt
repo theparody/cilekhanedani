@@ -700,10 +700,11 @@ cm(m, "setMatrixAt", ob(t, "i"), ZERO)
 }
 }
 }
-d270@ for (e270 in yinele(Kume(cm(trees, "flatMap", Fn f271@{ a_ -> 
+val d270l = yinele(Kume(cm(trees, "flatMap", Fn f271@{ a_ -> 
 var t: Any? = a_.al(0)
 return@f271 ob(t, "m")
-Yok })))) {
+Yok })))
+d270@ for (e270 in d270l) {
 var m: Any? = e270
 ata(ob(m, "instanceMatrix"), "needsUpdate", true)
 }
