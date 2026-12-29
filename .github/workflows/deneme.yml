@@ -1,7 +1,7 @@
 name: Sanal telefonda dene
 on:
   push: { branches: [main], paths: ["app/**", "deneme/**", ".github/workflows/deneme.yml"] }
-permissions: { contents: read }
+permissions: { contents: write }
 concurrency: { group: deneme, cancel-in-progress: true }
 jobs:
   dene:
@@ -27,6 +27,7 @@ jobs:
           emulator-options: -no-window -gpu lavapipe -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           script: bash deneme/dene.sh
-      - uses: actions/upload-artifact@v4
+      - name: Ekranları deneme-ekranlari dalına koy
         if: always()
-        with: { name: sonuc, path: cikti }
+        run: |
+          cd cikti && rm -f *.apk && git init -q -b deneme-ekranlari && git add -A && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Sanal telefon denemesi" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" deneme-ekranlari
