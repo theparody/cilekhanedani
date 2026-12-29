@@ -64,6 +64,7 @@ fun yuvarla(x: Double): Double { val f = floor(x); return if (x - f >= .5) f + 1
 fun us(a: Double, b: Double) = a.pow(b); fun isaret(x: Double) = if (x > 0) 1.0 else if (x < 0) -1.0 else x
 fun enb(a: Double, b: Double) = if (a.isNaN() || b.isNaN()) Double.NaN else kotlin.math.max(a, b); fun enk(a: Double, b: Double) = if (a.isNaN() || b.isNaN()) Double.NaN else kotlin.math.min(a, b)
 fun enbL(vararg a: Any?): Double = duz(a).fold(Double.NEGATIVE_INFINITY) { x, y -> enb(x, say(y)) }; fun enkL(vararg a: Any?): Double = duz(a).fold(Double.POSITIVE_INFINITY) { x, y -> enk(x, say(y)) }
+fun tamSayi(x: Any?, taban: Any?): Double { val t = say(taban).toInt(); val m = yaz(x).trim().lowercase().takeWhile { Character.digit(it, t) >= 0 }; return if (m.isEmpty()) Double.NaN else m.toLong(t).toDouble() }
 fun tamSayi(x: Any?): Double = Regex("^\\s*[-+]?\\d+").find(yaz(x))?.value?.trim()?.toDouble() ?: Double.NaN
 private fun i32(d: Double): Int = if (d.isNaN() || d.isInfinite()) 0 else d.toLong().toInt()
 fun bit(o: String, a: Double, b: Double): Double { val x = i32(a); val y = i32(b); return when (o) { "|" -> x or y; "&" -> x and y; "^" -> x xor y; "<<" -> x shl (y and 31); ">>" -> x shr (y and 31); ">>>" -> return ((x.toLong() and 0xffffffffL) ushr (y and 31)).toDouble(); else -> error(o) }.toDouble() }

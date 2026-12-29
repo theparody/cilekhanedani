@@ -35,7 +35,7 @@ val rnd_f = Fn { a_ -> rnd(a_.al(0), a_.al(1)) }
 fun shade(a0_: Any? = Yok, a1_: Any? = Yok): Any? {
 var h: Any? = a0_
 var k: Any? = a1_
-var n: Any? = tamSayi(cm(h, "slice", 1.0))
+var n: Any? = tamSayi(cm(h, "slice", 1.0), 16.0)
 var t: Any? = (if ((say(k) < 0.0)) 0.0 else 255.0)
 var p: Any? = kotlin.math.abs(say(k))
 return (("rgb(" + yaz(cm(cm(diz(bit(">>", say(n), 16.0), bit("&", bit(">>", say(n), 8.0), 255.0), bit("&", say(n), 255.0)), "map", Fn f558@{ a_ -> 
@@ -49,8 +49,8 @@ fun mixHex(a0_: Any? = Yok, a1_: Any? = Yok, a2_: Any? = Yok): Any? {
 var a: Any? = a0_
 var b: Any? = a1_
 var t: Any? = a2_
-var A: Any? = tamSayi(cm(a, "slice", 1.0))
-var B: Any? = tamSayi(cm(b, "slice", 1.0))
+var A: Any? = tamSayi(cm(a, "slice", 1.0), 16.0)
+var B: Any? = tamSayi(cm(b, "slice", 1.0), 16.0)
 return (("rgb(" + yaz(cm(cm(diz(16.0, 8.0, 0.0), "map", Fn f559@{ a_ -> 
 var s: Any? = a_.al(0)
 return@f559 yuvarla(say(mix(bit("&", bit(">>", say(A), say(s)), 255.0), bit("&", bit(">>", say(B), say(s)), 255.0), t)))
