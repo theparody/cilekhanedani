@@ -520,7 +520,6 @@ fun islevBul(ad: String): Any? = when (ad) {
 "canItemList" -> canItemList_f
 "canLandN" -> canLandN_f
 "badge" -> badge_f
-"landSeen" -> landSeen
 "notifyTick" -> notifyTick_f
 "goalNow" -> goalNow_f
 "setGoal" -> setGoal_f

@@ -92,7 +92,6 @@ BOY = diz("Kısa", "Orta", "Uzun")
 YAPI = diz("İnce", "Orta", "Geniş")
 MK = nes("on", false, "tab", "yuz", "yaw", 0.0, "cb", null)
 layoutMode()
-landSeen = 0.0
 MEL_ALL = cm(genel("Object.keys", KINDS), "filter", Fn f488@{ a_ -> 
 var k: Any? = a_.al(0)
 return@f488 ob(ob(KINDS, k), "mel")

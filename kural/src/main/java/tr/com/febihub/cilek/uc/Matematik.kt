@@ -5,6 +5,7 @@ import kotlin.math.*
 
 /** Çevrilen kodun ad ile eriştiği, kendisi düz Kotlin olan nesneler. */
 interface Yerli { fun al(k: String): Any?; fun koy(k: String, v: Any?): Boolean = false
+         fun sil(k: String) { koy(k, Yok) }
          fun cagir(m: String, a: Array<out Any?>): Any? = throw JsHata(nes("message", "${this::class.simpleName}.$m yok")) }
 fun d(a: Array<out Any?>, i: Int, v: Double = 0.0): Double = if (i < a.size && a[i] !== Yok) say(a[i]) else v
 

@@ -86,7 +86,7 @@ fun ata(o: Any?, k: Any?, v: Any?): Any? { when (o) {
     is Fn -> o.ek[anahtar(k)] = v; null, Yok -> throw JsHata(nes("message", "Cannot set properties of ${yaz(o)} (setting '${yaz(k)}')")); else -> {}
 }; return v }
 fun arttir(o: Any?, k: Any?, d: Double, once: Boolean): Double { val e = say(ob(o, k)); ata(o, k, e + d); return if (once) e + d else e }
-fun sil(o: Any?, k: Any?): Boolean { if (o is Nes) o.remove(anahtar(k)); return true }
+fun sil(o: Any?, k: Any?): Boolean { if (o is Nes) o.remove(anahtar(k)) else if (o is Yerli) o.sil(yaz(k)); return true }
 fun varMi(k: String, o: Any?): Boolean = when (o) { is Nes -> o.containsKey(k); is Dizi -> sirasi(k).let { it >= 0 && it < o.size }; else -> false }
 fun anahtarlar(o: Any?): List<Any?> = when (o) { is Nes -> o.adlar(); is Dizi -> o.indices.map { it.toString() }; else -> emptyList() }
 fun yinele(o: Any?): List<Any?> = when (o) { is FDizi -> o.f.map { it.toDouble() }; is Dizi -> ArrayList(o); is Kume -> o.s.toList(); is Harita -> o.m.entries.map { diz(it.key, it.value) }; is String -> o.map { it.toString() }; is List<*> -> o; else -> throw JsHata(nes("message", "${yaz(o)} is not iterable")) }
