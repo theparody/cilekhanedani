@@ -1,3 +1,4 @@
+sleep 14
 bas 600 440 5
 bas 353 511 5; cek 2-malzeme
 adb shell input swipe 800 450 800 200 900; sleep 6; cek 3-kaymis
