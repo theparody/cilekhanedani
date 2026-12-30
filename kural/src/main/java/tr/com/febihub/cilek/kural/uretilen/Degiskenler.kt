@@ -121,6 +121,7 @@ import tr.com.febihub.cilek.uc.*
 @JvmField var BOY: Any? = Yok
 @JvmField var YAPI: Any? = Yok
 @JvmField var MK: Any? = Yok
+@JvmField var landSeen: Any? = Yok
 @JvmField var MEL_ALL: Any? = Yok
 @JvmField var MEL_N: Any? = Yok
 @JvmField var FD: Any? = Yok

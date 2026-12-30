@@ -8,7 +8,10 @@ object Yerlesim {
     private var gecis = 0; private val bekleyen = LinkedHashMap<Oge, LinkedHashSet<Oge>>(); private val enOn = HashMap<Long, HashMap<String, Double>>()
     const val UST = 1.011; const val ALT = .353
     fun yaziEn(s: String, t: Stil): Double { val m = enOn.getOrPut(t.kalin * 100000L + (t.yaziBoy * 100).toLong()) { HashMap() }; return (m[s] ?: Sayfa.olcer.en(s, t.kalin, t.yaziBoy).also { if (m.size > 4000) m.clear(); m[s] = it }) + t.harfAra * s.length }
-    fun hepsi(g: Oge) { gecis++; bekleyen.clear(); g.x = 0.0; g.y = 0.0; olc(g, Sayfa.en, Sayfa.boy, Sayfa.en, null); mutlaklar(g) }
+    fun hepsi(g: Oge) { gecis++; bekleyen.clear(); g.x = 0.0; g.y = 0.0; olc(g, Sayfa.en, Sayfa.boy, Sayfa.en, null); mutlaklar(g)
+        // Kaydırma yeri yalnızca son boylar belliyken sınırlanır; ölçüm sırasında kutu geçici olarak içeriği kadar uzun olabilir
+        for (o in kayanlar) { if (o.kaydir > o.icBoy - o.h) o.kaydir = max(0.0, o.icBoy - o.h); if (o.kaydirX > o.icEn - o.w) o.kaydirX = max(0.0, o.icEn - o.w) }; kayanlar.clear() }
+    private val kayanlar = LinkedHashSet<Oge>()
 
     private fun gorunen(o: Oge): List<Oge> { val l = ArrayList<Oge>(); fun ek(q: Oge) { val s = q.stil ?: return; if (s.display == "none") return; if (s.display == "contents") { for (c in q.cocuk) if (c is Oge) ek(c) else metin(q, c as Metin)?.let { l.add(it) }; return }; l.add(q) }; o.once?.let { ek(it) }; for (c in o.cocuk) if (c is Oge) ek(c) else metin(o, c as Metin)?.let { l.add(it) }; o.sonra?.let { ek(it) }; if (l.any { (it.stil?.sira ?: 0) != 0 }) l.sortBy { it.stil!!.sira }; return l }
     private val sarma = java.util.WeakHashMap<Metin, Oge>()
@@ -52,7 +55,7 @@ object Yerlesim {
         val deg = degisken(o); if (w.isNaN()) w = if (!h.isNaN() && s.oran != null) h * s.oran else if (deg) (if (!h.isNaN() && yerOran(o) != null && o.oz["width"] == null) (h - ed) * yerOran(o)!! + ek else yerEn(o) + ek) else if (s.enIcerik || s.display.startsWith("inline") || o.ad == "button") dogal(o)[1].let { min(it, max(dogal(o)[0], cbW)) } else cbW - mr(s, 1, cbW) - mr(s, 3, cbW)
         if (enZ == null) w = enSinir(s, w, cbW); if (h.isNaN() && s.oran != null && !deg) h = w / s.oran; if (!h.isNaN() && boyZ == null) h = boySinir(s, h, cbH, cbW); o.w = w; val ic = max(0.0, w - ek); val px = s.kn[3] + (s.pd[3]?.c(cbW) ?: 0.0); val py = s.kn[0] + (s.pd[0]?.c(cbW) ?: 0.0); o.satirlar = null; val az = s.boyAz?.c(cbH)?.let { if (it.isNaN()) 0.0 else it - ed } ?: 0.0
         val ih = if (deg) yerBoy(o, ic) else when (tur(s)) { 'f' -> esnek(o, s, ic, if (h.isNaN()) YOK else h - ed, az, px, py); 'g' -> izgara(o, s, ic, if (h.isNaN()) YOK else h - ed, az, px, py); else -> blok(o, s, ic, if (h.isNaN()) YOK else h - ed, px, py) }
-        if (h.isNaN()) h = boySinir(s, ih + ed, cbH, cbW); o.h = h; if (o.ad == "button" && tur(s) == 'b' && h - ed - ih > .5) dikeyOrtala(o, (h - ed - ih) / 2); o.icBoy = max(h, ih + ed); if (s.kayar || s.kayarX) { o.icBoy = max(h, ih + ed); if (o.kaydir > o.icBoy - h) o.kaydir = max(0.0, o.icBoy - h) }
+        if (h.isNaN()) h = boySinir(s, ih + ed, cbH, cbW); o.h = h; if (o.ad == "button" && tur(s) == 'b' && h - ed - ih > .5) dikeyOrtala(o, (h - ed - ih) / 2); o.icBoy = max(h, ih + ed); if (s.kayar || s.kayarX) kayanlar.add(o)
         o.icEn = max(w, (gorunen(o).filter { !yerinde(it) }.maxOfOrNull { it.x + it.w } ?: 0.0) + (s.pd[1]?.c(cbW) ?: 0.0)) }
 
     /** Düğmenin içeriği dikeyde ortalanır. */

@@ -2816,8 +2816,9 @@ function showEndScreen() {
         const canItemList = () => ['mutfak', 'fidanlik'].filter(t => !countItem(t) && !itemBlock(t) && GAME.money >= itemCost(t));
         function canLandN() { let n = 0, c = landCost, m = GAME.money; const left = getMaxLand() - GAME.totalCells; while (n < left && m >= c && n < 99) { m -= c; c = Math.floor(c * 1.08); n++; } return n; }
         const badge = (id, n) => { const e = document.getElementById(id); if (!e) return; if (n > 0) e.dataset.n = n > 9 ? '9+' : n; else delete e.dataset.n; };
+        let landSeen = 0;
         function notifyTick() {
-            if (guiding() || !GAME.world) { badge('btn-build', 0); badge('btn-shop', 0); return; } const B = canBuildList(), I = canItemList(), n = canLandN(); badge('btn-build', B.length + I.length); badge('btn-shop', n); setGoal();
+            if (guiding() || !GAME.world) { badge('btn-build', 0); badge('btn-shop', 0); return; } const B = canBuildList(), I = canItemList(), n = canLandN(); badge('btn-build', B.length + I.length); landSeen = viewOpen('shop') ? n : Math.min(landSeen, n); badge('btn-shop', n > landSeen ? n : 0); setGoal(); // görülen sayı bir daha uyarı olmaz
             const T = GAME.told = GAME.told || {}; if (!isFree()) return; const b = B.find(b => !T[b.id]), i = I.find(t => !T[t]);
             if (b || i) { const N = [...B.filter(b => !T[b.id]).map(b => b.name), ...I.filter(t => !T[t]).map(t => ITEMS_DB[t].name)]; for (const b of B) T[b.id] = 1; for (const t of I) T[t] = 1; playSystemBeep('high'); return toast(`<b>${N.length > 1 ? `${N.length} yeni yapı` : N[0]} kurabilirsin</b>Tesis düğmesine dokun`); }
             if (n > 0) { if (!T.land || GAME.totalCells >= 5 && T.landAt !== getMaxLand() && Date.now() - T.land > 120000) { T.land = Date.now(); T.landAt = getMaxLand(); playSystemBeep('high'); toast(`<b>${n > 1 ? `${n} yeni arazi alabilirsin` : 'Yeni arazi alabilirsin'}</b>Malzeme düğmesine dokun`); } }
