@@ -1,0 +1,41 @@
+--------- beginning of main
+12-30 04:29:37.513  2164  2377 I Cilek   : OLCU 400 3215.0 260.0 570.0 5680.0
+12-30 04:29:37.514  2164  2377 I Cilek   : OLCU 700 3335.0 275.0 585.0 5890.0
+12-30 04:29:37.515  2164  2377 I Cilek   : OLCU 800 3410.0 280.0 595.0 6020.0
+12-30 04:29:37.515  2164  2377 I Cilek   : OLCU 850 3445.0 285.0 605.0 6080.0
+12-30 04:29:37.515  2164  2377 I Cilek   : SAYFA 379 ms 1066.6666666666667x480.0
+12-30 04:29:40.276  2164  2377 I Cilek   : VERI doku=2694 ms kural=11 ms
+12-30 04:29:45.295  2164  2377 I Cilek   : DUNYA 4550 ms
+12-30 04:29:50.604  2164  2377 I Cilek   : 1 kare/sn, 247 çizim, kural 1332.5 ms, 3D 631.1 ms, ekran 58.8 ms x4
+12-30 04:29:51.924  2164  2377 I Cilek   : 0 kare/sn, 247 çizim, kural 50.2 ms, 3D 1248.2 ms, ekran 19.1 ms x1
+12-30 04:29:54.419  2164  2377 I Cilek   : 1 kare/sn, 249 çizim, kural 36.8 ms, 3D 1177.9 ms, ekran 29.3 ms x2
+12-30 04:29:56.643  2164  2377 I Cilek   : 1 kare/sn, 249 çizim, kural 68.4 ms, 3D 811.6 ms, ekran 12.9 ms x2
+12-30 04:29:58.858  2164  2377 I Cilek   : 1 kare/sn, 247 çizim, kural 142.2 ms, 3D 954.2 ms, ekran 7.3 ms x2
+12-30 04:30:01.055  2164  2377 I Cilek   : 1 kare/sn, 247 çizim, kural 25.3 ms, 3D 1053.0 ms, ekran 18.0 ms x2
+12-30 04:30:02.653  2164  2377 I Cilek   : 1 kare/sn, 246 çizim, kural 182.6 ms, 3D 437.9 ms, ekran 9.0 ms x2
+12-30 04:30:05.693  2164  2377 I Cilek   : 1 kare/sn, 257 çizim, kural 34.2 ms, 3D 867.4 ms, ekran 8.9 ms x3
+12-30 04:30:07.853  2164  2377 I Cilek   : 1 kare/sn, 259 çizim, kural 30.4 ms, 3D 637.5 ms, ekran 8.0 ms x3
+12-30 04:30:10.611  2164  2377 I Cilek   : 1 kare/sn, 256 çizim, kural 73.6 ms, 3D 481.4 ms, ekran 11.1 ms x3
+12-30 04:30:12.667  2164  2377 I Cilek   : 1 kare/sn, 254 çizim, kural 123.1 ms, 3D 548.9 ms, ekran 5.8 ms x2
+12-30 04:30:15.411  2164  2377 I Cilek   : 1 kare/sn, 255 çizim, kural 93.3 ms, 3D 719.5 ms, ekran 23.9 ms x3
+12-30 04:30:18.201  2164  2377 I Cilek   : 1 kare/sn, 293 çizim, kural 300.5 ms, 3D 591.7 ms, ekran 18.7 ms x3
+12-30 04:30:20.811  2164  2377 I Cilek   : 1 kare/sn, 293 çizim, kural 86.1 ms, 3D 480.7 ms, ekran 62.3 ms x3
+12-30 04:30:24.276  2164  2377 I Cilek   : 1 kare/sn, 295 çizim, kural 87.6 ms, 3D 824.5 ms, ekran 44.5 ms x3
+12-30 04:30:26.180  2164  2377 I Cilek   : 1 kare/sn, 291 çizim, kural 167.9 ms, 3D 401.5 ms, ekran 6.6 ms x2
+12-30 04:30:29.366  2164  2377 I Cilek   : 1 kare/sn, 293 çizim, kural 22.7 ms, 3D 875.8 ms, ekran 17.7 ms x3
+12-30 04:30:31.844  2164  2377 I Cilek   : 1 kare/sn, 294 çizim, kural 192.7 ms, 3D 1017.0 ms, ekran 8.3 ms x2
+12-30 04:30:34.114  2164  2377 I Cilek   : 1 kare/sn, 220 çizim, kural 33.6 ms, 3D 1085.5 ms, ekran 11.5 ms x2
+12-30 04:30:35.788  2164  2377 I Cilek   : 1 kare/sn, 197 çizim, kural 90.5 ms, 3D 523.2 ms, ekran 15.9 ms x2
+12-30 04:30:37.883  2164  2377 I Cilek   : 1 kare/sn, 187 çizim, kural 127.5 ms, 3D 481.4 ms, ekran 9.1 ms x3
+12-30 04:30:41.045  2164  2377 I Cilek   : 1 kare/sn, 144 çizim, kural 118.2 ms, 3D 727.5 ms, ekran 7.4 ms x3
+12-30 04:30:43.182  2164  2377 I Cilek   : 1 kare/sn, 152 çizim, kural 54.0 ms, 3D 547.5 ms, ekran 4.1 ms x3
+12-30 04:30:45.385  2164  2377 I Cilek   : 1 kare/sn, 152 çizim, kural 67.8 ms, 3D 495.2 ms, ekran 5.4 ms x3
+12-30 04:30:48.072  2164  2377 I Cilek   : 2 kare/sn, 151 çizim, kural 43.1 ms, 3D 617.4 ms, ekran 6.7 ms x4
+12-30 04:30:49.707  2164  2377 I Cilek   : 1 kare/sn, 150 çizim, kural 27.8 ms, 3D 258.8 ms, ekran 5.9 ms x3
+12-30 04:30:51.916  2164  2377 I Cilek   : 2 kare/sn, 151 çizim, kural 16.6 ms, 3D 362.7 ms, ekran 8.3 ms x4
+12-30 04:30:54.346  2164  2377 I Cilek   : 2 kare/sn, 146 çizim, kural 26.4 ms, 3D 386.3 ms, ekran 8.6 ms x4
+12-30 04:30:56.375  2164  2377 I Cilek   : 2 kare/sn, 145 çizim, kural 23.6 ms, 3D 439.1 ms, ekran 4.9 ms x3
+12-30 04:30:58.544  2164  2377 I Cilek   : 2 kare/sn, 146 çizim, kural 26.5 ms, 3D 506.7 ms, ekran 6.6 ms x4
+12-30 04:31:00.796  2164  2377 I Cilek   : 2 kare/sn, 146 çizim, kural 48.4 ms, 3D 412.0 ms, ekran 6.2 ms x4
+12-30 04:31:03.278  2164  2377 I Cilek   : 2 kare/sn, 145 çizim, kural 21.8 ms, 3D 468.1 ms, ekran 6.5 ms x4
+12-30 04:31:05.486  2164  2377 I Cilek   : 2 kare/sn, 146 çizim, kural 14.3 ms, 3D 422.5 ms, ekran 3.6 ms x3
